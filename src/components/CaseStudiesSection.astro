@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import CaseStudyCard from './CaseStudyCard.astro';
+import { Layers, Network, Activity } from 'lucide-react';
+import { OscilloscopeWave } from './ui/CircuitSymbols';
+
+const allCaseStudies = await getCollection('case-studies');
+const sortedCaseStudies = allCaseStudies.sort(
+  (a, b) => (a.data.featuredOrder ?? 1) - (b.data.featuredOrder ?? 1)
+);
+---
+
+<section id="case-studies" class="relative py-16 md:py-24 border-t border-slate-800/80 bg-chassis-950 bg-cyber-grid-dense">
+  <!-- Subtle Circuit Border Accents -->
+  <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header with HUD Telemetry Bar -->
+    <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-slate-800/60">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs shadow-[0_0_12px_rgba(0,242,254,0.15)]">
+          <Layers className="w-3.5 h-3.5" />
+          <span>PRODUCTION_RUNBOOKS // INTERACTIVE_ARCHITECTURAL_BLUEPRINTS</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+          Flagship Systems Architecture Dossiers
+        </h2>
+        <p class="text-slate-400 font-sans text-base max-w-3xl leading-relaxed">
+          Deep-dive technical blueprints documenting transactional consistency guarantees, multi-modal ingestion rings, state machine concurrency controls, and quantifiable production impact.
+        </p>
+      </div>
+
+      <!-- HUD Telemetry Diagnostic Box -->
+      <div class="hidden sm:flex items-center gap-4 px-4 py-2.5 rounded bg-chassis-900 border border-slate-800 text-xs font-mono">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-slate-500 text-[10px]">
+            <Network className="w-3 h-3 text-cyan-400" />
+            <span>TOPOLOGY_VALIDATION</span>
+          </div>
+          <div class="text-cyan-400 font-bold">100% IN-FLIGHT TRACEABLE</div>
+        </div>
+        <div class="w-px h-8 bg-slate-800"></div>
+        <div class="space-y-1">
+          <div class="text-slate-500 text-[10px]">OSCILLOSCOPE_CARRIER</div>
+          <OscilloscopeWave className="w-20 h-4 text-cyan-400/80" mode="pulse" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Studies Stack -->
+    <div class="space-y-12">
+      {sortedCaseStudies.map((study) => (
+        <CaseStudyCard caseStudy={study} />
+      ))}
+    </div>
+  </div>
+</section>
+

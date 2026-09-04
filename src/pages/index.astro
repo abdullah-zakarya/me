@@ -1,0 +1,26 @@
+---
+import RootLayout from '../layouts/RootLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import SimulatorsSection from '../components/SimulatorsSection.astro';
+import CaseStudiesSection from '../components/CaseStudiesSection.astro';
+import SkillsMatrix from '../components/SkillsMatrix.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+---
+
+<RootLayout
+  title="Abdullah Ahmed Ali | Backend & Distributed Systems Engineer"
+  description="Backend software engineer specializing in high-concurrency server-side logic, transactional outbox pipelines, and event-driven distributed architectures."
+>
+  <Header slot="header" />
+
+  <Hero />
+
+  <SimulatorsSection />
+
+  <CaseStudiesSection />
+
+  <SkillsMatrix />
+
+  <ContactFooter slot="footer" />
+</RootLayout>

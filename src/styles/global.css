@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #06090e;
+    color: #e2e8f0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Monospaced telemetry tabular digits */
+  .tabular-numbers,
+  code,
+  pre,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Cyberpunk Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06090e;
+  border-left: 1px solid #161f30;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+  border-color: rgba(0, 242, 254, 0.5);
+}
+
+/* SVG Data Bus Pulse Animation */
+@keyframes busFlow {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes busFlowReverse {
+  0% {
+    stroke-dashoffset: -100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 2px rgba(0, 242, 254, 0.4));
+  }
+  50% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.8));
+  }
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bus-trace-active {
+  stroke-dasharray: 8, 12;
+  animation: busFlow 1.2s linear infinite;
+}
+
+.bus-trace-reverse {
+  stroke-dasharray: 8, 12;
+  animation: busFlowReverse 1.2s linear infinite;
+}
+
+.glow-cyan {
+  filter: drop-shadow(0 0 6px rgba(0, 242, 254, 0.5));
+}
+
+.glow-cyan-lg {
+  filter: drop-shadow(0 0 16px rgba(0, 242, 254, 0.7));
+}
+
+.glow-emerald {
+  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.6));
+}
+
+.glow-amber {
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+}
+
+/* Background Cyber Grid Pattern */
+.bg-cyber-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(22, 31, 48, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 31, 48, 0.4) 1px, transparent 1px);
+}
+
+.bg-cyber-grid-dense {
+  background-size: 16px 16px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+}
+
+/* Accessible focus ring for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #00f2fe;
+  outline-offset: 2px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bus-trace-active,
+  .bus-trace-reverse {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+}
+
