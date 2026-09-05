@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
+import KernelConsole from '../components/interactive/KernelConsole';
 import '../styles/global.css';
 
 interface Props {
@@ -11,34 +12,27 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark scroll-smooth scroll-pt-20">
   <head>
     <BaseHead title={title} description={description} />
   </head>
   <body class="bg-chassis-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-300 min-h-screen relative">
-    <!-- Subtle Background Engineering Grid -->
-    <div
-      class="fixed inset-0 bg-[linear-gradient(to_right,#161f3015_1px,transparent_1px),linear-gradient(to_bottom,#161f3015_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none z-0"
-      aria-hidden="true"
-    ></div>
+    <!-- Focused Vignette Background Layout -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#00f2fe08_1px,transparent_1px),linear-gradient(to_bottom,#00f2fe08_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+      <div class="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-cyan-500/5 to-transparent blur-3xl"></div>
+    </div>
 
-    <!-- Ambient Subtle Glow Nodes -->
-    <div
-      class="fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none z-0"
-      aria-hidden="true"
-    ></div>
-    <div
-      class="fixed bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none z-0"
-      aria-hidden="true"
-    ></div>
-
-    <!-- Main Container -->
+    <!-- Main Chassis Container -->
     <div class="relative z-10 flex flex-col min-h-screen">
       <slot name="header" />
-      <main class="flex-1">
+      <main class="flex-1 pt-6 sm:pt-8">
         <slot />
       </main>
       <slot name="footer" />
     </div>
+
+    <!-- Global Kernel Diagnostic Console Drawer Island -->
+    <KernelConsole client:idle />
   </body>
 </html>

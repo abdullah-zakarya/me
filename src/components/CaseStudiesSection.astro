@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import CaseStudyCard from './CaseStudyCard.astro';
-import { Layers, Network, Activity } from 'lucide-react';
+import { Layers, Network } from 'lucide-react';
 import { OscilloscopeWave } from './ui/CircuitSymbols';
 
 const allCaseStudies = await getCollection('case-studies');
@@ -10,7 +10,7 @@ const sortedCaseStudies = allCaseStudies.sort(
 );
 ---
 
-<section id="case-studies" class="relative py-16 md:py-24 border-t border-slate-800/80 bg-chassis-950 bg-cyber-grid-dense">
+<section id="case-studies" class="relative py-16 md:py-24 border-t border-slate-800/80 bg-chassis-950 bg-cyber-grid-dense scroll-mt-20">
   <!-- Subtle Circuit Border Accents -->
   <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent"></div>
 

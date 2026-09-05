@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { AlertTriangle, CheckCircle, RotateCcw, Activity, ArrowRight } from 'lucide-react';
+import { RotateCcw, Activity } from 'lucide-react';
+import { playClickSound, playTripHum, playCommitSound } from '../../lib/audioSystem';
 
 type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
 
@@ -13,11 +14,13 @@ export default function CircuitBreaker() {
   const threshold = 5;
 
   const simulateFailure = () => {
+    playClickSound();
     if (status === 'CLOSED') {
       const nextFailures = failureCount + 1;
       setFailureCount(nextFailures);
       if (nextFailures >= threshold) {
         setStatus('OPEN');
+        playTripHum();
         setLastAction(`Threshold reached (${nextFailures}/${threshold} errors). Circuit TRIPPED to OPEN! Fault isolated.`);
       } else {
         setLastAction(`Upstream 504 Gateway Timeout (${nextFailures}/${threshold} errors).`);
@@ -28,6 +31,7 @@ export default function CircuitBreaker() {
     } else if (status === 'HALF_OPEN') {
       // Canary failed! Re-trip immediately
       setStatus('OPEN');
+      playTripHum();
       setFailureCount(threshold);
       setSuccessfulProbes(0);
       setDlqCount((prev) => prev + 1);
@@ -36,6 +40,7 @@ export default function CircuitBreaker() {
   };
 
   const simulateSuccess = () => {
+    playClickSound();
     if (status === 'CLOSED') {
       setFailureCount(0);
       setLastAction('Upstream HTTP 200 OK: Processed in 42ms.');
@@ -49,6 +54,7 @@ export default function CircuitBreaker() {
         setStatus('CLOSED');
         setFailureCount(0);
         setSuccessfulProbes(0);
+        playCommitSound();
         setLastAction('Canary verified (2/2 probes passed). Circuit RESET to CLOSED (healthy).');
       } else {
         setLastAction(`Canary probe 1/2 passed. Waiting for second verification...`);
@@ -57,6 +63,7 @@ export default function CircuitBreaker() {
   };
 
   const triggerCanary = () => {
+    playClickSound();
     if (status === 'OPEN') {
       setStatus('HALF_OPEN');
       setSuccessfulProbes(0);
@@ -65,6 +72,7 @@ export default function CircuitBreaker() {
   };
 
   const handleReset = () => {
+    playClickSound();
     setStatus('CLOSED');
     setFailureCount(0);
     setDlqCount(0);

@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { ShoppingCart, AlertOctagon, CheckCircle2, XCircle, RotateCcw, Database } from 'lucide-react';
+import { ShoppingCart, AlertOctagon, CheckCircle2, XCircle, RotateCcw, Database, Terminal } from 'lucide-react';
+import { playClickSound, playCommitSound, playTripHum } from '../../lib/audioSystem';
+
+interface SqlLog {
+  id: string;
+  time: string;
+  type: 'tx' | 'sql' | 'ok' | 'fail' | 'info';
+  content: string;
+}
 
 export default function InventoryRace() {
   const [mode, setMode] = useState<'NAIVE' | 'ATOMIC'>('ATOMIC');
@@ -8,6 +16,20 @@ export default function InventoryRace() {
   const [userAStatus, setUserAStatus] = useState<'IDLE' | 'READING' | 'FULFILLED' | 'REJECTED'>('IDLE');
   const [userBStatus, setUserBStatus] = useState<'IDLE' | 'READING' | 'FULFILLED' | 'REJECTED'>('IDLE');
   const [outcome, setOutcome] = useState<string | null>(null);
+  const [logs, setLogs] = useState<SqlLog[]>([
+    {
+      id: 'init-inv',
+      time: '00:00.000',
+      type: 'info',
+      content: 'INVENTORY_STORE: SKU RTX-4090 initialized with stock = 1 (Mode: ATOMIC_SQL)',
+    },
+  ]);
+
+  const addLog = (type: SqlLog['type'], content: string) => {
+    const now = new Date();
+    const timeStr = `${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}.${String(now.getMilliseconds()).padStart(3, '0')}`;
+    setLogs((prev) => [{ id: Math.random().toString(), time: timeStr, type, content }, ...prev.slice(0, 10)]);
+  };
 
   const runRace = () => {
     if (isRacing) return;
@@ -16,27 +38,44 @@ export default function InventoryRace() {
     setUserAStatus('READING');
     setUserBStatus('READING');
     setOutcome(null);
+    playClickSound();
+
+    addLog('tx', `TX_START (isolation: READ COMMITTED) -- Spawning concurrent checkout threads (mode: ${mode})`);
 
     if (mode === 'NAIVE') {
+      addLog('sql', '-- Thread A: SELECT stock FROM products WHERE id = 1; -> Reads: 1');
+      addLog('sql', '-- Thread B: SELECT stock FROM products WHERE id = 1; -> Reads: 1');
+
       // Both read stock = 1 concurrently
       setTimeout(() => {
         // Both write stock = 0 simultaneously, resulting in double fulfillment and -1 stock
         setUserAStatus('FULFILLED');
         setUserBStatus('FULFILLED');
         setStock(-1);
+        playTripHum();
+        addLog('sql', '-- Thread A: UPDATE products SET stock = stock - 1 WHERE id = 1; (ROWS: 1) -> OK');
+        addLog('sql', '-- Thread B: UPDATE products SET stock = stock - 1 WHERE id = 1; (ROWS: 1) -> OK');
+        addLog('fail', 'ANOMALY: Both transactions committed unconditionally. Final stock = -1 (OVERSELL DEFECT)');
         setOutcome('CRITICAL DEFECT: Race condition allowed 2 orders for 1 inventory item. Final stock is -1 (Oversold).');
         setIsRacing(false);
       }, 700);
     } else {
       // Atomic mode: SQL conditional decrement
+      addLog('sql', '-- Thread A: UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock >= 1;');
+      addLog('sql', '-- Thread B: UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock >= 1;');
+
       setTimeout(() => {
         // User A succeeds first
         setUserAStatus('FULFILLED');
         setStock(0);
+        playCommitSound();
+        addLog('ok', '-- Thread A: UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock >= 1; (ROWS: 1) -> OK [COMMITTED]');
 
         setTimeout(() => {
           // User B affected_rows === 0, rejected cleanly
           setUserBStatus('REJECTED');
+          addLog('fail', '-- Thread B: UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock >= 1; (ROWS: 0) -> 400 CONFLICT [REJECTED]');
+          addLog('info', 'DATA INTEGRITY PRESERVED: Condition "stock >= 1" failed on Thread B. Zero overselling.');
           setOutcome('DATA INTEGRITY PRESERVED: User A acquired stock via atomic decrement. User B rejected (stock >= 1 failed). Zero overselling.');
           setIsRacing(false);
         }, 400);
@@ -50,10 +89,19 @@ export default function InventoryRace() {
     setUserBStatus('IDLE');
     setOutcome(null);
     setIsRacing(false);
+    playClickSound();
+    setLogs([
+      {
+        id: 'reset-inv',
+        time: '00:00.000',
+        type: 'info',
+        content: `INVENTORY_STORE: SKU RTX-4090 reset to stock = 1 (Mode: ${mode})`,
+      },
+    ]);
   };
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-chassis-900/90 shadow-2xl overflow-hidden font-mono text-xs">
+    <div className="rounded-lg border border-slate-800 bg-chassis-900/90 shadow-2xl overflow-hidden font-mono text-xs select-none">
       {/* Hardware Header */}
       <div className="px-4 py-3 bg-chassis-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -96,7 +144,7 @@ export default function InventoryRace() {
             onClick={handleReset}
             disabled={isRacing}
             aria-label="Reset simulation"
-            className="p-1 text-slate-400 hover:text-slate-200 disabled:opacity-50"
+            className="p-1 text-slate-400 hover:text-slate-200 disabled:opacity-50 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -253,10 +301,36 @@ export default function InventoryRace() {
           <button
             onClick={runRace}
             disabled={isRacing}
-            className="w-full sm:w-auto px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded shadow-[0_0_15px_rgba(0,242,254,0.3)] disabled:opacity-50 transition-all cursor-pointer whitespace-nowrap"
+            className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-cyan-400 hover:from-cyan-400 hover:to-cyan-300 text-slate-950 font-bold rounded shadow-[0_0_15px_rgba(0,242,254,0.3)] disabled:opacity-50 transition-all cursor-pointer whitespace-nowrap"
           >
             {isRacing ? 'RACING...' : 'RUN CONCURRENT ORDERS'}
           </button>
+        </div>
+
+        {/* Real-Time Syntax-Highlighted SQL Diagnostics Stream */}
+        <div className="rounded border border-slate-800 bg-chassis-950 overflow-hidden">
+          <div className="flex items-center justify-between px-3 py-2 bg-slate-950/80 border-b border-slate-800 text-[10px] text-slate-400">
+            <span className="flex items-center gap-1.5 font-bold text-slate-300">
+              <Terminal className="w-3 h-3 text-cyan-400" />
+              TERMINAL_DIAGNOSTICS_STREAM // CONCURRENCY_RACE_LOGS
+            </span>
+            <span className="text-cyan-400 font-bold">{logs.length} EVENTS RECORDED</span>
+          </div>
+
+          <div className="p-3 space-y-1 max-h-36 overflow-y-auto font-mono text-[11px] leading-relaxed bg-[#06090e]">
+            {logs.map((log) => (
+              <div key={log.id} className="flex items-start gap-2">
+                <span className="text-slate-600 text-[10px] shrink-0">[{log.time}]</span>
+                <div className="flex-1">
+                  {log.type === 'tx' && <span className="text-cyan-300 font-bold">{log.content}</span>}
+                  {log.type === 'sql' && <span className="text-blue-300">{log.content}</span>}
+                  {log.type === 'ok' && <span className="text-emerald-400 font-semibold">{log.content}</span>}
+                  {log.type === 'fail' && <span className="text-rose-400 font-semibold">{log.content}</span>}
+                  {log.type === 'info' && <span className="text-slate-400">{log.content}</span>}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Outcome Banner */}

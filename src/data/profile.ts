@@ -14,7 +14,7 @@ export const engineerProfile: EngineerProfileData = {
     uptime: '99.98%',
     region: 'Global Edge (Cloudflare)',
     architectureFocus: 'ACID Transactions, Event-Driven Topologies, Concurrency Safety',
-    primaryStack: ['NestJS', 'Node.js', 'PostgreSQL', 'RabbitMQ', 'Redis'],
+    primaryStack: ['TypeScript', 'Python', 'Node.js', 'SQL', 'PostgreSQL', 'RabbitMQ', 'Redis'],
   },
   contactLinks: [
     {

@@ -21,6 +21,7 @@ import {
   Server,
 } from 'lucide-react';
 import { projectBlueprints, type ProjectArchitectureBlueprint } from '../../data/projectBlueprints';
+import { playClickSound, playPacketSound } from '../../lib/audioSystem';
 
 interface Props {
   projectId: string;
@@ -44,6 +45,14 @@ const iconRegistry: Record<string, React.ElementType> = {
   Server,
 };
 
+// Node latency hops mapped to sequential stages for realistic packet tracing
+const stageLatencies: Record<number, Record<string, string>> = {
+  0: { client: '0.0ms', gateway: '+2.1ms' },
+  1: { gateway: '+2.1ms', outbox: '+4.8ms', tenantDb: '+5.2ms' },
+  2: { outbox: '+4.8ms', worker: '+8.4ms' },
+  3: { worker: '+8.4ms', vault: '+12.6ms' },
+};
+
 export default function ArchitectureExplorer({ projectId }: Props) {
   const blueprint: ProjectArchitectureBlueprint | undefined = projectBlueprints[projectId];
 
@@ -62,17 +71,16 @@ export default function ArchitectureExplorer({ projectId }: Props) {
 
   const currentStage = blueprint.stages[activeStep] || blueprint.stages[0];
 
-  // Auto-play simulation logic
+  // Auto-play simulation logic with sound feedback
   useEffect(() => {
     if (isSimulating) {
       timerRef.current = setInterval(() => {
         setActiveStep((prev) => {
-          if (prev >= blueprint.stages.length - 1) {
-            return 0;
-          }
-          return prev + 1;
+          const next = prev >= blueprint.stages.length - 1 ? 0 : prev + 1;
+          playPacketSound();
+          return next;
         });
-      }, 2200);
+      }, 2400);
     } else if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
@@ -84,7 +92,15 @@ export default function ArchitectureExplorer({ projectId }: Props) {
   }, [isSimulating, blueprint.stages.length]);
 
   const toggleSimulation = () => {
+    playClickSound();
     setIsSimulating((prev) => !prev);
+  };
+
+  const handleStepClick = (idx: number) => {
+    setActiveStep(idx);
+    setIsSimulating(false);
+    playClickSound();
+    playPacketSound();
   };
 
   // Node position helpers for SVG coordinate system (viewBox: 0 0 900 380)
@@ -114,10 +130,7 @@ export default function ArchitectureExplorer({ projectId }: Props) {
             {blueprint.stages.map((stage, idx) => (
               <button
                 key={stage.stepNumber}
-                onClick={() => {
-                  setActiveStep(idx);
-                  setIsSimulating(false);
-                }}
+                onClick={() => handleStepClick(idx)}
                 className={`px-2.5 py-1 text-[10px] font-bold rounded transition-all duration-200 ${
                   activeStep === idx
                     ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_8px_rgba(0,242,254,0.3)]'
@@ -131,7 +144,7 @@ export default function ArchitectureExplorer({ projectId }: Props) {
 
           <button
             onClick={toggleSimulation}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-bold transition-all duration-200 border ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-bold transition-all duration-200 border cursor-pointer ${
               isSimulating
                 ? 'bg-amber-500/10 text-amber-300 border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
                 : 'bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
@@ -152,7 +165,7 @@ export default function ArchitectureExplorer({ projectId }: Props) {
         </div>
       </div>
 
-      {/* Interactive Vector SVG Schematic Canvas */}
+      {/* Interactive Vector SVG Schematic Canvas with Dynamic Packet Bursts */}
       <div className="relative w-full overflow-x-auto bg-cyber-grid bg-[#06090e]">
         <svg
           viewBox="0 0 900 380"
@@ -161,8 +174,8 @@ export default function ArchitectureExplorer({ projectId }: Props) {
         >
           <defs>
             {/* Cyan Glow Filter */}
-            <filter id={`glow-${projectId}`} x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur" />
+            <filter id={`glow-${projectId}`} x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -173,6 +186,12 @@ export default function ArchitectureExplorer({ projectId }: Props) {
               <stop offset="0%" stopColor="#00f2fe" />
               <stop offset="100%" stopColor="#38bdf8" />
             </linearGradient>
+            {/* Radial Gradient for Luminescent Packet */}
+            <radialGradient id={`packet-glow-${projectId}`} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+              <stop offset="40%" stopColor="#00f2fe" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#00f2fe" stopOpacity="0" />
+            </radialGradient>
           </defs>
 
           {/* Grid Decorative Hairline Crosses */}
@@ -183,7 +202,7 @@ export default function ArchitectureExplorer({ projectId }: Props) {
             <line x1="20" y1="190" x2="880" y2="190" strokeDasharray="3 6" />
           </g>
 
-          {/* Render Circuit Buses */}
+          {/* Render Circuit Buses & Active Animated Packet Bursts */}
           {blueprint.buses.map((bus) => {
             const from = getNodeCoords(bus.fromNodeId);
             const to = getNodeCoords(bus.toNodeId);
@@ -199,7 +218,7 @@ export default function ArchitectureExplorer({ projectId }: Props) {
                 <path
                   d={pathD}
                   fill="none"
-                  stroke={isActive ? 'rgba(0, 242, 254, 0.2)' : '#1e293b'}
+                  stroke={isActive ? 'rgba(0, 242, 254, 0.25)' : '#1e293b'}
                   strokeWidth={isActive ? '4' : '2'}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -217,6 +236,19 @@ export default function ArchitectureExplorer({ projectId }: Props) {
                     className="bus-trace-active"
                     filter={`url(#glow-${projectId})`}
                   />
+                )}
+
+                {/* Animated Luminescent Packet Burst Traveling Along the Active Bus */}
+                {isActive && (
+                  <g>
+                    {/* Glowing Packet Burst Head */}
+                    <circle r="6" fill={`url(#packet-glow-${projectId})`} filter={`url(#glow-${projectId})`}>
+                      <animateMotion dur="1.4s" repeatCount="indefinite" path={pathD} />
+                    </circle>
+                    <circle r="2.5" fill="#ffffff">
+                      <animateMotion dur="1.4s" repeatCount="indefinite" path={pathD} />
+                    </circle>
+                  </g>
                 )}
 
                 {/* Protocol Annotation Pill on Conduit Center */}
@@ -250,12 +282,13 @@ export default function ArchitectureExplorer({ projectId }: Props) {
             );
           })}
 
-          {/* Render Architecture Nodes */}
+          {/* Render Architecture Nodes with Latency Badges */}
           {blueprint.nodes.map((node) => {
             const coords = getNodeCoords(node.id);
             const isActive = currentStage.activeNodeIds.includes(node.id);
             const isHovered = hoveredNodeId === node.id;
             const IconComponent = iconRegistry[node.iconName] || Cpu;
+            const nodeLatency = stageLatencies[activeStep]?.[node.id] || (isActive ? '+1.8ms' : null);
 
             return (
               <g
@@ -273,7 +306,7 @@ export default function ArchitectureExplorer({ projectId }: Props) {
                     width="150"
                     height="76"
                     rx="8"
-                    fill="rgba(0, 242, 254, 0.05)"
+                    fill="rgba(0, 242, 254, 0.08)"
                     stroke="#00f2fe"
                     strokeWidth="1.5"
                     strokeDasharray="4 2"
@@ -293,6 +326,33 @@ export default function ArchitectureExplorer({ projectId }: Props) {
                   strokeWidth={isActive ? '1.5' : '1'}
                   className="transition-all duration-200"
                 />
+
+                {/* Latency Badge on Packet Arrival */}
+                {isActive && nodeLatency && (
+                  <g transform="translate(0, -42)">
+                    <rect
+                      x="-26"
+                      y="-8"
+                      width="52"
+                      height="16"
+                      rx="3"
+                      fill="#06090e"
+                      stroke="#22c55e"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x="0"
+                      y="3.5"
+                      textAnchor="middle"
+                      fill="#4ade80"
+                      fontSize="8"
+                      fontFamily="monospace"
+                      fontWeight="bold"
+                    >
+                      {nodeLatency}
+                    </text>
+                  </g>
+                )}
 
                 {/* Node Corner Mechanical Marks */}
                 <text x="-65" y="-24" fill="#334155" fontSize="8" fontFamily="monospace">
@@ -369,20 +429,20 @@ export default function ArchitectureExplorer({ projectId }: Props) {
           <div className="flex items-center gap-1">
             <button
               onClick={() => {
-                setActiveStep((prev) => (prev > 0 ? prev - 1 : blueprint.stages.length - 1));
-                setIsSimulating(false);
+                const nextStep = activeStep > 0 ? activeStep - 1 : blueprint.stages.length - 1;
+                handleStepClick(nextStep);
               }}
-              className="p-1.5 rounded bg-chassis-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+              className="p-1.5 rounded bg-chassis-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
               aria-label="Previous Stage"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => {
-                setActiveStep((prev) => (prev < blueprint.stages.length - 1 ? prev + 1 : 0));
-                setIsSimulating(false);
+                const nextStep = activeStep < blueprint.stages.length - 1 ? activeStep + 1 : 0;
+                handleStepClick(nextStep);
               }}
-              className="p-1.5 rounded bg-chassis-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+              className="p-1.5 rounded bg-chassis-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer"
               aria-label="Next Stage"
             >
               <ChevronRight className="w-4 h-4" />

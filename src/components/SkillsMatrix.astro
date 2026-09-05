@@ -1,11 +1,11 @@
 ---
 import { academicCredential } from '../data/skills';
 import SkillsCircuitBoard from './interactive/SkillsCircuitBoard';
-import { Cpu, GraduationCap } from 'lucide-react';
+import { Cpu, GraduationCap, ArrowRight, Database } from 'lucide-react';
 ---
 
-<section id="skills" class="relative py-16 md:py-24 border-t border-slate-800/80 bg-chassis-950 bg-cyber-grid-dense">
-  <!-- Subtle Glowing Circuit Border -->
+<section id="skills" class="relative py-16 md:py-24 border-t border-slate-800/80 bg-chassis-950 bg-cyber-grid-dense scroll-mt-20">
+  <!-- Glowing Circuit Top Border -->
   <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent"></div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,30 +37,85 @@ import { Cpu, GraduationCap } from 'lucide-react';
       <SkillsCircuitBoard client:visible />
     </div>
 
-    <!-- Academic Credentials Module -->
-    <div class="p-6 sm:p-8 rounded-lg border border-slate-800 bg-chassis-900/90 font-mono">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="space-y-2">
-          <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold">
-            <GraduationCap className="w-4 h-4" />
-            <span>ACADEMIC_CREDENTIALS // FOUNDATIONAL_GROUNDING</span>
-          </div>
-          <h3 class="text-xl font-display font-bold text-white">
-            {academicCredential.degree}
-          </h3>
-          <div class="text-slate-400 text-xs">
-            {academicCredential.institution} — {academicCredential.location}
-          </div>
-        </div>
+    <!-- Re-Anchored Domain Foundation: Financial Integrity to ACID Architecture Bridge -->
+    <div class="relative p-6 sm:p-8 rounded-lg border border-slate-800 bg-chassis-900/90 font-mono overflow-hidden shadow-xl">
+      <!-- Background Interconnecting PCB Bus Trace Bridge -->
+      <div class="hidden md:block absolute inset-0 pointer-events-none opacity-30">
+        <svg viewBox="0 0 1000 160" class="w-full h-full" preserveAspectRatio="none">
+          <path
+            d="M 280 80 L 480 80 L 520 40 L 750 40"
+            fill="none"
+            stroke="#00f2fe"
+            stroke-width="2"
+            stroke-dasharray="8 8"
+            class="bus-trace-active"
+          />
+          <circle cx="280" cy="80" r="4" fill="#00f2fe" />
+          <circle cx="750" cy="40" r="4" fill="#22c55e" />
+        </svg>
+      </div>
 
-        <div class="w-full md:w-auto">
-          <div class="text-[11px] text-slate-500 uppercase mb-2 font-bold">CORE DOMAIN FOUNDATIONS:</div>
-          <div class="flex flex-wrap gap-2">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left: Academic Domain Anchor -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold tracking-wider">
+            <GraduationCap className="w-4 h-4" />
+            <span>DOMAIN_FOUNDATION // FINANCIAL_INTEGRITY</span>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white flex items-center gap-2">
+            <span>{academicCredential.degree}</span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-400 font-normal">
+              {academicCredential.institution}
+            </span>
+          </h3>
+          <p class="text-slate-300 font-sans text-xs leading-relaxed">
+            Formal training in double-entry bookkeeping, enterprise auditing, and operations research—directly informing mathematical rigor in distributed ledger balancing and zero-data-loss system design.
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-1">
             {academicCredential.focusAreas.map((area) => (
-              <span class="px-3 py-1 rounded bg-slate-950 border border-slate-800 text-slate-300 text-xs">
+              <span class="px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-slate-400 text-[11px]">
                 {area}
               </span>
             ))}
+          </div>
+        </div>
+
+        <!-- Bus Interconnect Indicator -->
+        <div class="hidden lg:flex lg:col-span-1 justify-center">
+          <div class="flex flex-col items-center gap-1 text-cyan-400">
+            <span class="text-[9px] uppercase font-bold tracking-tighter">BUS</span>
+            <ArrowRight className="w-4 h-4 text-cyan-400 animate-pulse" />
+          </div>
+        </div>
+
+        <!-- Right: Bridge to Atomic Payment & Outbox Architecture -->
+        <div class="lg:col-span-5 p-4 rounded bg-slate-950/80 border border-cyan-500/30 space-y-2.5">
+          <div class="flex items-center justify-between text-[10px] text-slate-400">
+            <span class="text-cyan-400 font-bold flex items-center gap-1.5">
+              <Database className="w-3.5 h-3.5 text-cyan-400" />
+              <span>TRANSLATION TO DISTRIBUTED SYSTEMS</span>
+            </span>
+            <span class="text-emerald-400 font-bold">[ACID RIGOR]</span>
+          </div>
+
+          <div class="space-y-1.5 text-xs text-slate-300 font-sans">
+            <div class="flex items-start gap-2">
+              <span class="font-mono text-cyan-400 text-[11px] shrink-0">01.</span>
+              <span><strong>Double-Entry Ledger Balancing:</strong> Informs the <em>Transactional Outbox</em> dual-phase commit, preventing partial payments or orphan event publications.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="font-mono text-cyan-400 text-[11px] shrink-0">02.</span>
+              <span><strong>Audit Trail Immutability:</strong> Mirrored in atomic Compare-and-Swap (CAS) state machines with immutable event sinks and cryptographic audit logs.</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400">
+            <span>BRIDGE STATUS: ACTIVE LINK</span>
+            <a href="#case-studies" class="text-cyan-300 hover:text-cyan-200 flex items-center gap-1 font-mono font-bold">
+              <span>EXPLORE PAYMENT OUTBOX BLUEPRINT</span>
+              <ArrowRight className="w-3 h-3" />
+            </a>
           </div>
         </div>
       </div>

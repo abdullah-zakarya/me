@@ -19,7 +19,8 @@ import {
   Activity,
   CheckCircle2,
 } from 'lucide-react';
-import { skillsTopologyNodes, skillTiers, type SkillTopologyNode } from '../../data/skillsTopology';
+import { skillsTopologyNodes, skillTiers } from '../../data/skillsTopology';
+import { playClickSound } from '../../lib/audioSystem';
 
 const iconMap: Record<string, React.ElementType> = {
   Terminal,
@@ -53,7 +54,7 @@ const simulatorNames: Record<string, string> = {
 
 export default function SkillsCircuitBoard() {
   const [selectedTier, setSelectedTier] = useState<number | 'all'>('all');
-  const [activeSkillId, setActiveSkillId] = useState<string>('postgres');
+  const [activeSkillId, setActiveSkillId] = useState<string>('outbox-pattern');
   const [hoveredSkillId, setHoveredSkillId] = useState<string | null>(null);
 
   const activeSkill =
@@ -64,18 +65,41 @@ export default function SkillsCircuitBoard() {
       ? skillsTopologyNodes
       : skillsTopologyNodes.filter((s) => s.tier === selectedTier);
 
-  // Check if a skill is connected to the currently active skill
+  // Relational dependency check: Is a skill directly connected to the active inspected skill?
   const isConnected = (skillId: string) => {
     return activeSkill.connectedSkillIds.includes(skillId);
   };
 
+  const handleCardHover = (skillId: string) => {
+    setHoveredSkillId(skillId);
+    // Dispatch signal pulse to interconnected data bus
+    window.dispatchEvent(
+      new CustomEvent('bus:pulse', {
+        detail: { skillId, source: 'SKILLS_MATRIX' },
+      })
+    );
+  };
+
+  const handleCardClick = (skillId: string) => {
+    setActiveSkillId(skillId);
+    playClickSound();
+    window.dispatchEvent(
+      new CustomEvent('bus:pulse', {
+        detail: { skillId, source: 'SKILLS_BUS_CLICK' },
+      })
+    );
+  };
+
   return (
     <div className="space-y-8 font-mono select-none">
-      {/* Tier Filter Ribbon */}
+      {/* Tier Filter Ribbon & Bus Telemetry Status */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => setSelectedTier('all')}
+            onClick={() => {
+              setSelectedTier('all');
+              playClickSound();
+            }}
             className={`px-3 py-1.5 rounded text-xs font-bold transition-all duration-200 border ${
               selectedTier === 'all'
                 ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-[0_0_12px_rgba(0,242,254,0.3)]'
@@ -88,7 +112,10 @@ export default function SkillsCircuitBoard() {
           {skillTiers.map((t) => (
             <button
               key={t.tier}
-              onClick={() => setSelectedTier(t.tier)}
+              onClick={() => {
+                setSelectedTier(t.tier);
+                playClickSound();
+              }}
               className={`px-3 py-1.5 rounded text-xs font-bold transition-all duration-200 border ${
                 selectedTier === t.tier
                   ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-[0_0_12px_rgba(0,242,254,0.3)]'
@@ -100,58 +127,62 @@ export default function SkillsCircuitBoard() {
           ))}
         </div>
 
-        <div className="text-[11px] text-slate-500 flex items-center gap-2">
+        <div className="text-[11px] text-slate-400 flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          <span>CIRCUIT_BUS: ACTIVE // RELATIONAL_LINKING_ENGAGED</span>
+          <span className="text-slate-500">CIRCUIT_BUS:</span>
+          <span className="text-cyan-400 font-bold">RELATIONAL LINKAGE ENGAGED</span>
         </div>
       </div>
 
-      {/* Grid of Skill Microchip Cards */}
+      {/* Grid of Skill Microchip Cards with Interconnected Dimming / Illumination */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {filteredSkills.map((skill) => {
           const IconComponent = iconMap[skill.icon] || Cpu;
           const isSelected = activeSkill.id === skill.id;
           const isRelated = isConnected(skill.id);
+          const isDimmed = !isSelected && !isRelated;
 
           return (
             <div
               key={skill.id}
-              onClick={() => setActiveSkillId(skill.id)}
-              onMouseEnter={() => setHoveredSkillId(skill.id)}
+              onClick={() => handleCardClick(skill.id)}
+              onMouseEnter={() => handleCardHover(skill.id)}
               onMouseLeave={() => setHoveredSkillId(null)}
-              className={`relative p-4 rounded-lg transition-all duration-200 cursor-pointer overflow-hidden border ${
+              className={`relative p-4 rounded-lg transition-all duration-300 cursor-pointer overflow-hidden border ${
                 isSelected
-                  ? 'bg-chassis-900 border-cyan-400 shadow-[0_0_20px_rgba(0,242,254,0.25)] scale-[1.02]'
+                  ? 'bg-chassis-900 border-cyan-400 shadow-[0_0_25px_rgba(0,242,254,0.3)] scale-[1.02] ring-1 ring-cyan-400/50 z-20'
                   : isRelated
-                  ? 'bg-chassis-900/80 border-cyan-500/50 shadow-[0_0_10px_rgba(0,242,254,0.15)] ring-1 ring-cyan-500/30'
-                  : 'bg-chassis-950/90 border-slate-800/90 hover:border-slate-700 hover:bg-chassis-900/60'
+                  ? 'bg-chassis-900/90 border-cyan-500/60 shadow-[0_0_14px_rgba(0,242,254,0.2)] ring-1 ring-cyan-500/40 z-10'
+                  : isDimmed
+                  ? 'bg-chassis-950/70 border-slate-850 opacity-40 hover:opacity-100 hover:border-slate-700'
+                  : 'bg-chassis-950/90 border-slate-800/90'
               }`}
             >
               {/* Corner Electrical Pin Accents */}
-              <div className="absolute top-1 left-2 flex gap-1">
+              <div className="absolute top-1.5 left-2 flex gap-1 pointer-events-none">
                 <span className="w-1 h-1 rounded-full bg-slate-700"></span>
                 <span className="w-1 h-1 rounded-full bg-slate-700"></span>
               </div>
-              <div className="absolute top-1 right-2 flex gap-1">
-                <span className={`w-1 h-1 rounded-full ${isSelected ? 'bg-cyan-400' : 'bg-slate-700'}`}></span>
-                <span className={`w-1 h-1 rounded-full ${isSelected ? 'bg-cyan-400' : 'bg-slate-700'}`}></span>
+              <div className="absolute top-1.5 right-2 flex gap-1 pointer-events-none">
+                <span className={`w-1 h-1 rounded-full ${isSelected ? 'bg-cyan-400' : isRelated ? 'bg-cyan-500/80' : 'bg-slate-700'}`}></span>
+                <span className={`w-1 h-1 rounded-full ${isSelected ? 'bg-cyan-400' : isRelated ? 'bg-cyan-500/80' : 'bg-slate-700'}`}></span>
               </div>
 
               {/* Related Connected Pulse Badge */}
               {isRelated && !isSelected && (
-                <div className="absolute top-2 right-3 font-mono text-[9px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40 animate-pulse">
-                  BUS_LINK
+                <div className="absolute top-2 right-4 font-mono text-[9px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/50 animate-pulse">
+                  DEPENDENCY_NODE
                 </div>
               )}
 
               {/* Header: Icon & Tier */}
               <div className="flex items-center justify-between mt-1 mb-2">
                 <div
-                  className={`w-8 h-8 rounded flex items-center justify-center border ${
+                  className={`w-8 h-8 rounded flex items-center justify-center border transition-colors ${
                     isSelected
                       ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300 shadow-[0_0_8px_rgba(0,242,254,0.4)]'
                       : isRelated
-                      ? 'bg-cyan-950/40 border-cyan-500/40 text-cyan-400'
+                      ? 'bg-cyan-950/50 border-cyan-500/40 text-cyan-400'
                       : 'bg-slate-900 border-slate-800 text-slate-400'
                   }`}
                 >
@@ -173,25 +204,39 @@ export default function SkillsCircuitBoard() {
                 </p>
               </div>
 
-              {/* Telemetry Proficiency Gauge */}
-              <div className="mt-3 pt-3 border-t border-slate-800/80">
-                <div className="flex items-center justify-between text-[10px] text-slate-500 mb-1">
-                  <span>TELEMETRY_INDEX</span>
-                  <span className={`font-bold ${isSelected ? 'text-cyan-300' : 'text-slate-400'}`}>
-                    {skill.proficiency}%
-                  </span>
+              {/* Verified Architectural Capabilities Ribbon (Replaces Arbitrary %) */}
+              <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-2">
+                <div className="flex flex-wrap gap-1 text-[9px]">
+                  {skill.capabilities.map((cap, idx) => (
+                    <span
+                      key={cap}
+                      className={`px-1.5 py-0.5 rounded border font-mono ${
+                        isSelected
+                          ? 'bg-cyan-950/70 border-cyan-500/40 text-cyan-300'
+                          : 'bg-slate-950/80 border-slate-800 text-slate-400'
+                      }`}
+                    >
+                      {cap}
+                      {idx < skill.capabilities.length - 1 ? '' : ''}
+                    </span>
+                  ))}
                 </div>
-                <div className="w-full h-1 bg-slate-900 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${
-                      isSelected
-                        ? 'bg-gradient-to-r from-cyan-500 to-cyan-300 shadow-[0_0_6px_rgba(0,242,254,0.8)]'
-                        : isRelated
-                        ? 'bg-cyan-500/70'
-                        : 'bg-slate-700'
-                    }`}
-                    style={{ width: `${skill.proficiency}%` }}
-                  ></div>
+
+                {/* Production Verification / Metrics Indicator */}
+                <div className="flex items-center justify-between text-[10px] pt-1 text-slate-500">
+                  {skill.testsPassing ? (
+                    <span className="text-emerald-400 flex items-center gap-1 font-semibold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      TESTS: {skill.testsPassing} PASSING
+                    </span>
+                  ) : (
+                    <span className="text-slate-400">{skill.verifiedIn}</span>
+                  )}
+                  {skill.throughput && (
+                    <span className="text-cyan-400 font-mono font-medium text-[9px] truncate max-w-[110px]">
+                      {skill.throughput}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -223,7 +268,7 @@ export default function SkillsCircuitBoard() {
             {/* Left: Summary & Connected Architectural Concepts */}
             <div className="md:col-span-6 space-y-3">
               <div className="text-[11px] text-slate-500 uppercase tracking-wider font-bold">
-                CONNECTED ARCHITECTURAL PATTERNS & RUNTIMES:
+                CONNECTED ARCHITECTURAL PATTERNS & DEPENDENCY NODES:
               </div>
               <div className="flex flex-wrap gap-2">
                 {activeSkill.connectedSkillIds.map((cid) => {
@@ -231,7 +276,7 @@ export default function SkillsCircuitBoard() {
                   return (
                     <button
                       key={cid}
-                      onClick={() => setActiveSkillId(cid)}
+                      onClick={() => handleCardClick(cid)}
                       className="px-2.5 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-cyan-500/30 hover:border-cyan-400 text-cyan-300 text-xs flex items-center gap-1.5 transition-all"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>

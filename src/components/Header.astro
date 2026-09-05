@@ -1,12 +1,12 @@
 ---
-import { engineerProfile, navigationItems } from '../data/profile';
-import { Download, Terminal, Activity, Menu, X, Radio } from 'lucide-react';
+import { engineerProfile } from '../data/profile';
+import { Download, Menu, Volume2, VolumeX } from 'lucide-react';
 import { OscilloscopeWave } from './ui/CircuitSymbols';
 ---
 
-<header class="sticky top-0 z-50 w-full bg-chassis-950/90 backdrop-blur-md border-b border-slate-800/80 font-mono text-xs">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-    <!-- Left: Core System Identifier & Live Pulse -->
+<header class="sticky top-0 z-50 w-full h-16 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 font-mono text-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+    <!-- Left: Split-Chassis Core System Identifier & Hardware Telemetry -->
     <div class="flex items-center gap-3">
       <a href="/" class="flex items-center gap-2 group">
         <div class="relative flex items-center justify-center w-3 h-3">
@@ -21,8 +21,8 @@ import { OscilloscopeWave } from './ui/CircuitSymbols';
         </span>
       </a>
 
-      <!-- Telemetry Badge (Desktop) -->
-      <div class="hidden lg:flex items-center gap-3 ml-4 pl-4 border-l border-slate-800 text-[11px] text-slate-400">
+      <!-- Hardware Telemetry Dock (Desktop) -->
+      <div class="hidden lg:flex items-center gap-3 ml-3 pl-3 border-l border-slate-800 text-[11px] text-slate-400">
         <span class="text-emerald-400 font-bold flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           LINK: OPTIMAL
@@ -30,81 +30,141 @@ import { OscilloscopeWave } from './ui/CircuitSymbols';
         <span class="text-slate-600">|</span>
         <span class="text-cyan-400">BUS: 1.2 GBPS</span>
         <span class="text-slate-600">|</span>
-        <OscilloscopeWave className="w-16 h-3 text-cyan-400/70" mode="pulse" />
+        <!-- Explicit Overflow-Hidden Wrapper for Waveform Alignment -->
+        <div class="w-12 h-6 overflow-hidden flex items-center justify-center">
+          <OscilloscopeWave className="w-12 h-5 text-emerald-400/80" mode="pulse" />
+        </div>
       </div>
     </div>
 
-    <!-- Desktop Navigation Links -->
-    <nav class="hidden md:flex items-center gap-6">
-      <a href="#architecture" class="text-slate-300 hover:text-cyan-400 transition-colors">
-        [TOPOLOGY]
-      </a>
-      <a href="#simulators" class="text-slate-300 hover:text-cyan-400 transition-colors">
-        [SIMULATORS]
-      </a>
-      <a href="#case-studies" class="text-slate-300 hover:text-cyan-400 transition-colors">
-        [CASE_STUDIES]
-      </a>
-      <a href="#skills" class="text-slate-300 hover:text-cyan-400 transition-colors">
-        [SKILLS]
-      </a>
-      <a href="#contact" class="text-slate-300 hover:text-cyan-400 transition-colors">
-        [CONTACT]
-      </a>
+    <!-- Right: Navigation, Sensory Audio Toggle & Primary CTA -->
+    <div class="flex items-center gap-4 sm:gap-6">
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-5">
+        <a href="#architecture" class="text-slate-300 hover:text-cyan-400 transition-colors">
+          [TOPOLOGY]
+        </a>
+        <a href="#simulators" class="text-slate-300 hover:text-cyan-400 transition-colors">
+          [SIMULATORS]
+        </a>
+        <a href="#case-studies" class="text-slate-300 hover:text-cyan-400 transition-colors">
+          [RUNBOOKS]
+        </a>
+        <a href="#skills" class="text-slate-300 hover:text-cyan-400 transition-colors">
+          [SKILLS]
+        </a>
+        <a href="#contact" class="text-slate-300 hover:text-cyan-400 transition-colors">
+          [CONTACT]
+        </a>
+      </nav>
+
+      <!-- Hardware Audio Telemetry Switch -->
+      <button
+        id="audio-toggle-btn"
+        aria-label="Toggle hardware audio telemetry"
+        title="Toggle synthesized Web Audio telemetry"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-chassis-900 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/40 text-[10px] font-mono transition-all select-none"
+      >
+        <span id="audio-icon-off" class="flex items-center">
+          <VolumeX className="w-3.5 h-3.5 text-slate-500" />
+        </span>
+        <span id="audio-icon-on" class="hidden items-center">
+          <Volume2 className="w-3.5 h-3.5 text-cyan-400" />
+        </span>
+        <span id="audio-label">AUDIO: OFF</span>
+      </button>
 
       <!-- Primary Action: Download CV -->
       <a
         href={engineerProfile.cvDownloadUrl}
         download={engineerProfile.cvFilename}
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 rounded transition-all duration-200 font-semibold shadow-[0_0_12px_rgba(0,242,254,0.15)] hover:shadow-[0_0_18px_rgba(0,242,254,0.3)] active:translate-y-0.5"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 rounded transition-all duration-200 font-semibold shadow-[0_0_12px_rgba(0,242,254,0.15)] hover:shadow-[0_0_18px_rgba(0,242,254,0.3)] active:translate-y-0.5"
       >
         <Download className="w-3.5 h-3.5" />
         <span>GET CV.PDF</span>
       </a>
-    </nav>
 
-    <!-- Mobile Menu Button -->
-    <div class="md:hidden flex items-center gap-2">
-      <a
-        href={engineerProfile.cvDownloadUrl}
-        download={engineerProfile.cvFilename}
-        class="inline-flex items-center gap-1 px-2.5 py-1 bg-cyan-500/10 text-cyan-400 border border-cyan-500/40 rounded text-[11px]"
-      >
-        <Download className="w-3 h-3" />
-        <span>CV</span>
-      </a>
-      <button
-        id="mobile-menu-btn"
-        aria-label="Toggle navigation menu"
-        class="p-1.5 text-slate-400 hover:text-cyan-400 rounded border border-slate-800"
-      >
-        <Menu className="w-4 h-4" />
-      </button>
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden flex items-center gap-2">
+        <a
+          href={engineerProfile.cvDownloadUrl}
+          download={engineerProfile.cvFilename}
+          class="inline-flex sm:hidden items-center gap-1 px-2.5 py-1 bg-cyan-500/10 text-cyan-400 border border-cyan-500/40 rounded text-[11px]"
+        >
+          <Download className="w-3 h-3" />
+          <span>CV</span>
+        </a>
+        <button
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          class="p-1.5 text-slate-400 hover:text-cyan-400 rounded border border-slate-800"
+        >
+          <Menu className="w-4 h-4" />
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- Mobile Dropdown Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-chassis-950 px-4 py-4 space-y-3">
+  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-md px-4 py-4 space-y-3 font-mono text-xs">
     <a href="#architecture" class="block text-slate-300 hover:text-cyan-400 py-1">[TOPOLOGY]</a>
     <a href="#simulators" class="block text-slate-300 hover:text-cyan-400 py-1">[SIMULATORS]</a>
-    <a href="#case-studies" class="block text-slate-300 hover:text-cyan-400 py-1">[CASE_STUDIES]</a>
+    <a href="#case-studies" class="block text-slate-300 hover:text-cyan-400 py-1">[RUNBOOKS]</a>
     <a href="#skills" class="block text-slate-300 hover:text-cyan-400 py-1">[SKILLS]</a>
     <a href="#contact" class="block text-slate-300 hover:text-cyan-400 py-1">[CONTACT]</a>
   </div>
 </header>
 
 <script>
+  import { isAudioEnabled, setAudioEnabled } from '../lib/audioSystem';
+
+  // Mobile menu toggle
   const btn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
   if (btn && menu) {
     btn.addEventListener('click', () => {
       menu.classList.toggle('hidden');
     });
-    // Close on navigation link click
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         menu.classList.add('hidden');
       });
     });
   }
+
+  // Audio Telemetry Toggle
+  const audioBtn = document.getElementById('audio-toggle-btn');
+  const audioLabel = document.getElementById('audio-label');
+  const iconOff = document.getElementById('audio-icon-off');
+  const iconOn = document.getElementById('audio-icon-on');
+
+  function updateAudioUI(enabled: boolean) {
+    if (audioLabel) audioLabel.textContent = enabled ? 'AUDIO: ON' : 'AUDIO: OFF';
+    if (iconOff && iconOn) {
+      if (enabled) {
+        iconOff.classList.add('hidden');
+        iconOn.classList.remove('hidden');
+        audioBtn?.classList.add('border-cyan-500/60', 'bg-cyan-950/40', 'text-cyan-300');
+        audioBtn?.classList.remove('border-slate-700', 'bg-chassis-900', 'text-slate-400');
+      } else {
+        iconOff.classList.remove('hidden');
+        iconOn.classList.add('hidden');
+        audioBtn?.classList.remove('border-cyan-500/60', 'bg-cyan-950/40', 'text-cyan-300');
+        audioBtn?.classList.add('border-slate-700', 'bg-chassis-900', 'text-slate-400');
+      }
+    }
+  }
+
+  // Init state
+  updateAudioUI(isAudioEnabled());
+
+  audioBtn?.addEventListener('click', () => {
+    const nextState = !isAudioEnabled();
+    setAudioEnabled(nextState);
+    updateAudioUI(nextState);
+  });
+
+  window.addEventListener('audio:toggle', ((e: CustomEvent<{ enabled: boolean }>) => {
+    updateAudioUI(e.detail.enabled);
+  }) as EventListener);
 </script>
