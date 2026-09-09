@@ -62,7 +62,6 @@ export const engineerProfile: EngineerProfileData = {
 
 export const navigationItems: NavigationItem[] = [
   { label: 'Architecture', href: '#architecture' },
-  { label: 'Simulators', href: '#simulators' },
   { label: 'Case Studies', href: '#case-studies' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },

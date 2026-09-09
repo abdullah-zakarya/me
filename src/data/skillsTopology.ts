@@ -3,6 +3,8 @@ export interface SkillTopologyNode {
   name: string;
   tier: 1 | 2 | 3 | 4;
   tierLabel: string;
+  techKey: string;
+  brandColor: string;
   icon: string;
   tagline: string;
   capabilities: string[]; // e.g. ['EVENT_LOOP', 'CLUSTER_FORK', 'STREAM_PIPES']
@@ -25,9 +27,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   // Tier 1: Core Runtimes & Protocols
   {
     id: 'typescript',
-    name: 'TypeScript (Strict)',
+    name: 'TypeScript',
     tier: 1,
     tierLabel: 'L1: Core Runtimes',
+    techKey: 'typescript',
+    brandColor: '#3178C6',
     icon: 'Terminal',
     tagline: 'End-to-end type safety, AST manipulation, and strict domain modeling',
     capabilities: ['STRICT_AST', 'GENERICS', 'DOMAIN_PRIMITIVES'],
@@ -39,9 +43,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'nodejs',
-    name: 'Node.js (v20+)',
+    name: 'Node.js',
     tier: 1,
     tierLabel: 'L1: Core Runtimes',
+    techKey: 'nodejs',
+    brandColor: '#5FA04E',
     icon: 'Cpu',
     tagline: 'High-throughput async event loops, cluster workers, and stream processing',
     capabilities: ['EVENT_LOOP', 'CLUSTER_FORK', 'STREAM_PIPES'],
@@ -54,9 +60,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'python',
-    name: 'Python (FastAPI/Inference)',
+    name: 'Python',
     tier: 1,
     tierLabel: 'L1: Core Runtimes',
+    techKey: 'python',
+    brandColor: '#3776AB',
     icon: 'Code2',
     tagline: 'High-throughput ingestion workers, Florence-2 bindings, and vector generation',
     capabilities: ['ASYNC_IO', 'MODEL_BINDINGS', 'VECTOR_GEN'],
@@ -68,9 +76,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'sql',
-    name: 'SQL (PostgreSQL DDL/DML)',
+    name: 'PostgreSQL SQL',
     tier: 1,
     tierLabel: 'L1: Core Runtimes',
+    techKey: 'postgres',
+    brandColor: '#336791',
     icon: 'Database',
     tagline: 'Complex query optimization, transaction isolation levels, and EXPLAIN ANALYZE',
     capabilities: ['EXPLAIN_ANALYZE', 'ISOLATION_LEVELS', 'DDL_MIGRATIONS'],
@@ -85,9 +95,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   // Tier 2: Storage Engines & Concurrency
   {
     id: 'postgres',
-    name: 'PostgreSQL (Multi-Tenant)',
+    name: 'PostgreSQL',
     tier: 2,
     tierLabel: 'L2: Storage & Concurrency',
+    techKey: 'postgres',
+    brandColor: '#336791',
     icon: 'Database',
     tagline: 'Row-level locking, schema-per-tenant isolation, and ACID consistency',
     capabilities: ['ROW_LOCKS', 'SCHEMA_PER_TENANT', 'ACID_MVCC'],
@@ -99,9 +111,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'redis',
-    name: 'Redis (Mutex & Caching)',
+    name: 'Redis',
     tier: 2,
     tierLabel: 'L2: Storage & Concurrency',
+    techKey: 'redis',
+    brandColor: '#DC382D',
     icon: 'Zap',
     tagline: 'Distributed redlock mutexes, token bucket rate-limiting, and tag-based invalidation',
     capabilities: ['REDLOCK_MUTEX', 'PIPELINE_DEL', 'PUB_SUB'],
@@ -114,9 +128,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'cas-locks',
-    name: 'Atomic CAS & Row Locks',
+    name: 'CAS & Row Locks',
     tier: 2,
     tierLabel: 'L2: Storage & Concurrency',
+    techKey: 'mutex',
+    brandColor: '#F59E0B',
     icon: 'ShieldCheck',
     tagline: 'Conditional atomic state updates (WHERE version=x) eliminating race conditions',
     capabilities: ['OCC', 'RAW_SQL', 'GRACE_PERIOD'],
@@ -129,9 +145,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'vector-db',
-    name: 'pgvector & Embeddings',
+    name: 'pgvector Dense Store',
     tier: 2,
     tierLabel: 'L2: Storage & Concurrency',
+    techKey: 'vector',
+    brandColor: '#00F2FE',
     icon: 'Layers',
     tagline: 'HNSW vector indexing, cosine similarity lookups, and memory-quantized stores',
     capabilities: ['HNSW_INDEX', 'COSINE_SIMILARITY', 'QUANTIZED_STORE'],
@@ -146,6 +164,8 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
     name: 'Prisma ORM',
     tier: 2,
     tierLabel: 'L2: Storage & Concurrency',
+    techKey: 'prisma',
+    brandColor: '#00F2FE',
     icon: 'FileCode2',
     tagline: 'Type-safe queries, migration pipelines, and multi-tenant schema partitioning',
     capabilities: ['TRANSACTION_CLIENT', 'MULTI_SCHEMA', 'TYPE_GENERATOR'],
@@ -159,9 +179,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   // Tier 3: Messaging & Event Fabrics
   {
     id: 'rabbitmq',
-    name: 'RabbitMQ (AMQP 0-9-1)',
+    name: 'RabbitMQ (AMQP)',
     tier: 3,
     tierLabel: 'L3: Messaging Fabrics',
+    techKey: 'rabbitmq',
+    brandColor: '#FF6600',
     icon: 'Cpu',
     tagline: 'Topic/direct routing exchanges, prefetch tuning, and durable consumer pools',
     capabilities: ['AMQP_0_9_1', 'TOPIC_EXCHANGES', 'PREFETCH_TUNING'],
@@ -177,6 +199,8 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
     name: 'Transactional Outbox',
     tier: 3,
     tierLabel: 'L3: Messaging Fabrics',
+    techKey: 'rabbitmq',
+    brandColor: '#FF6600',
     icon: 'GitFork',
     tagline: 'Dual-phase atomic message publication ensuring exactly-once and at-least-once SLAs',
     capabilities: ['TWO_PHASE_COMMIT', 'POLL_SWEEP', 'AT_LEAST_ONCE'],
@@ -188,9 +212,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'dlq',
-    name: 'Dead-Letter Exchanges (DLQ)',
+    name: 'Dead-Letter Queue (DLQ)',
     tier: 3,
     tierLabel: 'L3: Messaging Fabrics',
+    techKey: 'dlq',
+    brandColor: '#F43F5E',
     icon: 'AlertTriangle',
     tagline: 'Automated poison-pill quarantine, exponential backoff retries, and jitter alarms',
     capabilities: ['POISON_PILL_ISOLATE', 'EXP_BACKOFF', 'CIRCUIT_TRIP'],
@@ -203,9 +229,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'websockets',
-    name: 'WebSockets & Socket Streams',
+    name: 'WebSockets Stream',
     tier: 3,
     tierLabel: 'L3: Messaging Fabrics',
+    techKey: 'websockets',
+    brandColor: '#38BDF8',
     icon: 'Radio',
     tagline: 'Full-duplex real-time communication, heartbeat pings, and socket deduplication',
     capabilities: ['FULL_DUPLEX', 'HEARTBEAT_PINGS', 'SOCKET_DEDUP'],
@@ -219,9 +247,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   // Tier 4: Infrastructure & Architecture
   {
     id: 'clean-arch',
-    name: 'Clean Architecture & DDD',
+    name: 'Clean Architecture',
     tier: 4,
     tierLabel: 'L4: Architecture & Infra',
+    techKey: 'docker',
+    brandColor: '#2496ED',
     icon: 'Layers',
     tagline: 'Domain boundary isolation, ports & adapters, testable aggregate roots',
     capabilities: ['HEXAGONAL_PORTS', 'AGGREGATE_ROOTS', 'INVERSION_OF_CONTROL'],
@@ -233,9 +263,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'temporal-engine',
-    name: '8-Stage Polymorphic Engine',
+    name: '8-Stage FSM Engine',
     tier: 4,
     tierLabel: 'L4: Architecture & Infra',
+    techKey: 'fsm',
+    brandColor: '#A855F7',
     icon: 'Workflow',
     tagline: 'Formal finite state machine orchestrating non-linear order and payment lifecycles',
     capabilities: ['8_STAGE_FSM', 'POLYMORPHIC_LIFECYCLE', 'STATE_INVARIANTS'],
@@ -247,9 +279,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'docker',
-    name: 'Docker & Containerization',
+    name: 'Docker Containers',
     tier: 4,
     tierLabel: 'L4: Architecture & Infra',
+    techKey: 'docker',
+    brandColor: '#2496ED',
     icon: 'Box',
     tagline: 'Multi-stage lean builds, cluster compose networks, and ephemeral test harnesses',
     capabilities: ['MULTI_STAGE_BUILDS', 'COMPOSE_NETWORKS', 'LEAN_IMAGES'],
@@ -264,6 +298,8 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
     name: 'Quantized LLM Ingestion',
     tier: 4,
     tierLabel: 'L4: Architecture & Infra',
+    techKey: 'python',
+    brandColor: '#FFD43B',
     icon: 'Bot',
     tagline: 'Micro-batching, structured JSON schema enforcement, and cost guardrails (<$1.50/mo)',
     capabilities: ['JSON_SCHEMA_GUARD', 'MICRO_BATCHING', 'COST_BOUNDS'],
@@ -275,9 +311,11 @@ export const skillsTopologyNodes: SkillTopologyNode[] = [
   },
   {
     id: 'circuit-breaker',
-    name: 'Circuit Breaker Fallbacks',
+    name: 'Circuit Breaker Fallback',
     tier: 4,
     tierLabel: 'L4: Architecture & Infra',
+    techKey: 'dlq',
+    brandColor: '#F43F5E',
     icon: 'Shield',
     tagline: 'Tripping fast on cascading failures (Closed -> Open -> Half-Open) protecting compute',
     capabilities: ['3_STATE_MACHINE', 'HALF_OPEN_CANARY', 'THREAD_SAFETY'],

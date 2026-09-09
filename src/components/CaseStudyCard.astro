@@ -1,8 +1,18 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
-import { Layers, CheckCircle2 } from 'lucide-react';
+import { Layers, CheckCircle2, ArrowRight } from 'lucide-react';
 import ArchitectureExplorer from './interactive/ArchitectureExplorer';
+import {
+  RabbitMQLogo,
+  PostgreSQLLogo,
+  RedisLogo,
+  S3Logo,
+  NodeJsLogo,
+  PythonLogo,
+  WebSocketsLogo,
+  StateMachineLogo,
+} from './ui/TechLogos';
 
 interface Props {
   caseStudy: CollectionEntry<'case-studies'>;
@@ -11,15 +21,34 @@ interface Props {
 const { caseStudy } = Astro.props;
 const { data } = caseStudy;
 const { Content } = await render(caseStudy);
+
+// Visual pipeline definitions with official brand emblems
+const pipelineMap: Record<string, { name: string; Comp: any; color: string }[]> = {
+  'edtech-platform': [
+    { name: 'Node.js', Comp: NodeJsLogo, color: '#5FA04E' },
+    { name: 'RabbitMQ', Comp: RabbitMQLogo, color: '#FF6600' },
+    { name: 'PostgreSQL', Comp: PostgreSQLLogo, color: '#336791' },
+    { name: 'AWS S3', Comp: S3Logo, color: '#E25444' },
+  ],
+  'ai-pipeline': [
+    { name: 'WebSockets', Comp: WebSocketsLogo, color: '#38BDF8' },
+    { name: 'Redis', Comp: RedisLogo, color: '#DC382D' },
+    { name: 'RabbitMQ', Comp: RabbitMQLogo, color: '#FF6600' },
+    { name: 'Python', Comp: PythonLogo, color: '#3776AB' },
+    { name: 'PostgreSQL', Comp: PostgreSQLLogo, color: '#336791' },
+  ],
+  'temporal-store': [
+    { name: 'Redis Mutex', Comp: RedisLogo, color: '#DC382D' },
+    { name: '8-Stage FSM', Comp: StateMachineLogo, color: '#A855F7' },
+    { name: 'PostgreSQL CAS', Comp: PostgreSQLLogo, color: '#336791' },
+    { name: 'RabbitMQ Bus', Comp: RabbitMQLogo, color: '#FF6600' },
+  ],
+};
+
+const pipeline = pipelineMap[caseStudy.id] || [];
 ---
 
-<article class="relative rounded-lg border border-slate-800 bg-chassis-900/90 shadow-2xl overflow-hidden font-mono transition-all duration-300 hover:border-slate-700 group">
-  <!-- Mechanical Corner Screw Accents -->
-  <div class="absolute top-2 left-2 text-[10px] text-slate-600 font-bold select-none">[+]</div>
-  <div class="absolute top-2 right-2 text-[10px] text-slate-600 font-bold select-none">[+]</div>
-  <div class="absolute bottom-2 left-2 text-[10px] text-slate-600 font-bold select-none">[+]</div>
-  <div class="absolute bottom-2 right-2 text-[10px] text-slate-600 font-bold select-none">[+]</div>
-
+<article class="relative rounded-xl border border-slate-800 bg-chassis-900/95 shadow-2xl overflow-hidden font-mono transition-all duration-300 hover:border-slate-700 group">
   <!-- Top Metadata Bar -->
   <div class="px-6 py-3.5 bg-chassis-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
     <div class="flex items-center gap-3">
@@ -35,38 +64,63 @@ const { Content } = await render(caseStudy);
   </div>
 
   <div class="p-6 sm:p-8 space-y-6">
-    <!-- Title & Summary -->
-    <div>
-      <h3 class="text-xl sm:text-2xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
-        {data.title}
-      </h3>
-      <p class="mt-2.5 text-slate-300 font-sans text-sm sm:text-base leading-relaxed">
-        {data.summary}
-      </p>
+    <!-- Header: Title & Visual Stack Pipeline -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-2 border-b border-slate-800/80">
+      <div class="max-w-2xl">
+        <h3 class="text-xl sm:text-2xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
+          {data.title}
+        </h3>
+        <p class="mt-2 text-slate-300 font-sans text-sm sm:text-base leading-relaxed">
+          {data.summary}
+        </p>
+      </div>
+
+      <!-- 80% Visual Pipeline Emblem Strip (RabbitMQ, Postgres, Redis, etc.) -->
+      {pipeline.length > 0 && (
+        <div class="shrink-0 p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-2 self-start lg:self-center shadow-inner">
+          <div class="flex items-center gap-2">
+            {pipeline.map((item, idx) => (
+              <>
+                <div class="flex flex-col items-center gap-1" title={item.name}>
+                  <div class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
+                    <item.Comp className="w-5 h-5" />
+                  </div>
+                  <span class="text-[9px] text-slate-400 font-bold max-w-[60px] truncate text-center">
+                    {item.name.split(' ')[0]}
+                  </span>
+                </div>
+                {idx < pipeline.length - 1 && (
+                  <ArrowRight className="w-3 h-3 text-cyan-400/60 mb-3 shrink-0" />
+                )}
+              </>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
 
     <!-- Core Technology Pills -->
     <div class="flex flex-wrap gap-2">
       {data.coreTech.map((tech) => (
-        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300 text-xs hover:border-cyan-500/40 transition-colors">
+        <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 text-xs hover:border-cyan-500/40 transition-colors">
           {tech}
         </span>
       ))}
     </div>
 
-    <!-- Interactive Visual Architecture Blueprint -->
+    <!-- Interactive Visual Architecture Blueprint (Centerpiece) -->
     <div class="pt-2">
       <ArchitectureExplorer client:visible projectId={caseStudy.id} />
     </div>
 
-    <!-- Quantified Telemetry Ribbon -->
+    <!-- Quantified Telemetry Gauges -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
       {data.metrics.map((metric) => (
-        <div class="p-3.5 rounded bg-chassis-950 border border-slate-800/80">
-          <div class="text-[10px] text-slate-500 uppercase tracking-wider">{metric.label}</div>
-          <div class="text-lg font-bold text-cyan-400 mt-1">{metric.value}</div>
+        <div class="p-3.5 rounded-xl bg-chassis-950 border border-slate-800/80 shadow-sm">
+          <div class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">{metric.label}</div>
+          <div class="text-xl font-bold text-cyan-400 mt-1">{metric.value}</div>
           {metric.context && (
-            <div class="text-[11px] text-slate-400 font-sans mt-0.5 leading-snug">{metric.context}</div>
+            <div class="text-xs text-slate-400 font-sans mt-0.5 leading-snug">{metric.context}</div>
           )}
         </div>
       ))}
@@ -76,12 +130,12 @@ const { Content } = await render(caseStudy);
     <div class="space-y-3 pt-2">
       <div class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
         <Layers className="w-3.5 h-3.5 text-cyan-400" />
-        <span>KEY_ARCHITECTURAL_INVARIANTS</span>
+        <span>ARCHITECTURAL_INVARIANTS</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-sans">
         {data.highlights.map((highlight) => (
-          <div class="p-3.5 rounded border border-slate-800/60 bg-slate-950/40">
-            <div class="font-mono text-xs font-bold text-slate-200 flex items-center gap-1.5 text-cyan-300">
+          <div class="p-3.5 rounded-xl border border-slate-800/60 bg-slate-950/40">
+            <div class="font-mono text-xs font-bold flex items-center gap-1.5 text-cyan-300">
               <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
               <span>{highlight.title}</span>
             </div>
@@ -93,7 +147,7 @@ const { Content } = await render(caseStudy);
       </div>
     </div>
 
-    <!-- Deep-Dive Markdown Content -->
+    <!-- Technical Deep-Dive Markdown Content -->
     <details class="pt-2 group/details">
       <summary class="cursor-pointer text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-2 select-none py-2 border-t border-slate-800/60">
         <span class="group-open/details:rotate-90 transition-transform">▶</span>
