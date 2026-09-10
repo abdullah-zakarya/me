@@ -104,6 +104,45 @@
   border-color: #7c3aed;
 }
 
+/* Authentic Whiteboard Marker Icon & Doodle Utilities */
+.icon-sketch {
+  filter: url(#marker-rough);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fill-hatch-blue {
+  fill: url(#marker-hatch-blue);
+}
+
+.fill-hatch-orange {
+  fill: url(#marker-hatch-orange);
+}
+
+.fill-hatch-red {
+  fill: url(#marker-hatch-red);
+}
+
+.fill-hatch-green {
+  fill: url(#marker-hatch-green);
+}
+
+.fill-hatch-yellow {
+  fill: url(#marker-hatch-yellow);
+}
+
+.fill-hatch-purple {
+  fill: url(#marker-hatch-purple);
+}
+
+.fill-hatch-cyan {
+  fill: url(#marker-hatch-cyan);
+}
+
+.fill-hatch-dark {
+  fill: url(#marker-hatch-dark);
+}
+
 /* ========================================================= */
 /* AUTHENTIC WHITEBOARD DRAWING & MARKER ANIMATIONS          */
 /* ========================================================= */

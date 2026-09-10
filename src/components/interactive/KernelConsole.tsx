@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, CornerDownLeft, Edit3 } from 'lucide-react';
+import { HandClose, HandReturn, HandEdit } from '../ui/WhiteboardIcons';
 import { engineerProfile } from '../../data/profile';
 import { playClickSound, playCommitSound } from '../../lib/audioSystem';
 
@@ -179,7 +179,7 @@ export default function KernelConsole() {
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-marker-blue"></span>
           </div>
           <span>PRESS [ ~ ] FOR SCRATCHPAD</span>
-          <Edit3 className="w-3.5 h-3.5 text-marker-blue group-hover:rotate-12 transition-transform" />
+          <HandEdit className="w-3.5 h-3.5 text-marker-blue group-hover:rotate-12 transition-transform" />
         </button>
       </div>
 
@@ -212,7 +212,7 @@ export default function KernelConsole() {
                 className="p-1 text-slate-500 hover:text-marker-red hover:bg-slate-200 rounded transition-colors"
                 aria-label="Close scratchpad"
               >
-                <X className="w-4 h-4" />
+                <HandClose className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -262,7 +262,7 @@ export default function KernelConsole() {
               className="p-1.5 rounded-lg bg-blue-100 text-marker-blue hover:bg-blue-200 transition-colors shrink-0"
               aria-label="Execute command"
             >
-              <CornerDownLeft className="w-4 h-4" />
+              <HandReturn className="w-4 h-4" />
             </button>
           </div>
         </div>

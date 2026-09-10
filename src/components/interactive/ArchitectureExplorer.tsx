@@ -1,17 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Play,
-  Square,
-  ChevronRight,
-  ChevronLeft,
-  ShieldCheck,
-  CheckCircle2,
-  Lock,
-  Send,
-  Sparkles,
-  Filter,
-  Cpu,
-} from 'lucide-react';
+  HandPlay,
+  HandSquare,
+  HandChevronRight,
+  HandChevronLeft,
+  HandShieldCheck,
+  HandCheckCircle,
+  HandLock,
+  HandSend,
+  HandSparkles,
+  HandFilter,
+  HandCpu,
+} from '../ui/WhiteboardIcons';
 import { projectBlueprints, type ProjectArchitectureBlueprint } from '../../data/projectBlueprints';
 import { playClickSound, playPacketSound } from '../../lib/audioSystem';
 import { getTechLogo } from '../ui/TechLogos';
@@ -23,14 +23,14 @@ interface Props {
 
 // Visual action iconography
 const visualActionIcons: Record<string, React.ElementType> = {
-  AUTH: ShieldCheck,
-  COMMIT: CheckCircle2,
-  DISPATCH: Send,
-  ENCRYPT: Lock,
-  DEDUP: Filter,
-  INFERENCE: Sparkles,
-  LOCK: Lock,
-  VALIDATE: Cpu,
+  AUTH: HandShieldCheck,
+  COMMIT: HandCheckCircle,
+  DISPATCH: HandSend,
+  ENCRYPT: HandLock,
+  DEDUP: HandFilter,
+  INFERENCE: HandSparkles,
+  LOCK: HandLock,
+  VALIDATE: HandCpu,
 };
 
 // Node latency hops mapped to sequential stages
@@ -145,12 +145,12 @@ export default function ArchitectureExplorer({ projectId }: Props) {
           >
             {isSimulating ? (
               <>
-                <Square className="w-3.5 h-3.5 text-amber-700 fill-amber-700" />
+                <HandSquare className="w-3.5 h-3.5 text-amber-700" />
                 <span>PAUSE FLOW</span>
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5 text-marker-blue fill-marker-blue" />
+                <HandPlay className="w-3.5 h-3.5 text-marker-blue" />
                 <span>SIMULATE FLOW</span>
               </>
             )}
@@ -351,7 +351,7 @@ export default function ArchitectureExplorer({ projectId }: Props) {
               className="p-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-700 text-slate-700 hover:text-marker-black transition-colors cursor-pointer shadow-sm"
               aria-label="Previous Stage"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <HandChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => {
@@ -361,7 +361,7 @@ export default function ArchitectureExplorer({ projectId }: Props) {
               className="p-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-700 text-slate-700 hover:text-marker-black transition-colors cursor-pointer shadow-sm"
               aria-label="Next Stage"
             >
-              <ChevronRight className="w-4 h-4" />
+              <HandChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>

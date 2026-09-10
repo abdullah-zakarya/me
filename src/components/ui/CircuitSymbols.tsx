@@ -5,16 +5,17 @@ import React from 'react';
  */
 export function ServerRackSymbol({ className = 'w-5 h-5 text-marker-blue' }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="5" rx="2" />
-      <rect x="3" y="10" width="18" height="5" rx="2" />
-      <rect x="3" y="17" width="18" height="5" rx="2" />
-      <circle cx="6" cy="5.5" r="1" fill="currentColor" />
-      <circle cx="6" cy="12.5" r="1" fill="currentColor" />
-      <circle cx="6" cy="19.5" r="1" fill="currentColor" />
-      <line x1="14" y1="5.5" x2="19" y2="5.5" />
-      <line x1="14" y1="12.5" x2="19" y2="12.5" />
-      <line x1="14" y1="19.5" x2="19" y2="19.5" />
+    <svg className={`icon-sketch ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {/* 3 Sketched Server Trays */}
+      <path d="M 3.5 4 C 8.5 3.5 15.5 3.8 20.5 4.2 C 20.8 6 20.5 7.8 20.2 9 C 15.2 9.5 8.2 9.2 3.8 8.8 C 3.4 7.2 3.3 5.5 3.5 4 Z" fill="currentColor" fillOpacity="0.12" />
+      <path d="M 3.5 10.5 C 8.5 10 15.5 10.3 20.5 10.7 C 20.8 12.5 20.5 14.3 20.2 15.5 C 15.2 16 8.2 15.7 3.8 15.3 C 3.4 13.7 3.3 12 3.5 10.5 Z" fill="currentColor" fillOpacity="0.12" />
+      <path d="M 3.5 17 C 8.5 16.5 15.5 16.8 20.5 17.2 C 20.8 19 20.5 20.8 20.2 22 C 15.2 22.5 8.2 22.2 3.8 21.8 C 3.4 20.2 3.3 18.5 3.5 17 Z" fill="currentColor" fillOpacity="0.12" />
+      {/* Status LEDs */}
+      <circle cx="6.5" cy="6.5" r="1" fill="currentColor" />
+      <circle cx="6.5" cy="13" r="1" fill="currentColor" />
+      <circle cx="6.5" cy="19.5" r="1" fill="currentColor" />
+      {/* Drive slots */}
+      <path d="M 13 6.5 L 18.5 6.5 M 13 13 L 18.5 13 M 13 19.5 L 18.5 19.5" strokeWidth="1.6" />
     </svg>
   );
 }
@@ -24,21 +25,19 @@ export function ServerRackSymbol({ className = 'w-5 h-5 text-marker-blue' }: { c
  */
 export function CircuitChipSymbol({ className = 'w-5 h-5 text-marker-blue' }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="5" y="5" width="14" height="14" rx="2" fill="#eff6ff" />
-      <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" fillOpacity="0.3" />
-      <line x1="2" y1="8" x2="5" y2="8" />
-      <line x1="2" y1="12" x2="5" y2="12" />
-      <line x1="2" y1="16" x2="5" y2="16" />
-      <line x1="19" y1="8" x2="22" y2="8" />
-      <line x1="19" y1="12" x2="22" y2="12" />
-      <line x1="19" y1="16" x2="22" y2="16" />
-      <line x1="8" y1="2" x2="8" y2="5" />
-      <line x1="12" y1="2" x2="12" y2="5" />
-      <line x1="16" y1="2" x2="16" y2="5" />
-      <line x1="8" y1="19" x2="8" y2="22" />
-      <line x1="12" y1="19" x2="12" y2="22" />
-      <line x1="16" y1="19" x2="16" y2="22" />
+    <svg className={`icon-sketch ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {/* Outer Chip Body with marker fill */}
+      <path d="M 5.5 4.8 C 10 4.2 14.5 4.5 19 5 C 19.4 9.5 19.2 14.2 18.8 19 C 14.2 19.4 9.8 19.2 5 18.6 C 4.6 14 4.8 9.5 5.5 4.8 Z" fill="#EFF6FF" />
+      {/* Silicon Core */}
+      <path d="M 9.5 8.8 C 11.5 8.5 13.5 8.8 15 9 C 15.2 11 15 13 14.8 15 C 12.8 15.3 11 15 9.2 14.8 C 9 13 9.2 11 9.5 8.8 Z" fill="currentColor" fillOpacity="0.25" />
+      {/* Left Pin Leads */}
+      <path d="M 1.8 8.2 L 5.2 8.2 M 1.8 12 L 5 12 M 1.8 15.8 L 5.2 15.8" />
+      {/* Right Pin Leads */}
+      <path d="M 19 8.2 L 22.4 8.2 M 19 12 L 22.2 12 M 18.8 15.8 L 22.2 15.8" />
+      {/* Top Pin Leads */}
+      <path d="M 8.2 1.8 L 8.2 4.8 M 12 1.8 L 12 4.8 M 15.8 1.8 L 15.8 5" />
+      {/* Bottom Pin Leads */}
+      <path d="M 8.2 19 L 8.2 22.2 M 12 19 L 12 22.2 M 15.8 19 L 15.8 22.2" />
     </svg>
   );
 }

@@ -1,7 +1,7 @@
 ---
 import { academicCredential } from '../data/skills';
 import SkillsCircuitBoard from './interactive/SkillsCircuitBoard';
-import { Cpu, GraduationCap, ArrowRight, Database, CheckCircle2 } from 'lucide-react';
+import { HandCpu, HandGraduationCap, HandArrowRight, HandDatabase, HandCheckCircle } from './ui/WhiteboardIcons';
 import { DoodleUnderline, DoodleArrow, MaskingTape } from './ui/WhiteboardDoodles';
 ---
 
@@ -11,7 +11,7 @@ import { DoodleUnderline, DoodleArrow, MaskingTape } from './ui/WhiteboardDoodle
     <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-slate-300">
       <div class="space-y-3">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border-2 border-marker-blue text-marker-blue font-display text-xs font-bold shadow-sm">
-          <Cpu className="w-4 h-4" />
+          <HandCpu className="w-4 h-4" />
           <span>SYSTEM TAXONOMY // INTERACTIVE WHITEBOARD MAP</span>
         </div>
         <div class="relative inline-block">
@@ -47,7 +47,7 @@ import { DoodleUnderline, DoodleArrow, MaskingTape } from './ui/WhiteboardDoodle
         <!-- Left: Academic Domain Anchor (Yellow Sticky Note Style) -->
         <div class="lg:col-span-6 p-5 rounded-xl bg-yellow-50 border-2 border-yellow-300 shadow-sm space-y-3">
           <div class="flex items-center gap-2 text-yellow-900 text-xs font-display font-bold tracking-wider">
-            <GraduationCap className="w-4 h-4 text-yellow-800" />
+            <HandGraduationCap className="w-4 h-4 text-yellow-800" />
             <span>DOMAIN FOUNDATION // FINANCIAL INTEGRITY</span>
           </div>
           <h3 class="text-xl font-display font-bold text-slate-900 flex flex-wrap items-center gap-2">
@@ -81,7 +81,7 @@ import { DoodleUnderline, DoodleArrow, MaskingTape } from './ui/WhiteboardDoodle
         <div class="lg:col-span-5 p-5 rounded-xl bg-blue-50 border-2 border-blue-300 shadow-sm space-y-3">
           <div class="flex items-center justify-between text-xs text-slate-600">
             <span class="text-marker-blue font-display font-bold flex items-center gap-1.5">
-              <Database className="w-4 h-4 text-marker-blue" />
+              <HandDatabase className="w-4 h-4 text-marker-blue" />
               <span>TRANSLATION TO DISTRIBUTED SYSTEMS</span>
             </span>
             <span class="text-emerald-700 font-display font-bold">[ACID RIGOR]</span>
@@ -102,7 +102,7 @@ import { DoodleUnderline, DoodleArrow, MaskingTape } from './ui/WhiteboardDoodle
             <span class="font-hand font-bold text-emerald-700">LINK: VERIFIED PRODUCTION PATTERN</span>
             <a href="#case-studies" class="text-marker-blue hover:text-blue-800 flex items-center gap-1 font-display font-bold">
               <span>EXPLORE RUNBOOK</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <HandArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>

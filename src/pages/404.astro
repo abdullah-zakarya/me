@@ -2,7 +2,7 @@
 import RootLayout from '../layouts/RootLayout.astro';
 import Header from '../components/Header.astro';
 import ContactFooter from '../components/ContactFooter.astro';
-import { AlertCircle, ArrowLeft } from 'lucide-react';
+import { HandAlertCircle, HandArrowLeft } from '../components/ui/WhiteboardIcons';
 import { MaskingTape, WhiteboardEraser, DoodleUnderline } from '../components/ui/WhiteboardDoodles';
 ---
 
@@ -21,7 +21,7 @@ import { MaskingTape, WhiteboardEraser, DoodleUnderline } from '../components/ui
       <!-- Incident Tag Bar -->
       <div class="flex items-center justify-between border-b-2 border-slate-200 pb-3 text-xs font-display font-bold">
         <div class="flex items-center gap-2 text-marker-red text-sm">
-          <AlertCircle className="w-5 h-5 text-marker-red" />
+          <HandAlertCircle className="w-5 h-5 text-marker-red" />
           <span>ROUTE ERASED // 404_NOT_FOUND</span>
         </div>
         <span class="text-marker-red bg-red-50 px-2.5 py-0.5 rounded-full border border-red-300">
@@ -63,7 +63,7 @@ import { MaskingTape, WhiteboardEraser, DoodleUnderline } from '../components/ui
           href="/"
           class="inline-flex items-center gap-2 px-5 py-2.5 bg-marker-blue hover:bg-blue-800 text-white font-display font-bold text-sm rounded-xl transition-all shadow-sketch-blue hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <HandArrowLeft className="w-4 h-4" />
           <span>RETURN TO WHITEBOARD</span>
         </a>
       </div>

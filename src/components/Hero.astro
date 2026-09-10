@@ -3,7 +3,7 @@ import { engineerProfile } from '../data/profile';
 import TerminalProbe from './TerminalProbe.astro';
 import SchematicAvatar from './interactive/SchematicAvatar';
 import TechHighway from './interactive/TechHighway';
-import { Download, MapPin, ArrowRight, Cpu } from 'lucide-react';
+import { HandDownload, HandMapPin, HandArrowRight, HandCpu } from './ui/WhiteboardIcons';
 import { DoodleUnderline, DoodleArrow } from './ui/WhiteboardDoodles';
 ---
 
@@ -17,7 +17,7 @@ import { DoodleUnderline, DoodleArrow } from './ui/WhiteboardDoodles';
       </div>
 
       <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-300 text-slate-700 shadow-sm font-hand font-bold text-sm">
-        <MapPin className="w-3.5 h-3.5 text-marker-red" />
+        <HandMapPin className="w-3.5 h-3.5 text-marker-red" />
         <span>{engineerProfile.location}</span>
       </div>
 
@@ -33,7 +33,7 @@ import { DoodleUnderline, DoodleArrow } from './ui/WhiteboardDoodles';
       <div class="lg:col-span-7 space-y-6">
         <div>
           <div class="font-display text-sm text-marker-blue font-bold tracking-wider mb-2 flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-marker-blue" />
+            <HandCpu className="w-4 h-4 text-marker-blue" />
             <span>DISTRIBUTED SYSTEMS & CONCURRENCY ARCHITECT</span>
           </div>
 
@@ -80,7 +80,7 @@ import { DoodleUnderline, DoodleArrow } from './ui/WhiteboardDoodles';
             download={engineerProfile.cvFilename}
             class="inline-flex items-center gap-2 px-4 py-2.5 bg-yellow-100 hover:bg-yellow-200 text-yellow-950 border-2 border-yellow-400 rounded-xl transition-all font-bold shadow-[2px_3px_0px_0px_#ca8a04] hover-sketch cursor-pointer active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
           >
-            <Download className="w-4 h-4 text-yellow-900" />
+            <HandDownload className="w-4 h-4 text-yellow-900" />
             <span>GET CV.PDF</span>
           </a>
         </div>

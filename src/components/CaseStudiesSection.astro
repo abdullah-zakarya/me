@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import CaseStudyCard from './CaseStudyCard.astro';
-import { Layers, Network, Sparkles } from 'lucide-react';
+import { HandLayers, HandNetwork, HandSparkles } from './ui/WhiteboardIcons';
 import { OscilloscopeWave } from './ui/CircuitSymbols';
 import { DoodleUnderline } from './ui/WhiteboardDoodles';
 
@@ -17,7 +17,7 @@ const sortedCaseStudies = allCaseStudies.sort(
     <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-slate-300">
       <div class="space-y-3">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border-2 border-marker-blue text-marker-blue font-display text-xs font-bold shadow-sm">
-          <Layers className="w-4 h-4" />
+          <HandLayers className="w-4 h-4" />
           <span>PRODUCTION RUNBOOKS // WHITEBOARD ARCHITECTURAL BLUEPRINTS</span>
         </div>
         <div class="relative inline-block">
@@ -35,7 +35,7 @@ const sortedCaseStudies = allCaseStudies.sort(
       <div class="hidden sm:flex items-center gap-4 px-4 py-2.5 rounded-xl bg-white border-2 border-slate-800 text-xs shadow-sketch">
         <div class="space-y-0.5">
           <div class="flex items-center gap-1.5 text-slate-500 font-display text-xs">
-            <Network className="w-3.5 h-3.5 text-marker-blue" />
+            <HandNetwork className="w-3.5 h-3.5 text-marker-blue" />
             <span>TOPOLOGY VALIDATION</span>
           </div>
           <div class="text-marker-blue font-display font-bold text-sm">100% TRACEABLE FLOW</div>

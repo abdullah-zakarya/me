@@ -2,64 +2,122 @@ import React from 'react';
 
 export interface TechLogoProps {
   className?: string;
-  size?: number;
+  size?: number | string;
 }
 
 /**
- * Official RabbitMQ Orange Bunny SVG Emblem
+ * Hand-Drawn Whiteboard RabbitMQ Orange Bunny
+ * Floppy wobbly ears, orange marker scribble fill, hand-dotted whiskers
  */
 export function RabbitMQLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
+      {/* Hand-drawn Head & Cheeks with imperfect orange dry-erase marker wash */}
       <path
-        d="M20.5 13.5c0-1.8-1.2-3.3-2.8-3.8.3-.9.5-1.9.5-2.9 0-3.2-2.1-5.8-4.7-5.8-.9 0-1.7.3-2.4.9-.7-.6-1.5-.9-2.4-.9-2.6 0-4.7 2.6-4.7 5.8 0 1 .2 2 .5 2.9C2.9 10.2 1.7 11.7 1.7 13.5c0 2.2 1.8 4 4 4h.3c.7 2.3 2.8 4 5.3 4 2.5 0 4.6-1.7 5.3-4h.4c2.2 0 4-1.8 4-4z"
+        d="M 23.5 15.2 C 23.8 17.5 22 20.2 19.5 21.2 C 16.8 22.2 11.2 22.1 8.5 21 C 6 20 4.2 17.5 4.5 15 C 4.8 12.8 6.5 11 8.8 10.8 C 9.5 9.8 10 7.8 10.2 4.8 C 10.4 2.8 12.2 2.5 13 4.2 C 13.8 6 13.5 9 13.8 10.2 C 14.5 9.2 15.2 6.5 15.8 4.2 C 16.4 2.2 18.2 2.5 18.8 4.5 C 19.2 7.2 18.8 9.5 19.2 10.8 C 21.8 11.2 23.2 13 23.5 15.2 Z"
         fill="#FF6600"
+        fillOpacity="0.82"
+        stroke="#E65100"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      {/* Ear highlights */}
-      <ellipse cx="8.7" cy="6.8" rx="1.1" ry="2.8" fill="#FFFFFF" opacity="0.3" />
-      <ellipse cx="13.3" cy="6.8" rx="1.1" ry="2.8" fill="#FFFFFF" opacity="0.3" />
-      {/* Whiskers / Eyes */}
-      <circle cx="8" cy="13.5" r="1.2" fill="#FFFFFF" />
-      <circle cx="14" cy="13.5" r="1.2" fill="#FFFFFF" />
-      <circle cx="8.3" cy="13.3" r="0.5" fill="#000000" />
-      <circle cx="14.3" cy="13.3" r="0.5" fill="#000000" />
-      <path d="M11 15.5l-1.5 1.5M11 15.5l1.5 1.5" stroke="#FFFFFF" strokeWidth="1" strokeLinecap="round" />
+
+      {/* Marker scribble shading across bunny body */}
+      <path
+        d="M 9.5 13 Q 14 14.5 18.5 13"
+        stroke="#FFFFFF"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      <path
+        d="M 8.5 17 Q 14 18.8 19.5 17"
+        stroke="#C93B00"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        opacity="0.5"
+      />
+
+      {/* Ear inner white sketch strokes */}
+      <path d="M 11.8 5.2 Q 12 7.5 12.2 9.5" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" opacity="0.8" />
+      <path d="M 17.2 5.2 Q 17 7.5 16.8 9.5" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" opacity="0.8" />
+
+      {/* Hand-dotted Bunny Eyes with slight asymmetry */}
+      <circle cx="10.5" cy="14.8" r="1.4" fill="#FFFFFF" />
+      <circle cx="10.8" cy="14.8" r="0.7" fill="#1E293B" />
+      <circle cx="17.2" cy="14.6" r="1.4" fill="#FFFFFF" />
+      <circle cx="17.0" cy="14.6" r="0.7" fill="#1E293B" />
+
+      {/* Sketched Nose & Whisker lines */}
+      <path d="M 13.8 17.2 L 14.2 18.2" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M 14 18.2 L 11.5 19.5 M 14 18.2 L 16.5 19.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M 6.8 15.5 L 3.5 15 M 6.8 17.2 L 3.8 17.8" stroke="#E65100" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M 21.2 15.5 L 24.5 15 M 21.2 17.2 L 24.2 17.8" stroke="#E65100" strokeWidth="1.3" strokeLinecap="round" />
     </svg>
   );
 }
 
 /**
- * Official PostgreSQL Slonik Elephant Emblem
+ * Hand-Drawn Whiteboard PostgreSQL Slonik Elephant
+ * Wobbly trunk curl, blue marker hatch fill, hand-sketched ear and tusks
  */
 export function PostgreSQLLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
+      {/* Slonik Head & Body outline with rich marker wash */}
       <path
-        d="M12 2C6.48 2 2 6.48 2 12c0 2.66 1.04 5.08 2.75 6.87.12-.4.32-.78.6-1.12.82-1 2.05-1.63 3.42-1.72.1-.01.21-.01.32-.01.96 0 1.87.31 2.61.85.25.18.47.4.67.64.44-.55.77-1.18.96-1.88.29-1.07.24-2.22-.16-3.26-.41-1.07-1.19-1.94-2.2-2.47-.5-.26-1.05-.44-1.62-.51-.18-.02-.36-.04-.54-.04-.84 0-1.64.24-2.32.67-.35.22-.66.5-.91.82-.04-.37-.06-.75-.06-1.14 0-4.04 3.28-7.32 7.32-7.32 3.84 0 6.99 2.96 7.29 6.74.01.19.03.39.03.58 0 1.25-.32 2.43-.88 3.46-.38.7-.91 1.3-1.54 1.76-.63.46-1.37.76-2.16.88-.34.05-.69.08-1.04.08-.6 0-1.19-.08-1.74-.24-.2-.06-.4-.14-.59-.22-.18.25-.39.48-.63.67-.74.6-1.66.93-2.63.93-.19 0-.38-.01-.57-.04-.79-.11-1.53-.43-2.14-.92C6.9 20.88 9.32 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"
+        d="M 14 3.5 C 8.5 3.2 4.2 7.2 4.2 13 C 4.2 16.2 5.5 19 8.2 21 C 8.5 19.5 9.2 18.2 10.5 17.5 C 11.5 17 12.8 17.2 13.8 17.8 C 15 15.8 17.2 14.8 19.2 15.2 C 20.2 15.5 21.8 16.8 22.5 18.2 C 23.5 16 23.8 13.5 23.5 11.5 C 23 6.8 19 3.8 14 3.5 Z"
         fill="#336791"
+        fillOpacity="0.85"
+        stroke="#1E4466"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      {/* Slonik Eye */}
-      <circle cx="15.5" cy="8.5" r="1" fill="#FFFFFF" />
-      <circle cx="15.7" cy="8.5" r="0.4" fill="#1e293b" />
-      {/* Trunk Arc */}
+
+      {/* Slonik Curled Trunk with hand-drawn marker wobble */}
       <path
-        d="M17.5 10.5c.8 1.2 1 2.7.5 4.1-.4 1.1-1.3 2-2.4 2.4"
-        stroke="#478bb8"
-        strokeWidth="1.2"
+        d="M 19 14.8 C 21.2 15.2 23.5 17 23.2 20.2 C 23 22.8 20.5 23.8 18.5 23.2 C 17.2 22.8 16.8 21.5 17.2 20.2 C 17.8 19 19.2 19.2 19.5 20.2"
+        stroke="#336791"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M 19 14.8 C 21.2 15.2 23.5 17 23.2 20.2"
+        stroke="#1E4466"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+
+      {/* Marker hatching across Slonik Forehead */}
+      <path d="M 8.5 8 Q 12 6.5 15.5 8" stroke="#68A5D6" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M 7.8 11 Q 11 9.5 14.5 11" stroke="#68A5D6" strokeWidth="1.3" strokeLinecap="round" />
+
+      {/* Hand-drawn Slonik Eye */}
+      <circle cx="16.5" cy="9.5" r="1.4" fill="#FFFFFF" />
+      <circle cx="16.7" cy="9.5" r="0.6" fill="#0F172A" />
+
+      {/* Sketched White Tusk */}
+      <path
+        d="M 17 15.5 Q 18.5 18.5 16 19.2"
+        stroke="#FFFFFF"
+        strokeWidth="1.8"
         strokeLinecap="round"
       />
     </svg>
@@ -67,340 +125,486 @@ export function PostgreSQLLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
 }
 
 /**
- * Official Redis 3D Red Layered Cube Emblem
+ * Hand-Drawn Whiteboard Redis Stack
+ * Sketched 3D isometric tiered blocks with red marker hatching
  */
 export function RedisLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      {/* Bottom Layer */}
-      <path d="M12 21.5L3.5 17l8.5-4.5 8.5 4.5-8.5 4.5z" fill="#A81F17" />
-      <path d="M3.5 17v-3l8.5 4.5v3L3.5 17z" fill="#78140E" />
-      <path d="M20.5 17v-3l-8.5 4.5v3l8.5-4.5z" fill="#911912" />
+      {/* Bottom Tier Diamond */}
+      <path
+        d="M 14 25.2 L 3.8 19.8 L 14 14.5 L 24.2 19.8 Z"
+        fill="#A81F17"
+        fillOpacity="0.9"
+        stroke="#7A150F"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      {/* Bottom Side Facets */}
+      <path d="M 3.8 19.8 L 3.8 21.8 L 14 26.8 L 14 25.2" fill="#78140E" />
+      <path d="M 24.2 19.8 L 24.2 21.8 L 14 26.8 L 14 25.2" fill="#911912" />
 
-      {/* Middle Layer */}
-      <path d="M12 15.5L3.5 11 12 6.5l8.5 4.5-8.5 4.5z" fill="#DC382D" />
-      <path d="M3.5 11v-2.5L12 13v2.5L3.5 11z" fill="#A81F17" />
-      <path d="M20.5 11v-2.5L12 13v2.5l8.5-4.5z" fill="#C2271E" />
+      {/* Middle Tier Diamond */}
+      <path
+        d="M 14 18.5 L 4.5 13.5 L 14 8.5 L 23.5 13.5 Z"
+        fill="#DC382D"
+        fillOpacity="0.9"
+        stroke="#9E2219"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      {/* Middle Side Facets */}
+      <path d="M 4.5 13.5 L 4.5 15.2 L 14 19.8 L 14 18.5" fill="#A81F17" />
+      <path d="M 23.5 13.5 L 23.5 15.2 L 14 19.8 L 14 18.5" fill="#C2271E" />
 
-      {/* Top Diamond Stack Indicator */}
-      <path d="M12 9.5L5.5 6 12 2.5 18.5 6 12 9.5z" fill="#FF4438" />
-      <circle cx="12" cy="6" r="1.5" fill="#FFFFFF" opacity="0.9" />
+      {/* Top Tier Diamond */}
+      <path
+        d="M 14 11.5 L 6.2 7.2 L 14 2.8 L 21.8 7.2 Z"
+        fill="#FF4438"
+        fillOpacity="0.95"
+        stroke="#DC382D"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+
+      {/* Top Marker Scribble Shading */}
+      <path d="M 10 6.5 L 17 6.2" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+      {/* Whiteboard Center Node Dot */}
+      <circle cx="14" cy="7.2" r="1.6" fill="#FFFFFF" />
+      <circle cx="14" cy="7.2" r="0.7" fill="#7A150F" />
     </svg>
   );
 }
 
 /**
- * Official Docker Whale with Container Grid
+ * Hand-Drawn Whiteboard Docker Whale
+ * Whale silhouette with uneven stacked shipping containers and blowhole spout
  */
 export function DockerLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      {/* Containers */}
-      <rect x="5" y="8" width="2.2" height="2.2" rx="0.3" fill="#2496ED" />
-      <rect x="7.8" y="8" width="2.2" height="2.2" rx="0.3" fill="#2496ED" />
-      <rect x="10.6" y="8" width="2.2" height="2.2" rx="0.3" fill="#2496ED" />
-      <rect x="7.8" y="5.2" width="2.2" height="2.2" rx="0.3" fill="#2496ED" />
-      <rect x="10.6" y="5.2" width="2.2" height="2.2" rx="0.3" fill="#2496ED" />
-      <rect x="13.4" y="5.2" width="2.2" height="2.2" rx="0.3" fill="#2496ED" />
-      <rect x="13.4" y="8" width="2.2" height="2.2" rx="0.3" fill="#2496ED" />
-      {/* Whale Body */}
+      {/* Spout Water Drops */}
+      <path d="M 20.5 4.5 Q 21.2 2.8 22.5 3.5" stroke="#38BDF8" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M 22.8 5 Q 24.2 3.8 24.5 5.2" stroke="#38BDF8" strokeWidth="1.4" strokeLinecap="round" />
+
+      {/* Hand-drawn Stacked Container Boxes with blue marker wash */}
+      {/* Row 1 (Top) */}
+      <rect x="9.5" y="6.8" width="2.6" height="2.4" rx="0.4" fill="#2496ED" stroke="#0C5E9C" strokeWidth="1" />
+      <rect x="12.8" y="6.8" width="2.6" height="2.4" rx="0.4" fill="#2496ED" stroke="#0C5E9C" strokeWidth="1" />
+      <rect x="16.1" y="6.8" width="2.6" height="2.4" rx="0.4" fill="#2496ED" stroke="#0C5E9C" strokeWidth="1" />
+      {/* Row 2 (Bottom) */}
+      <rect x="6.2" y="9.8" width="2.6" height="2.4" rx="0.4" fill="#2496ED" stroke="#0C5E9C" strokeWidth="1" />
+      <rect x="9.5" y="9.8" width="2.6" height="2.4" rx="0.4" fill="#2496ED" stroke="#0C5E9C" strokeWidth="1" />
+      <rect x="12.8" y="9.8" width="2.6" height="2.4" rx="0.4" fill="#2496ED" stroke="#0C5E9C" strokeWidth="1" />
+      <rect x="16.1" y="9.8" width="2.6" height="2.4" rx="0.4" fill="#2496ED" stroke="#0C5E9C" strokeWidth="1" />
+
+      {/* Hand-drawn Whale Body with marker wash & outline */}
       <path
-        d="M22.5 12.2c-.3-.2-1.4-.4-2.5.3-.2-.8-.7-1.5-1.5-1.9-.3-.2-.7-.3-1.1-.3H2.5c-.3 1.2 0 3.2 1 4.5 1.5 1.9 3.8 2.7 6.8 2.7 5.5 0 9.8-2.6 11.2-4.8.4-.2.8-.3 1-.5z"
+        d="M 25.5 14.5 C 24.5 14 23 14.2 21.8 15 C 21.5 13.8 20.8 13.2 19.5 13 L 4.5 13 C 3.8 15 4.5 17.5 5.8 19 C 8 21.5 11.5 22.5 15.5 22.5 C 20.8 22.5 24.5 19.8 25.2 17.2 C 25.8 16.5 26.2 15.5 25.5 14.5 Z"
         fill="#2496ED"
+        fillOpacity="0.88"
+        stroke="#0C5E9C"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
+
+      {/* Sketched Belly Lines */}
+      <path d="M 8.5 19 Q 13 20.5 18 19" stroke="#60A5FA" strokeWidth="1.2" strokeLinecap="round" />
+
       {/* Whale Eye */}
-      <circle cx="17.5" cy="13" r="0.6" fill="#FFFFFF" />
+      <circle cx="20.8" cy="16.5" r="0.9" fill="#FFFFFF" />
+      <circle cx="21" cy="16.5" r="0.4" fill="#0C5E9C" />
     </svg>
   );
 }
 
 /**
- * Official TypeScript Blue Shield / Badge
+ * Hand-Drawn Whiteboard TypeScript Badge
+ * Wobbly square, dry-erase blue wash, and hand-sketched 'TS' letters
  */
 export function TypeScriptLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      <rect width="24" height="24" rx="4" fill="#3178C6" />
+      {/* Hand-drawn Rounded Square with blue dry-erase marker wash */}
       <path
-        d="M12.8 13.8c.4.8 1 1.3 1.9 1.3.8 0 1.3-.4 1.3-1 0-.6-.4-.9-1.5-1.4-1.4-.6-2.4-1.3-2.4-2.7 0-1.4 1.1-2.5 2.8-2.5 1.2 0 2.1.5 2.7 1.5l-1.4.9c-.3-.6-.7-.9-1.3-.9-.6 0-1 .4-1 1 0 .5.4.8 1.4 1.3 1.6.7 2.5 1.4 2.5 2.8 0 1.6-1.3 2.6-3 2.6-1.7 0-2.8-.8-3.4-2l1.4-.9zM4.5 9h6.4v1.8H8.8v7.2H6.9v-7.2H4.5V9z"
-        fill="#FFFFFF"
+        d="M 4.5 5.5 C 10.2 4.8 17.8 5.2 23.5 5.8 C 24.2 11.2 23.8 17.2 23.2 22.8 C 17.5 23.4 10.5 23.2 4.8 22.5 C 4.2 16.8 4 11.2 4.5 5.5 Z"
+        fill="#3178C6"
+        fillOpacity="0.9"
+        stroke="#1E4C80"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Diagonal Marker Hatching in Background */}
+      <path d="M 7 9 L 21 20" stroke="#60A5FA" strokeWidth="1.2" strokeLinecap="round" opacity="0.35" strokeDasharray="3 4" />
+
+      {/* Hand-drawn 'T' */}
+      <path d="M 7.2 10.8 L 13.8 10.8" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M 10.5 11 L 10.5 19.8" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+
+      {/* Hand-drawn 'S' */}
+      <path
+        d="M 20.2 12.2 C 19.5 11.2 18.2 10.5 16.5 10.8 C 15 11.2 14.5 12.5 14.8 13.8 C 15.2 15.2 17.8 15.5 18.8 16.5 C 19.8 17.5 19.2 19.5 17.5 19.8 C 15.5 20.1 14.2 19 13.8 17.8"
+        stroke="#FFFFFF"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
 }
 
 /**
- * Official Node.js Green Hexagon Logo
+ * Hand-Drawn Whiteboard Node.js Hexagon
+ * Wobbly green marker hexagon with sketchy internal 'N' strokes
  */
 export function NodeJsLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
+      {/* Hand-sketched Hexagon with green marker fill */}
       <path
-        d="M12 2l9 5.2v10.4L12 23l-9-5.4V7.2L12 2z"
+        d="M 14 3.5 L 23.8 8.8 L 23.5 20.2 L 14 25.5 L 4.2 20.2 L 4.5 8.8 Z"
         fill="#5FA04E"
+        fillOpacity="0.88"
+        stroke="#3D6B30"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      {/* Stylized Node 'N' */}
+
+      {/* Marker Hatch Texture */}
+      <path d="M 8 10 L 20 20" stroke="#86EFAC" strokeWidth="1.2" strokeLinecap="round" opacity="0.4" strokeDasharray="3 3" />
+
+      {/* Hand-drawn 'N' Contour in Center */}
       <path
-        d="M12 6.5l5.5 3.2v6.4l-3-1.7v-3.8L12 9.2l-2.5 1.4v3.8l-3 1.7V9.7L12 6.5z"
-        fill="#FFFFFF"
+        d="M 9.5 19 L 9.5 11.5 L 18.5 17.8 L 18.5 10.2"
+        stroke="#FFFFFF"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
 }
 
 /**
- * Official Python Blue & Yellow Intertwined Serpents
+ * Hand-Drawn Whiteboard Python Serpents
+ * Intertwined blue & yellow serpents with imperfect marker shading
  */
 export function PythonLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      {/* Top Blue Snake */}
+      {/* Top Blue Snake with wobbly marker contours */}
       <path
-        d="M11.9 2C8.8 2 9 3.3 9 3.3v2.8h3v.9H4.8s-2.8-.3-2.8 4.1c0 4.4 2.4 4.2 2.4 4.2h1.4v-2c0-2.3 2-2.3 2-2.3h4.8c1.9 0 1.9-1.8 1.9-1.8V5c0-1.8-2.6-3-2.6-3zm-1.8 1.7c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9z"
+        d="M 13.8 3.5 C 9.5 3.5 10.2 5.5 10.2 5.5 L 10.2 8.5 L 14.5 8.5 L 14.5 10 L 6.2 10 C 6.2 10 3.5 9.8 3.5 14.5 C 3.5 19.2 6.5 19 6.5 19 L 8.2 19 L 8.2 16.5 C 8.2 14.2 10.5 14.2 10.5 14.2 L 15.5 14.2 C 17.5 14.2 17.5 12.2 17.5 12.2 L 17.5 6.8 C 17.5 5 15.2 3.5 13.8 3.5 Z"
         fill="#3776AB"
+        fillOpacity="0.88"
+        stroke="#1E4466"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      {/* Bottom Yellow Snake */}
+      {/* Top Snake Eye */}
+      <circle cx="12" cy="6" r="1.1" fill="#FFFFFF" />
+      <circle cx="12" cy="6" r="0.5" fill="#0F172A" />
+
+      {/* Bottom Yellow Snake with wobbly contours */}
       <path
-        d="M12.1 22c3.1 0 2.9-1.3 2.9-1.3v-2.8h-3v-.9h7.2s2.8.3 2.8-4.1c0-4.4-2.4-4.2-2.4-4.2h-1.4v2c0 2.3-2 2.3-2 2.3h-4.8c-1.9 0-1.9 1.8-1.9 1.8V19c0 1.8 2.6 3 2.6 3zm1.8-1.7c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"
+        d="M 14.2 24.5 C 18.5 24.5 17.8 22.5 17.8 22.5 L 17.8 19.5 L 13.5 19.5 L 13.5 18 L 21.8 18 C 21.8 18 24.5 18.2 24.5 13.5 C 24.5 8.8 21.5 9 21.5 9 L 19.8 9 L 19.8 11.5 C 19.8 13.8 17.5 13.8 17.5 13.8 L 12.5 13.8 C 10.5 13.8 10.5 15.8 10.5 15.8 L 10.5 21.2 C 10.5 23 12.8 24.5 14.2 24.5 Z"
         fill="#FFD43B"
+        fillOpacity="0.9"
+        stroke="#C79805"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
+      {/* Bottom Snake Eye */}
+      <circle cx="16" cy="22" r="1.1" fill="#0F172A" />
     </svg>
   );
 }
 
 /**
- * Official AWS S3 Storage Bucket Emblem
+ * Hand-Drawn Whiteboard AWS S3 Storage Bucket
+ * Sketched cylinder bucket with uneven rims and keyhole doodle
  */
 export function S3Logo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      {/* Storage Bucket Top Rim */}
-      <ellipse cx="12" cy="6" rx="9" ry="3.5" fill="#E25444" />
-      <ellipse cx="12" cy="6" rx="7" ry="2.3" fill="#BA3224" />
-      {/* Bucket Body */}
+      {/* Top Rim Ellipse */}
       <path
-        d="M3 6v9c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V6"
+        d="M 4.5 7.5 C 4.5 4.5 14 3.8 23.5 7.5 C 23.5 10.5 14 11.5 4.5 7.5 Z"
+        fill="#E25444"
+        fillOpacity="0.9"
+        stroke="#B03022"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <ellipse cx="14" cy="7.5" rx="7" ry="2.2" fill="#BA3224" />
+
+      {/* Bucket Body with Terracotta Marker Wash */}
+      <path
+        d="M 4.5 7.8 L 5.5 18.5 C 6 22.5 14 24.2 22.5 18.5 L 23.5 7.8"
+        fill="#E25444"
+        fillOpacity="0.4"
         stroke="#E25444"
         strokeWidth="2"
-        fill="#E25444"
-        fillOpacity="0.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
+
       {/* Reinforcement Ribs */}
-      <path d="M3 11c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5" stroke="#E25444" strokeWidth="1.5" />
-      <path d="M3 15c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5" stroke="#E25444" strokeWidth="1.5" />
+      <path d="M 5 13 Q 14 16.5 23 13" stroke="#B03022" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M 5.5 17 Q 14 20.5 22.5 17" stroke="#B03022" strokeWidth="1.4" strokeLinecap="round" />
+
       {/* Encryption Keyhole Badge */}
-      <circle cx="12" cy="13.5" r="1.5" fill="#FFFFFF" />
-      <path d="M12 15v2" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="14" cy="14.5" r="1.6" fill="#FFFFFF" />
+      <path d="M 14 16.1 L 14 18.5" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }
 
 /**
- * Official Prisma ORM Geometric Prism Logo
+ * Hand-Drawn Whiteboard Prisma ORM Prism
+ * Triangular 3D prism with cyan marker wash and dashed depth lines
  */
 export function PrismaLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
+      {/* 3D Prism Base with dry-erase dark slate & cyan wash */}
       <path
-        d="M4.5 19.5L12 3l7.5 16.5-6.5 1.5-8.5-1.5z"
-        stroke="#00F2FE"
-        strokeWidth="1.5"
+        d="M 5.5 22.8 L 14 3.5 L 22.5 22.8 L 14 24.5 Z"
         fill="#0D1F2D"
+        fillOpacity="0.85"
+        stroke="#00F2FE"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <path d="M12 3v18" stroke="#00F2FE" strokeWidth="1.2" />
-      <path d="M12 3l-4 17" stroke="#38BDF8" strokeWidth="1" strokeDasharray="2 2" />
+      {/* Front Center Ridge */}
+      <path d="M 14 3.5 L 14 24.5" stroke="#00F2FE" strokeWidth="1.6" strokeLinecap="round" />
+      {/* Inner Sketched Ray */}
+      <path d="M 14 3.5 L 9.5 23.5" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="3 2" />
+      {/* Cyan marker wash facet */}
+      <path d="M 14 3.5 L 22.5 22.8 L 14 24.5 Z" fill="#00F2FE" fillOpacity="0.2" />
     </svg>
   );
 }
 
 /**
- * Gateway / Ingress Radar Globe
+ * Hand-Drawn Whiteboard Gateway / Ingress Radar Globe
  */
 export function GatewayLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      <circle cx="12" cy="12" r="9" stroke="#00F2FE" strokeWidth="1.8" />
-      <ellipse cx="12" cy="12" rx="4" ry="9" stroke="#00F2FE" strokeWidth="1.2" />
-      <line x1="3" y1="12" x2="21" y2="12" stroke="#00F2FE" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="2.5" fill="#00F2FE" />
+      {/* Wobbly Outer Ring with cyan marker wash */}
+      <circle cx="14" cy="14" r="10.5" stroke="#0284C7" strokeWidth="2" fill="#E0F2FE" fillOpacity="0.4" />
+      {/* Longitude Ellipse */}
+      <ellipse cx="14" cy="14" rx="4.8" ry="10.5" stroke="#0284C7" strokeWidth="1.4" />
+      {/* Latitude Equator */}
+      <path d="M 3.8 14 Q 14 15 24.2 14" stroke="#0284C7" strokeWidth="1.6" strokeLinecap="round" />
+      {/* Central Ingress Signal Node */}
+      <circle cx="14" cy="14" r="2.8" fill="#0284C7" />
+      <circle cx="14" cy="14" r="1" fill="#FFFFFF" />
     </svg>
   );
 }
 
 /**
- * High-Security Distributed Mutex Padlock
+ * Hand-Drawn Whiteboard Distributed Mutex Padlock
  */
 export function MutexLockLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      <rect x="4" y="10" width="16" height="12" rx="3" fill="#06090E" stroke="#F59E0B" strokeWidth="1.8" />
+      {/* Chunky Wobbly Shackle */}
+      <path d="M 9.5 12 L 9.5 7.5 C 9.5 4.5 18.5 4.5 18.5 7.5 L 18.5 12" stroke="#D97706" strokeWidth="2.4" strokeLinecap="round" />
+      {/* Lock Body with Gold Marker Fill */}
       <path
-        d="M8 10V6.5a4 4 0 018 0V10"
-        stroke="#F59E0B"
+        d="M 5 12 C 11 11.2 17 11.5 23 12 C 23.5 16 23.2 20.5 22.8 23.5 C 17.2 24.2 10.8 24 5.2 23.5 C 4.8 19.5 4.6 15.5 5 12 Z"
+        fill="#F59E0B"
+        fillOpacity="0.85"
+        stroke="#B45309"
         strokeWidth="2"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <circle cx="12" cy="15" r="1.8" fill="#F59E0B" />
-      <line x1="12" y1="16.8" x2="12" y2="19" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Keyhole with Hand-Drawn Detailing */}
+      <circle cx="14" cy="16.5" r="2.2" fill="#78350F" />
+      <path d="M 14 18.5 L 14 21.5" stroke="#78350F" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
 /**
- * Dead-Letter Queue (DLQ) Hazard Vessel
+ * Hand-Drawn Whiteboard Dead-Letter Queue (DLQ) Hazard Vessel
  */
 export function DlqLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
+      {/* Jagged Hazard Triangle with red marker fill */}
       <path
-        d="M12 2L2 20h20L12 2z"
-        fill="#3F1218"
-        stroke="#F43F5E"
-        strokeWidth="1.8"
+        d="M 14 3.5 L 2.8 23.5 L 25.2 23.5 Z"
+        fill="#F43F5E"
+        fillOpacity="0.85"
+        stroke="#BE123C"
+        strokeWidth="2.2"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <line x1="12" y1="9" x2="12" y2="14" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="12" cy="17" r="1" fill="#FFFFFF" />
+      {/* Exclamation Marker stroke */}
+      <path d="M 14 10.5 L 14 16.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="14" cy="19.8" r="1.4" fill="#FFFFFF" />
     </svg>
   );
 }
 
 /**
- * WebSockets Signal Beacon
+ * Hand-Drawn Whiteboard WebSockets Signal Beacon
  */
 export function WebSocketsLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      <circle cx="12" cy="12" r="2.5" fill="#38BDF8" />
-      <path d="M7 7a7 7 0 0110 0M5 5a10 10 0 0114 0" stroke="#38BDF8" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M17 17a7 7 0 01-10 0M19 19a10 10 0 01-14 0" stroke="#38BDF8" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Center Transmitter Bulb */}
+      <circle cx="14" cy="14" r="3.2" fill="#0284C7" stroke="#0369A1" strokeWidth="1.5" />
+      {/* Inner Waves */}
+      <path d="M 8.5 8.5 C 5.5 11.5 5.5 16.5 8.5 19.5" stroke="#0284C7" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M 19.5 8.5 C 22.5 11.5 22.5 16.5 19.5 19.5" stroke="#0284C7" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Outer Waves */}
+      <path d="M 5.8 5.8 C 1.8 9.8 1.8 18.2 5.8 22.2" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M 22.2 5.8 C 26.2 9.8 26.2 18.2 22.2 22.2" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
 
 /**
- * 8-Stage Polymorphic State Machine Cycle
+ * Hand-Drawn Whiteboard State Machine Cycle
  */
 export function StateMachineLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      <circle cx="12" cy="12" r="8" stroke="#A855F7" strokeWidth="1.5" strokeDasharray="3 3" />
-      <circle cx="12" cy="4" r="2" fill="#A855F7" />
-      <circle cx="20" cy="12" r="2" fill="#00F2FE" />
-      <circle cx="12" cy="20" r="2" fill="#22C55E" />
-      <circle cx="4" cy="12" r="2" fill="#F59E0B" />
-      <path d="M12 9l2 3h-4l2-3z" fill="#FFFFFF" />
+      {/* Cycle Ring with dashed marker stroke */}
+      <circle cx="14" cy="14" r="9.5" stroke="#9333EA" strokeWidth="1.8" strokeDasharray="4 3" />
+      {/* 4 State Nodes with distinct marker colors */}
+      <circle cx="14" cy="4.5" r="2.5" fill="#9333EA" stroke="#6B21A8" strokeWidth="1.2" />
+      <circle cx="23.5" cy="14" r="2.5" fill="#0284C7" stroke="#0369A1" strokeWidth="1.2" />
+      <circle cx="14" cy="23.5" r="2.5" fill="#16A34A" stroke="#15803D" strokeWidth="1.2" />
+      <circle cx="4.5" cy="14" r="2.5" fill="#EA580C" stroke="#C2410C" strokeWidth="1.2" />
+      {/* Center Arrow Pointer */}
+      <path d="M 14 10.5 L 16.5 14 L 11.5 14 Z" fill="#9333EA" stroke="#6B21A8" strokeWidth="1" />
     </svg>
   );
 }
 
 /**
- * pgvector Multidimensional Dense Vector Lattice
+ * Hand-Drawn Whiteboard pgvector Multi-Dimensional Vector Matrix
  */
 export function VectorDbLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 28 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={`icon-sketch ${className}`}
       width={size}
       height={size}
     >
-      <rect x="3" y="3" width="18" height="18" rx="2" fill="#0B132B" stroke="#00F2FE" strokeWidth="1.5" />
-      <circle cx="7" cy="7" r="1.5" fill="#38BDF8" />
-      <circle cx="17" cy="7" r="1.5" fill="#38BDF8" />
-      <circle cx="7" cy="17" r="1.5" fill="#38BDF8" />
-      <circle cx="17" cy="17" r="1.5" fill="#38BDF8" />
-      <circle cx="12" cy="12" r="2.5" fill="#00F2FE" />
-      <line x1="7" y1="7" x2="12" y2="12" stroke="#00F2FE" strokeWidth="1" strokeDasharray="2 2" />
-      <line x1="17" y1="7" x2="12" y2="12" stroke="#00F2FE" strokeWidth="1" strokeDasharray="2 2" />
-      <line x1="7" y1="17" x2="12" y2="12" stroke="#00F2FE" strokeWidth="1" strokeDasharray="2 2" />
-      <line x1="17" y1="17" x2="12" y2="12" stroke="#00F2FE" strokeWidth="1" strokeDasharray="2 2" />
+      {/* Wobbly Boundary Box */}
+      <rect x="3.8" y="3.8" width="20.4" height="20.4" rx="3" fill="#0F172A" fillOpacity="0.85" stroke="#00F2FE" strokeWidth="1.8" />
+      {/* Nodes */}
+      <circle cx="8.5" cy="8.5" r="2" fill="#38BDF8" />
+      <circle cx="19.5" cy="8.5" r="2" fill="#38BDF8" />
+      <circle cx="8.5" cy="19.5" r="2" fill="#38BDF8" />
+      <circle cx="19.5" cy="19.5" r="2" fill="#38BDF8" />
+      {/* Center Vector Core */}
+      <circle cx="14" cy="14" r="2.8" fill="#00F2FE" />
+      {/* Sketched Vector Links */}
+      <path d="M 8.5 8.5 L 14 14 M 19.5 8.5 L 14 14 M 8.5 19.5 L 14 14 M 19.5 19.5 L 14 14" stroke="#00F2FE" strokeWidth="1.2" strokeDasharray="3 2" />
     </svg>
   );
 }

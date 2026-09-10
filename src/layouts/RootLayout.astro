@@ -24,13 +24,61 @@ const { title, description } = Astro.props;
       <div class="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-board-300 via-board-400 to-board-300 border-t border-board-300 shadow-inner"></div>
     </div>
 
-    <!-- Hidden SVG Filter for authentic organic hand-drawn lines -->
-    <svg class="hidden" xmlns="http://www.w3.org/2000/svg">
+    <!-- Global SVG Filter and Marker Patterns for authentic organic hand-drawn lines & fills -->
+    <svg width="0" height="0" class="absolute pointer-events-none" style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <filter id="hand-drawn-filter">
+        <!-- Subtle hand-drawn edge displacement filter for organic dry-erase marker look -->
+        <filter id="hand-drawn-filter" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
         </filter>
+
+        <!-- Marker Roughness Filter -->
+        <filter id="marker-rough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+
+        <!-- Authentic Dry-Erase Marker Hatching Patterns (Angled Scribble Fills) -->
+        <pattern id="marker-hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+          <line x1="4" y1="2" x2="4" y2="6" stroke="#1d4ed8" stroke-width="1.2" stroke-linecap="round" opacity="0.4" />
+        </pattern>
+
+        <pattern id="marker-hatch-orange" width="8" height="8" patternTransform="rotate(35 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#f97316" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+          <line x1="4" y1="1" x2="4" y2="7" stroke="#ea580c" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
+        </pattern>
+
+        <pattern id="marker-hatch-red" width="8" height="8" patternTransform="rotate(50 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+          <line x1="4" y1="2" x2="4" y2="6" stroke="#b91c1c" stroke-width="1.2" stroke-linecap="round" opacity="0.4" />
+        </pattern>
+
+        <pattern id="marker-hatch-green" width="8" height="8" patternTransform="rotate(40 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+          <line x1="4" y1="1" x2="4" y2="7" stroke="#15803d" stroke-width="1.2" stroke-linecap="round" opacity="0.4" />
+        </pattern>
+
+        <pattern id="marker-hatch-yellow" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#eab308" stroke-width="2.4" stroke-linecap="round" opacity="0.75" />
+          <line x1="4" y1="2" x2="4" y2="6" stroke="#ca8a04" stroke-width="1.2" stroke-linecap="round" opacity="0.4" />
+        </pattern>
+
+        <pattern id="marker-hatch-purple" width="8" height="8" patternTransform="rotate(42 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+          <line x1="4" y1="1" x2="4" y2="7" stroke="#7e22ce" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
+        </pattern>
+
+        <pattern id="marker-hatch-cyan" width="8" height="8" patternTransform="rotate(48 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+          <line x1="4" y1="2" x2="4" y2="6" stroke="#0e7490" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
+        </pattern>
+
+        <pattern id="marker-hatch-dark" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#475569" stroke-width="2.0" stroke-linecap="round" opacity="0.55" />
+          <line x1="4" y1="1" x2="4" y2="7" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.3" />
+        </pattern>
       </defs>
     </svg>
 

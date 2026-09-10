@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Cpu, ShieldCheck, Sparkles, CheckCircle2, RotateCcw } from 'lucide-react';
+import { HandCpu, HandShieldCheck, HandSparkles, HandCheckCircle, HandRotateCcw } from '../ui/WhiteboardIcons';
 import { MaskingTape } from '../ui/WhiteboardDoodles';
 import { playMarkerSqueak, playClickSound, playCommitSound } from '../../lib/audioSystem';
 
@@ -264,7 +264,7 @@ export default function SchematicAvatar() {
               </>
             ) : (
               <>
-                <RotateCcw className="w-3.5 h-3.5 text-marker-blue" />
+                <HandRotateCcw className="w-3.5 h-3.5 text-marker-blue" />
                 <span className="font-hand text-sm">RE-DRAW WITH PEN</span>
               </>
             )}
@@ -341,11 +341,11 @@ export default function SchematicAvatar() {
         {/* Bottom Whiteboard Bar */}
         <div className="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-sm p-2 z-30 flex items-center justify-between font-display text-xs border-t-2 border-slate-800">
           <div className="flex items-center gap-1.5 text-marker-blue font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-marker-blue" />
+            <HandSparkles className="w-3.5 h-3.5 text-marker-blue" />
             <span>CHIBI WHITEBOARD DOODLE</span>
           </div>
           <div className="flex items-center gap-1 text-emerald-700 font-bold">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <HandCheckCircle className="w-3.5 h-3.5 text-emerald-600" />
             <span>{isDrawing ? 'DRAWING LIVE...' : 'DRAWING COMPLETE'}</span>
           </div>
         </div>
@@ -354,12 +354,12 @@ export default function SchematicAvatar() {
       {/* Auxiliary Post-it Badges */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3 font-display font-bold text-xs text-slate-800">
         <span className="flex items-center gap-1.5 bg-yellow-100 px-3 py-1 rounded-lg border-2 border-yellow-400 shadow-sm transform -rotate-1 hover:rotate-1 transition-transform">
-          <Cpu className="w-3.5 h-3.5 text-yellow-800" />
+          <HandCpu className="w-3.5 h-3.5 text-yellow-800" />
           <span>CAS_VERIFIED</span>
         </span>
         <span className="text-slate-300 hidden sm:inline">|</span>
         <span className="flex items-center gap-1.5 bg-emerald-100 px-3 py-1 rounded-lg border-2 border-emerald-400 shadow-sm transform rotate-1 hover:-rotate-1 transition-transform text-emerald-950">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+          <HandShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
           <span>ACID_GUARANTEED</span>
         </span>
       </div>

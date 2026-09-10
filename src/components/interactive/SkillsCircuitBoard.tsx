@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import {
-  ArrowUpRight,
-  CheckCircle2,
-  Zap,
-} from 'lucide-react';
+  HandArrowUpRight,
+  HandCheckCircle,
+  HandZap,
+} from '../ui/WhiteboardIcons';
 import { skillsTopologyNodes, skillTiers } from '../../data/skillsTopology';
 import { playClickSound } from '../../lib/audioSystem';
 import { getTechLogo } from '../ui/TechLogos';
@@ -185,7 +185,7 @@ export default function SkillsCircuitBoard() {
             </div>
 
             <div className="text-xs text-slate-600 font-hand text-sm flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-marker-blue" />
+              <HandZap className="w-4 h-4 text-marker-blue" />
               <span>Hover or click any node to re-route whiteboard signal</span>
             </div>
           </div>
@@ -222,7 +222,7 @@ export default function SkillsCircuitBoard() {
             {/* Right: Where Proven in Production */}
             <div className="md:col-span-6 space-y-3">
               <div className="text-xs text-slate-700 uppercase tracking-wider font-display font-bold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <HandCheckCircle className="w-4 h-4 text-emerald-600" />
                 <span>VERIFIED IN RUNBOOKS:</span>
               </div>
 
@@ -233,9 +233,9 @@ export default function SkillsCircuitBoard() {
                     href="#case-studies"
                     className="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-950 text-xs flex items-center gap-2 transition-all shadow-sm font-display font-bold"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <HandCheckCircle className="w-4 h-4 text-emerald-600" />
                     <span>{caseStudyNames[csId] || csId}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-emerald-700" />
+                    <HandArrowUpRight className="w-3.5 h-3.5 text-emerald-700" />
                   </a>
                 ))}
               </div>

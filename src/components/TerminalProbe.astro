@@ -1,6 +1,6 @@
 ---
 import { engineerProfile } from '../data/profile';
-import { Copy, Activity, ShieldCheck, Lock, Zap } from 'lucide-react';
+import { HandCopy, HandActivity, HandShieldCheck, HandLock, HandZap } from './ui/WhiteboardIcons';
 import { RabbitMQLogo, PostgreSQLLogo, RedisLogo, DockerLogo, TypeScriptLogo, NodeJsLogo } from './ui/TechLogos';
 
 const probeJson = JSON.stringify(
@@ -39,7 +39,7 @@ const probeJson = JSON.stringify(
         data-json={probeJson}
         title="Copy raw JSON"
       >
-        <Copy className="w-4 h-4" id="copy-icon" />
+        <HandCopy className="w-4 h-4" id="copy-icon" />
       </button>
     </div>
   </div>
@@ -50,7 +50,7 @@ const probeJson = JSON.stringify(
     <div class="p-3 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 flex flex-col justify-between space-y-1 shadow-sm">
       <div class="text-[11px] text-emerald-800 flex items-center justify-between font-bold font-display">
         <span>AVAILABILITY</span>
-        <Activity className="w-4 h-4 text-emerald-600" />
+        <HandActivity className="w-4 h-4 text-emerald-600" />
       </div>
       <div class="text-2xl font-display font-bold text-emerald-800">99.98%</div>
       <div class="w-full bg-emerald-200 rounded-full h-2 overflow-hidden">
@@ -62,7 +62,7 @@ const probeJson = JSON.stringify(
     <div class="p-3 rounded-xl bg-blue-50/70 border-2 border-blue-300 flex flex-col justify-between space-y-1 shadow-sm">
       <div class="text-[11px] text-blue-800 flex items-center justify-between font-bold font-display">
         <span>P99_LATENCY</span>
-        <Zap className="w-4 h-4 text-blue-600" />
+        <HandZap className="w-4 h-4 text-blue-600" />
       </div>
       <div class="text-2xl font-display font-bold text-blue-800">0.12ms</div>
       <div class="w-full bg-blue-200 rounded-full h-2 overflow-hidden">
@@ -74,7 +74,7 @@ const probeJson = JSON.stringify(
     <div class="p-3 rounded-xl bg-amber-50/70 border-2 border-amber-300 flex flex-col justify-between space-y-1 shadow-sm">
       <div class="text-[11px] text-amber-800 flex items-center justify-between font-bold font-display">
         <span>CONCURRENCY</span>
-        <Lock className="w-4 h-4 text-amber-600" />
+        <HandLock className="w-4 h-4 text-amber-600" />
       </div>
       <div class="text-base font-display font-bold text-amber-900">CAS_MUTEX</div>
       <div class="text-[11px] text-emerald-700 font-hand font-bold">0% Race Defects</div>
@@ -84,7 +84,7 @@ const probeJson = JSON.stringify(
     <div class="p-3 rounded-xl bg-purple-50/70 border-2 border-purple-300 flex flex-col justify-between space-y-1 shadow-sm">
       <div class="text-[11px] text-purple-800 flex items-center justify-between font-bold font-display">
         <span>PERSISTENCE</span>
-        <ShieldCheck className="w-4 h-4 text-purple-600" />
+        <HandShieldCheck className="w-4 h-4 text-purple-600" />
       </div>
       <div class="text-base font-display font-bold text-purple-900">100% ACID</div>
       <div class="text-[11px] text-blue-700 font-hand font-bold">Outbox Synced</div>

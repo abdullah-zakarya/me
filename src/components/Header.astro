@@ -1,6 +1,6 @@
 ---
 import { engineerProfile } from '../data/profile';
-import { Download, Menu, Volume2, VolumeX, FileText } from 'lucide-react';
+import { HandDownload, HandMenu, HandVolume2, HandVolumeX, HandFileText } from './ui/WhiteboardIcons';
 import { OscilloscopeWave } from './ui/CircuitSymbols';
 import { DoodleArrow } from './ui/WhiteboardDoodles';
 ---
@@ -62,10 +62,10 @@ import { DoodleArrow } from './ui/WhiteboardDoodles';
         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-hand font-bold transition-all select-none cursor-pointer"
       >
         <span id="audio-icon-off" class="flex items-center">
-          <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+          <HandVolumeX className="w-4 h-4 text-slate-400" />
         </span>
         <span id="audio-icon-on" class="hidden items-center">
-          <Volume2 className="w-3.5 h-3.5 text-marker-blue" />
+          <HandVolume2 className="w-4 h-4 text-marker-blue" />
         </span>
         <span id="audio-label">SOUND: OFF</span>
       </button>
@@ -76,7 +76,7 @@ import { DoodleArrow } from './ui/WhiteboardDoodles';
         download={engineerProfile.cvFilename}
         class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-yellow-100 hover:bg-yellow-200 text-yellow-900 border-2 border-yellow-400 rounded-lg transition-all duration-200 font-display font-bold text-sm shadow-[2px_2px_0px_0px_#ca8a04] hover:shadow-[3px_3px_0px_0px_#ca8a04] active:translate-y-0.5 active:shadow-none"
       >
-        <FileText className="w-4 h-4 text-yellow-800" />
+        <HandFileText className="w-4 h-4 text-yellow-800" />
         <span>CV.PDF</span>
       </a>
 
@@ -87,7 +87,7 @@ import { DoodleArrow } from './ui/WhiteboardDoodles';
           download={engineerProfile.cvFilename}
           class="inline-flex sm:hidden items-center gap-1 px-2.5 py-1 bg-yellow-100 text-yellow-900 border border-yellow-400 rounded text-xs font-bold"
         >
-          <Download className="w-3.5 h-3.5" />
+          <HandDownload className="w-3.5 h-3.5" />
           <span>CV</span>
         </a>
         <button
@@ -95,7 +95,7 @@ import { DoodleArrow } from './ui/WhiteboardDoodles';
           aria-label="Toggle navigation menu"
           class="p-1.5 text-slate-700 hover:text-marker-blue rounded border border-slate-300 bg-slate-50"
         >
-          <Menu className="w-5 h-5" />
+          <HandMenu className="w-5 h-5" />
         </button>
       </div>
     </div>
