@@ -1,84 +1,83 @@
 ---
 import { engineerProfile } from '../data/profile';
-import { Download, Menu, Volume2, VolumeX } from 'lucide-react';
+import { Download, Menu, Volume2, VolumeX, FileText } from 'lucide-react';
 import { OscilloscopeWave } from './ui/CircuitSymbols';
+import { DoodleArrow } from './ui/WhiteboardDoodles';
 ---
 
-<header class="sticky top-0 z-50 w-full h-16 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 font-mono text-xs">
+<header class="sticky top-0 z-50 w-full h-16 bg-white/95 backdrop-blur-md border-b-2 border-slate-300 shadow-sm font-sans text-sm">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-    <!-- Left: Split-Chassis Core System Identifier & Hardware Telemetry -->
+    <!-- Left: Hand-Drawn Whiteboard Identity & Session Status -->
     <div class="flex items-center gap-3">
       <a href="/" class="flex items-center gap-2 group">
-        <div class="relative flex items-center justify-center w-3 h-3">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        </div>
-        <span class="font-bold tracking-wider text-slate-100 group-hover:text-cyan-400 transition-colors">
-          CORE::ABDULLAH.SYS
+        <span class="text-2xl group-hover:rotate-12 transition-transform select-none drop-shadow-xs">
+          ✏️
         </span>
-        <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] text-cyan-400/90 bg-cyan-950/40 border border-cyan-500/30 rounded">
-          [v2.6.4]
+        <span class="font-display font-bold text-lg text-marker-black group-hover:text-marker-blue transition-colors">
+          ABDULLAH.SYS
+        </span>
+        <span class="hidden sm:inline-block px-2 py-0.5 text-xs text-marker-blue bg-blue-50 border border-blue-200 rounded-full font-hand font-bold">
+          whiteboard session
         </span>
       </a>
 
-      <!-- Hardware Telemetry Dock (Desktop) -->
-      <div class="hidden lg:flex items-center gap-3 ml-3 pl-3 border-l border-slate-800 text-[11px] text-slate-400">
-        <span class="text-emerald-400 font-bold flex items-center gap-1">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          LINK: OPTIMAL
+      <!-- Whiteboard Status Indicator (Desktop) -->
+      <div class="hidden lg:flex items-center gap-3 ml-3 pl-3 border-l-2 border-slate-200 text-xs text-slate-600 font-sans">
+        <span class="text-emerald-700 font-bold flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          ACTIVE CANVAS
         </span>
-        <span class="text-slate-600">|</span>
-        <span class="text-cyan-400">BUS: 1.2 GBPS</span>
-        <span class="text-slate-600">|</span>
-        <!-- Explicit Overflow-Hidden Wrapper for Waveform Alignment -->
-        <div class="w-12 h-6 overflow-hidden flex items-center justify-center">
-          <OscilloscopeWave className="w-12 h-5 text-emerald-400/80" mode="pulse" />
+        <span class="text-slate-300">|</span>
+        <span class="text-marker-blue font-mono font-semibold">FLOW: 1.2 GB/S</span>
+        <span class="text-slate-300">|</span>
+        <div class="w-14 h-5 overflow-hidden flex items-center justify-center">
+          <OscilloscopeWave className="w-14 h-4 text-marker-blue/80" mode="pulse" />
         </div>
       </div>
     </div>
 
-    <!-- Right: Navigation, Sensory Audio Toggle & Primary CTA -->
-    <div class="flex items-center gap-4 sm:gap-6">
+    <!-- Right: Navigation, Marker Audio Toggle & Primary CTA -->
+    <div class="flex items-center gap-3 sm:gap-5">
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-5">
-        <a href="#architecture" class="text-slate-300 hover:text-cyan-400 transition-colors">
-          [TOPOLOGY]
+      <nav class="hidden md:flex items-center gap-4 font-display font-bold text-sm">
+        <a href="#architecture" class="text-slate-700 hover:text-marker-blue hover:underline decoration-marker-blue decoration-2 underline-offset-4 transition-colors">
+          Architecture
         </a>
-        <a href="#case-studies" class="text-slate-300 hover:text-cyan-400 transition-colors">
-          [RUNBOOKS]
+        <a href="#case-studies" class="text-slate-700 hover:text-marker-blue hover:underline decoration-marker-blue decoration-2 underline-offset-4 transition-colors">
+          Runbooks
         </a>
-        <a href="#skills" class="text-slate-300 hover:text-cyan-400 transition-colors">
-          [SKILLS]
+        <a href="#skills" class="text-slate-700 hover:text-marker-blue hover:underline decoration-marker-blue decoration-2 underline-offset-4 transition-colors">
+          Skills Map
         </a>
-        <a href="#contact" class="text-slate-300 hover:text-cyan-400 transition-colors">
-          [CONTACT]
+        <a href="#contact" class="text-slate-700 hover:text-marker-blue hover:underline decoration-marker-blue decoration-2 underline-offset-4 transition-colors">
+          Contact
         </a>
       </nav>
 
-      <!-- Hardware Audio Telemetry Switch -->
+      <!-- Sensory Audio Feedback Switch -->
       <button
         id="audio-toggle-btn"
-        aria-label="Toggle hardware audio telemetry"
-        title="Toggle synthesized Web Audio telemetry"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-chassis-900 border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/40 text-[10px] font-mono transition-all select-none"
+        aria-label="Toggle tactile marker audio feedback"
+        title="Toggle synthesized tactile audio feedback"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-hand font-bold transition-all select-none cursor-pointer"
       >
         <span id="audio-icon-off" class="flex items-center">
-          <VolumeX className="w-3.5 h-3.5 text-slate-500" />
+          <VolumeX className="w-3.5 h-3.5 text-slate-400" />
         </span>
         <span id="audio-icon-on" class="hidden items-center">
-          <Volume2 className="w-3.5 h-3.5 text-cyan-400" />
+          <Volume2 className="w-3.5 h-3.5 text-marker-blue" />
         </span>
-        <span id="audio-label">AUDIO: OFF</span>
+        <span id="audio-label">SOUND: OFF</span>
       </button>
 
-      <!-- Primary Action: Download CV -->
+      <!-- Primary Action: Download CV (Styled as Pinned Post-it Note) -->
       <a
         href={engineerProfile.cvDownloadUrl}
         download={engineerProfile.cvFilename}
-        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 rounded transition-all duration-200 font-semibold shadow-[0_0_12px_rgba(0,242,254,0.15)] hover:shadow-[0_0_18px_rgba(0,242,254,0.3)] active:translate-y-0.5"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-yellow-100 hover:bg-yellow-200 text-yellow-900 border-2 border-yellow-400 rounded-lg transition-all duration-200 font-display font-bold text-sm shadow-[2px_2px_0px_0px_#ca8a04] hover:shadow-[3px_3px_0px_0px_#ca8a04] active:translate-y-0.5 active:shadow-none"
       >
-        <Download className="w-3.5 h-3.5" />
-        <span>GET CV.PDF</span>
+        <FileText className="w-4 h-4 text-yellow-800" />
+        <span>CV.PDF</span>
       </a>
 
       <!-- Mobile Menu Button -->
@@ -86,28 +85,28 @@ import { OscilloscopeWave } from './ui/CircuitSymbols';
         <a
           href={engineerProfile.cvDownloadUrl}
           download={engineerProfile.cvFilename}
-          class="inline-flex sm:hidden items-center gap-1 px-2.5 py-1 bg-cyan-500/10 text-cyan-400 border border-cyan-500/40 rounded text-[11px]"
+          class="inline-flex sm:hidden items-center gap-1 px-2.5 py-1 bg-yellow-100 text-yellow-900 border border-yellow-400 rounded text-xs font-bold"
         >
-          <Download className="w-3 h-3" />
+          <Download className="w-3.5 h-3.5" />
           <span>CV</span>
         </a>
         <button
           id="mobile-menu-btn"
           aria-label="Toggle navigation menu"
-          class="p-1.5 text-slate-400 hover:text-cyan-400 rounded border border-slate-800"
+          class="p-1.5 text-slate-700 hover:text-marker-blue rounded border border-slate-300 bg-slate-50"
         >
-          <Menu className="w-4 h-4" />
+          <Menu className="w-5 h-5" />
         </button>
       </div>
     </div>
   </div>
 
   <!-- Mobile Dropdown Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-md px-4 py-4 space-y-3 font-mono text-xs">
-    <a href="#architecture" class="block text-slate-300 hover:text-cyan-400 py-1">[TOPOLOGY]</a>
-    <a href="#case-studies" class="block text-slate-300 hover:text-cyan-400 py-1">[RUNBOOKS]</a>
-    <a href="#skills" class="block text-slate-300 hover:text-cyan-400 py-1">[SKILLS]</a>
-    <a href="#contact" class="block text-slate-300 hover:text-cyan-400 py-1">[CONTACT]</a>
+  <div id="mobile-menu" class="hidden md:hidden border-t-2 border-slate-300 bg-white/98 backdrop-blur-md px-4 py-4 space-y-3 font-display font-bold text-base shadow-lg">
+    <a href="#architecture" class="block text-slate-800 hover:text-marker-blue py-1.5 border-b border-slate-100">➔ Architecture</a>
+    <a href="#case-studies" class="block text-slate-800 hover:text-marker-blue py-1.5 border-b border-slate-100">➔ Runbooks</a>
+    <a href="#skills" class="block text-slate-800 hover:text-marker-blue py-1.5 border-b border-slate-100">➔ Skills Map</a>
+    <a href="#contact" class="block text-slate-800 hover:text-marker-blue py-1.5">➔ Contact</a>
   </div>
 </header>
 
@@ -135,18 +134,18 @@ import { OscilloscopeWave } from './ui/CircuitSymbols';
   const iconOn = document.getElementById('audio-icon-on');
 
   function updateAudioUI(enabled: boolean) {
-    if (audioLabel) audioLabel.textContent = enabled ? 'AUDIO: ON' : 'AUDIO: OFF';
+    if (audioLabel) audioLabel.textContent = enabled ? 'SOUND: ON' : 'SOUND: OFF';
     if (iconOff && iconOn) {
       if (enabled) {
         iconOff.classList.add('hidden');
         iconOn.classList.remove('hidden');
-        audioBtn?.classList.add('border-cyan-500/60', 'bg-cyan-950/40', 'text-cyan-300');
-        audioBtn?.classList.remove('border-slate-700', 'bg-chassis-900', 'text-slate-400');
+        audioBtn?.classList.add('border-blue-500', 'bg-blue-50', 'text-marker-blue');
+        audioBtn?.classList.remove('border-slate-300', 'bg-slate-100', 'text-slate-700');
       } else {
         iconOff.classList.remove('hidden');
         iconOn.classList.add('hidden');
-        audioBtn?.classList.remove('border-cyan-500/60', 'bg-cyan-950/40', 'text-cyan-300');
-        audioBtn?.classList.add('border-slate-700', 'bg-chassis-900', 'text-slate-400');
+        audioBtn?.classList.remove('border-blue-500', 'bg-blue-50', 'text-marker-blue');
+        audioBtn?.classList.add('border-slate-300', 'bg-slate-100', 'text-slate-700');
       }
     }
   }

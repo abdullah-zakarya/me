@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
@@ -12,9 +12,9 @@
   }
 
   body {
-    background-color: #06090e;
-    color: #e2e8f0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #18181b;
+    font-family: 'Patrick Hand', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
   }
 
@@ -25,114 +25,197 @@
   .font-mono {
     font-variant-numeric: tabular-nums;
   }
+
+  /* Headings default to Kalam marker font */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Kalam', cursive, sans-serif;
+  }
 }
 
-/* Custom Cyberpunk Scrollbar */
+/* Authentic Whiteboard Dry-Erase Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #06090e;
-  border-left: 1px solid #161f30;
+  background: #f1f5f9;
+  border-left: 1px solid #cbd5e1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 2px;
-  border: 1px solid rgba(0, 242, 254, 0.2);
+  background: #94a3b8;
+  border-radius: 6px;
+  border: 2px solid #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-  border-color: rgba(0, 242, 254, 0.5);
+  background: #64748b;
 }
 
-/* SVG Data Bus Pulse Animation */
-@keyframes busFlow {
-  0% {
+/* Whiteboard Dot Matrix Grid Background */
+.bg-whiteboard-grid {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.bg-whiteboard-grid-dense {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#94a3b8 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.bg-whiteboard-ruled {
+  background-color: #fcfdfd;
+  background-image: linear-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+
+/* Hand-Drawn Wobbly Borders */
+.border-sketch {
+  border: 2px solid #18181b;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+}
+
+.border-sketch-lg {
+  border: 2.5px solid #18181b;
+  border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
+}
+
+.border-sketch-round {
+  border: 2px solid #18181b;
+  border-radius: 50% 50% 48% 52% / 52% 48% 52% 48%;
+}
+
+.border-sketch-blue {
+  border-color: #1d4ed8;
+}
+
+.border-sketch-red {
+  border-color: #dc2626;
+}
+
+.border-sketch-green {
+  border-color: #15803d;
+}
+
+.border-sketch-purple {
+  border-color: #7c3aed;
+}
+
+/* ========================================================= */
+/* AUTHENTIC WHITEBOARD DRAWING & MARKER ANIMATIONS          */
+/* ========================================================= */
+
+/* 1. Marker Stroke Drawing Animation for SVGs */
+@keyframes markerDrawIn {
+  from {
     stroke-dashoffset: 100;
   }
-  100% {
+  to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes busFlowReverse {
-  0% {
-    stroke-dashoffset: -100;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
+.animate-marker-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: markerDrawIn 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.3;
-    filter: drop-shadow(0 0 2px rgba(0, 242, 254, 0.4));
-  }
-  50% {
-    opacity: 0.9;
-    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.8));
-  }
-}
-
-@keyframes radarSweep {
+/* 2. Marker Underline / Highlighter Wipe */
+@keyframes markerWipeIn {
   from {
-    transform: rotate(0deg);
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    transform: rotate(360deg);
+    clip-path: inset(0 0 0 0);
   }
 }
 
-.bus-trace-active {
-  stroke-dasharray: 8, 12;
-  animation: busFlow 1.2s linear infinite;
+.animate-marker-wipe {
+  animation: markerWipeIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
-.bus-trace-reverse {
-  stroke-dasharray: 8, 12;
-  animation: busFlowReverse 1.2s linear infinite;
+/* 3. Hand-Drawn Sketch Wobble on Hover */
+@keyframes sketchWobble {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-1.5deg) scale(1.02); }
+  50% { transform: rotate(1deg) scale(1.02); }
+  75% { transform: rotate(-0.5deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
 }
 
-.glow-cyan {
-  filter: drop-shadow(0 0 6px rgba(0, 242, 254, 0.5));
+.hover-sketch:hover {
+  animation: sketchWobble 0.4s ease-in-out;
 }
 
-.glow-cyan-lg {
-  filter: drop-shadow(0 0 16px rgba(0, 242, 254, 0.7));
+/* 4. Whiteboard Marker Dash Flow */
+@keyframes markerDash {
+  to {
+    stroke-dashoffset: -32;
+  }
 }
 
-.glow-emerald {
-  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.6));
+.marker-flow-active {
+  stroke-dasharray: 8 6;
+  animation: markerDash 1.2s linear infinite;
 }
 
-.glow-amber {
-  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+/* 5. Playful Doodle Floating Animation */
+@keyframes doodleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.2deg);
+  }
 }
 
-/* Background Cyber Grid Pattern */
-.bg-cyber-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(22, 31, 48, 0.4) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 31, 48, 0.4) 1px, transparent 1px);
+.animate-doodle-float {
+  animation: doodleFloat 3.2s ease-in-out infinite;
 }
 
-.bg-cyber-grid-dense {
-  background-size: 16px 16px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 242, 254, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+/* 6. Dry-Erase Marker Highlight Strokes */
+.marker-highlight-yellow {
+  background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.85) 2.4%, rgba(254, 240, 138, 0.6) 98%);
+  padding: 0.1em 0.3em;
+  border-radius: 0.2em;
 }
 
-/* Accessible focus ring for keyboard navigation */
+.marker-highlight-cyan {
+  background: linear-gradient(104deg, rgba(186, 230, 253, 0) 0.9%, rgba(186, 230, 253, 0.85) 2.4%, rgba(186, 230, 253, 0.6) 98%);
+  padding: 0.1em 0.3em;
+  border-radius: 0.2em;
+}
+
+/* Masking Tape Sticker Accent */
+.tape-strip {
+  position: absolute;
+  height: 18px;
+  width: 60px;
+  background-color: rgba(254, 243, 199, 0.85);
+  border: 1px dashed rgba(217, 119, 6, 0.3);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  z-index: 20;
+}
+
+/* Sticky Note Shadow & Feel */
+.sticky-card {
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sticky-card:hover {
+  transform: translateY(-2px) rotate(0.8deg);
+  box-shadow: 3px 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Accessible focus ring in marker blue */
 :focus-visible {
-  outline: 2px solid #00f2fe;
-  outline-offset: 2px;
+  outline: 2px dashed #1d4ed8;
+  outline-offset: 3px;
 }
 
 /* Reduced motion accessibility */
@@ -145,10 +228,12 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .bus-trace-active,
-  .bus-trace-reverse {
+  .marker-flow-active,
+  .animate-marker-draw,
+  .animate-doodle-float,
+  .animate-marker-wipe {
     animation: none !important;
     stroke-dasharray: none !important;
+    clip-path: none !important;
   }
 }
-

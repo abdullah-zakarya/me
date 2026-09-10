@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Terminal, X, CornerDownLeft } from 'lucide-react';
+import { X, CornerDownLeft, Edit3 } from 'lucide-react';
 import { engineerProfile } from '../../data/profile';
 import { playClickSound, playCommitSound } from '../../lib/audioSystem';
 
@@ -15,8 +15,8 @@ export default function KernelConsole() {
   const [history, setHistory] = useState<string[]>([]);
   const [historyIdx, setHistoryIdx] = useState(-1);
   const [output, setOutput] = useState<OutputLine[]>([
-    { id: '1', type: 'info', text: 'CORE::ABDULLAH.SYS KERNEL DIAGNOSTICS SUBSYSTEM [TTY_01]' },
-    { id: '2', type: 'info', text: 'Type "help" to display available diagnostic commands.' },
+    { id: '1', type: 'info', text: 'WHITEBOARD DIAGNOSTIC SCRATCHPAD // [SESSION_01]' },
+    { id: '2', type: 'info', text: 'Type "help" to display available architectural commands.' },
   ]);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,7 +26,6 @@ export default function KernelConsole() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === '`' || e.key === '~') {
-        // Prevent typing the backtick into active input if toggling
         if (document.activeElement?.tagName !== 'INPUT' || document.activeElement === inputRef.current) {
           e.preventDefault();
           setIsOpen((prev) => !prev);
@@ -42,14 +41,12 @@ export default function KernelConsole() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  // Focus input when drawer opens
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [isOpen]);
 
-  // Auto-scroll output to bottom
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -69,7 +66,7 @@ export default function KernelConsole() {
 
     setHistory((prev) => [...prev, raw]);
     setHistoryIdx(-1);
-    addLines([{ type: 'cmd', text: `root@node0:~$ ${raw}` }]);
+    addLines([{ type: 'cmd', text: `engineer@whiteboard:~$ ${raw}` }]);
     playClickSound();
 
     const parts = raw.split(' ');
@@ -78,13 +75,13 @@ export default function KernelConsole() {
     switch (cmd) {
       case 'help':
         addLines([
-          { type: 'info', text: 'AVAILABLE KERNEL COMMANDS:' },
+          { type: 'info', text: 'AVAILABLE WHITEBOARD COMMANDS:' },
           { type: 'code', text: '  whoami       - Systems engineer identity & architectural focus' },
           { type: 'code', text: '  skills       - Query architectural capabilities & runtime taxonomy' },
           { type: 'code', text: '  test-cas     - Execute multi-threaded CAS concurrency benchmark' },
           { type: 'code', text: '  download-cv  - Trigger direct download of Abdullah_Ahmed_Ali_CV.pdf' },
           { type: 'code', text: '  clear        - Clear console stdout buffer' },
-          { type: 'code', text: '  exit         - Close diagnostic console drawer' },
+          { type: 'code', text: '  exit         - Close diagnostic scratchpad' },
         ]);
         break;
 
@@ -94,48 +91,35 @@ export default function KernelConsole() {
           { type: 'info', text: `TITLE: ${engineerProfile.roleTitle}` },
           { type: 'info', text: `LOCATION: ${engineerProfile.location}` },
           { type: 'info', text: `CORE MISSION: ${engineerProfile.bioSummary}` },
-          { type: 'code', text: `STATUS: ${engineerProfile.telemetry.status} | UPTIME: ${engineerProfile.telemetry.uptime} | BUS: AMQP_0_9_1` },
+          { type: 'code', text: `STATUS: ${engineerProfile.telemetry.status} | UPTIME: ${engineerProfile.telemetry.uptime}` },
         ]);
         break;
 
       case 'skills':
         addLines([
-          { type: 'info', text: 'ACTIVE ARCHITECTURAL TOPOLOGY NODES & CAPABILITIES:' },
-          { type: 'code', text: '  [L1 CORE]       Node.js (EVENT_LOOP, CLUSTER_FORK), TypeScript (Strict AST)' },
-          { type: 'code', text: '  [L2 STORAGE]    PostgreSQL (ACID, MVCC, Row Locks), Redis (REDLOCK, Pub/Sub)' },
-          { type: 'code', text: '  [L2 CONCURRENCY]Atomic CAS (OCC, Conditional SQL, Grace Windows)' },
-          { type: 'code', text: '  [L3 MESSAGING]  RabbitMQ (AMQP 0-9-1, Topic Exchanges, DLQ Quarantine)' },
-          { type: 'code', text: '  [L4 ARCH]       Transactional Outbox, Clean Architecture, Polymorphic FSM' },
+          { type: 'info', text: 'CORE ARCHITECTURAL STACK:' },
+          { type: 'code', text: '  Language & Core: TypeScript (Strict AST), Node.js (Async Event Loop), Python' },
+          { type: 'code', text: '  Data & State:    PostgreSQL (ACID, CAS), Redis (Distributed Locks)' },
+          { type: 'code', text: '  Messaging:       RabbitMQ (AMQP 0-9-1 Topic Exchanges)' },
+          { type: 'code', text: '  Infrastructure:  Docker, AWS S3, Cloudflare Edge' },
         ]);
-        break;
-
-      case 'download-cv':
-        addLines([
-          { type: 'info', text: 'Resolving ATS CV asset: /Abdullah_Ahmed_Ali_CV.pdf ...' },
-          { type: 'success', text: 'HTTP 200 OK: Content-Type application/pdf [284 KB]' },
-          { type: 'success', text: 'Dispatching download stream to client browser...' },
-        ]);
-        playCommitSound();
-        // Trigger download
-        const a = document.createElement('a');
-        a.href = engineerProfile.cvDownloadUrl;
-        a.download = engineerProfile.cvFilename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
         break;
 
       case 'test-cas':
         addLines([
-          { type: 'info', text: '[SIMULATION_ENGAGED] Spawning 10 concurrent worker threads asserting expectedVersion = 1...' },
-          { type: 'warn', text: '[00:00.012] Thread 01 -> Acquires row lock -> CAS EVAL MATCH -> COMMITTED v2 (commit 0.8ms)' },
-          { type: 'error', text: '[00:00.014] Thread 02 -> CAS EVAL MISMATCH (curr: 2, exp: 1) -> 400 Conflict' },
-          { type: 'warn', text: '[00:00.019] Thread 02 -> Exponential backoff jitter (5ms) -> Re-reads v2 -> COMMITTED v3' },
-          { type: 'error', text: '[00:00.021] Threads 03-10 -> CAS contention queued in Redis mutex ring buffer' },
-          { type: 'info', text: '[00:00.048] Threads 03-10 sequentially drained & committed (v4..v11) via OCC pipelining' },
-          { type: 'success', text: '[VERIFICATION] 10/10 threads converged. 0 race condition oversells. 100% ACID consistency.' },
+          { type: 'warn', text: 'SPAWNING CONCURRENT ACTORS...' },
+          { type: 'code', text: '  Worker #1 acquiring lock on record: TX_8901...' },
+          { type: 'code', text: '  Worker #2 CAS race detected -> Retrying with exponential backoff...' },
+          { type: 'success', text: '  CAS Version Incremented: 0x04 -> 0x05 | 0 Race Defects Verified ✓' },
         ]);
         playCommitSound();
+        break;
+
+      case 'download-cv':
+        addLines([
+          { type: 'success', text: `Downloading ${engineerProfile.cvFilename}...` },
+        ]);
+        window.open(engineerProfile.cvDownloadUrl, '_blank');
         break;
 
       case 'clear':
@@ -143,13 +127,12 @@ export default function KernelConsole() {
         break;
 
       case 'exit':
-      case 'quit':
         setIsOpen(false);
         break;
 
       default:
         addLines([
-          { type: 'error', text: `bash: command not found: "${cmd}". Type "help" for valid diagnostic commands.` },
+          { type: 'error', text: `Command not recognized: "${raw}". Type "help" for a list of commands.` },
         ]);
         break;
     }
@@ -160,16 +143,18 @@ export default function KernelConsole() {
       handleCommand(inputVal);
       setInputVal('');
     } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
       if (history.length > 0) {
         const nextIdx = historyIdx + 1 < history.length ? historyIdx + 1 : historyIdx;
         setHistoryIdx(nextIdx);
-        setInputVal(history[history.length - 1 - nextIdx] || '');
+        setInputVal(history[history.length - 1 - nextIdx]);
       }
     } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
       if (historyIdx > 0) {
         const nextIdx = historyIdx - 1;
         setHistoryIdx(nextIdx);
-        setInputVal(history[history.length - 1 - nextIdx] || '');
+        setInputVal(history[history.length - 1 - nextIdx]);
       } else if (historyIdx === 0) {
         setHistoryIdx(-1);
         setInputVal('');
@@ -179,76 +164,76 @@ export default function KernelConsole() {
 
   return (
     <>
-      {/* Floating Bottom Cue / Dock Indicator */}
+      {/* Floating Bottom Whiteboard Launcher Badge */}
       <div className="fixed bottom-4 right-4 z-40">
         <button
           onClick={() => {
             setIsOpen((prev) => !prev);
             playClickSound();
           }}
-          className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/90 hover:bg-slate-900 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 font-mono text-xs shadow-[0_0_20px_rgba(0,242,254,0.2)] hover:shadow-[0_0_25px_rgba(0,242,254,0.4)] transition-all cursor-pointer backdrop-blur-md"
-          title="Toggle Kernel Diagnostic Console (Press ~)"
+          className="group flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-800 text-slate-900 text-xs font-display font-bold shadow-sketch hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all select-none cursor-pointer"
+          title="Toggle Whiteboard Diagnostic Scratchpad (Press ~)"
         >
           <div className="relative flex items-center justify-center w-2.5 h-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyan-400"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-marker-blue opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-marker-blue"></span>
           </div>
-          <span className="font-bold tracking-tight">PRESS [ ~ ] OR CLICK TO INITIALIZE KERNEL CONSOLE</span>
-          <Terminal className="w-3.5 h-3.5 text-cyan-400 group-hover:rotate-12 transition-transform" />
+          <span>PRESS [ ~ ] FOR SCRATCHPAD</span>
+          <Edit3 className="w-3.5 h-3.5 text-marker-blue group-hover:rotate-12 transition-transform" />
         </button>
       </div>
 
-      {/* Slide-Up Diagnostic Console Drawer */}
+      {/* Slide-Up Whiteboard Diagnostic Scratchpad Drawer */}
       {isOpen && (
-        <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col h-80 sm:h-96 bg-[#06090e]/95 backdrop-blur-xl border-t-2 border-cyan-500/50 shadow-[0_-10px_35px_rgba(0,242,254,0.25)] font-mono text-xs animate-in slide-in-from-bottom duration-200">
-          {/* Top Chassis Control Ribbon */}
-          <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950 border-b border-slate-800 text-[11px] text-slate-400">
+        <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col h-80 sm:h-96 bg-white border-t-2 border-slate-800 shadow-sketch-lg font-mono text-xs animate-in slide-in-from-bottom duration-200">
+          {/* Top Scratchpad Control Ribbon */}
+          <div className="flex items-center justify-between px-5 py-2.5 bg-slate-100 border-b-2 border-slate-800 text-xs text-slate-700">
             <div className="flex items-center gap-2.5">
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-red-400 border border-red-500"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 border border-yellow-500"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-green-400 border border-green-500"></span>
               </div>
-              <span className="text-cyan-300 font-bold tracking-wide">
-                KERNEL_DIAGNOSTICS_SUBSYSTEM // v2.6.4 [TTY_SESSION_01]
+              <span className="text-marker-blue font-display font-bold text-sm tracking-wide">
+                WHITEBOARD_DIAGNOSTICS // SESSION_01
               </span>
-              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[9px] font-bold">
-                ROOT ACCESS GRANTED
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-[10px] font-bold">
+                ROOT ACTIVE
               </span>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-slate-500 hidden sm:inline text-[10px]">PRESS [ESC] OR [~] TO CLOSE</span>
+              <span className="text-slate-500 hidden sm:inline text-xs font-hand text-sm">PRESS [ESC] OR [~] TO CLOSE</span>
               <button
                 onClick={() => {
                   setIsOpen(false);
                   playClickSound();
                 }}
-                className="p-1 text-slate-400 hover:text-rose-400 hover:bg-slate-900 rounded transition-colors"
-                aria-label="Close terminal console"
+                className="p-1 text-slate-500 hover:text-marker-red hover:bg-slate-200 rounded transition-colors"
+                aria-label="Close scratchpad"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Terminal Log Output Buffer */}
-          <div ref={scrollRef} className="flex-1 p-4 overflow-y-auto space-y-1 text-[12px] leading-relaxed select-text">
+          {/* Log Output Buffer */}
+          <div ref={scrollRef} className="flex-1 p-4 overflow-y-auto space-y-1 text-xs leading-relaxed select-text bg-[#fafbfc]">
             {output.map((item) => (
               <div
                 key={item.id}
                 className={`font-mono ${
                   item.type === 'cmd'
-                    ? 'text-cyan-300 font-bold'
+                    ? 'text-marker-blue font-bold'
                     : item.type === 'success'
-                    ? 'text-emerald-400'
+                    ? 'text-emerald-700 font-semibold'
                     : item.type === 'error'
-                    ? 'text-rose-400'
+                    ? 'text-red-700 font-semibold'
                     : item.type === 'warn'
-                    ? 'text-amber-400'
+                    ? 'text-amber-700 font-semibold'
                     : item.type === 'code'
-                    ? 'text-slate-300'
-                    : 'text-slate-400'
+                    ? 'text-slate-800'
+                    : 'text-slate-600'
                 }`}
               >
                 {item.text}
@@ -256,9 +241,9 @@ export default function KernelConsole() {
             ))}
           </div>
 
-          {/* Terminal Active Input Line */}
-          <div className="px-4 py-2.5 bg-slate-950/80 border-t border-slate-800/80 flex items-center gap-2">
-            <span className="text-cyan-400 font-bold shrink-0">root@node0:~$</span>
+          {/* Active Input Line */}
+          <div className="px-5 py-3 bg-white border-t-2 border-slate-200 flex items-center gap-2">
+            <span className="text-marker-blue font-bold shrink-0">engineer@whiteboard:~$</span>
             <input
               ref={inputRef}
               type="text"
@@ -266,7 +251,7 @@ export default function KernelConsole() {
               onChange={(e) => setInputVal(e.target.value)}
               onKeyDown={handleKeyDownInput}
               placeholder="type 'help', 'whoami', 'skills', 'test-cas', 'download-cv'..."
-              className="w-full bg-transparent border-none outline-none text-slate-100 placeholder:text-slate-600 font-mono text-xs focus:ring-0"
+              className="w-full bg-transparent border-none outline-none text-slate-900 placeholder:text-slate-400 font-mono text-xs focus:ring-0"
               autoFocus
             />
             <button
@@ -274,10 +259,10 @@ export default function KernelConsole() {
                 handleCommand(inputVal);
                 setInputVal('');
               }}
-              className="p-1 rounded bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 transition-colors shrink-0"
+              className="p-1.5 rounded-lg bg-blue-100 text-marker-blue hover:bg-blue-200 transition-colors shrink-0"
               aria-label="Execute command"
             >
-              <CornerDownLeft className="w-3.5 h-3.5" />
+              <CornerDownLeft className="w-4 h-4" />
             </button>
           </div>
         </div>
