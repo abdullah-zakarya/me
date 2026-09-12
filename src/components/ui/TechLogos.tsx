@@ -501,7 +501,8 @@ export function MutexLockLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
 }
 
 /**
- * Hand-Drawn Whiteboard Dead-Letter Queue (DLQ) Hazard Vessel
+ * Hand-Drawn Whiteboard Dead-Letter Queue (DLQ) Quarantine Vault
+ * Architectural resilience symbol: Safe isolated quarantine container with retry buffer
  */
 export function DlqLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
   return (
@@ -513,19 +514,145 @@ export function DlqLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
       width={size}
       height={size}
     >
-      {/* Jagged Hazard Triangle with red marker fill */}
-      <path
-        d="M 14 3.5 L 2.8 23.5 L 25.2 23.5 Z"
-        fill="#F43F5E"
+      {/* Resilient Quarantine Chamber / Inbox Box with indigo wash */}
+      <rect
+        x="3.5"
+        y="6"
+        width="21"
+        height="16"
+        rx="3"
+        fill="#6366F1"
         fillOpacity="0.85"
-        stroke="#BE123C"
-        strokeWidth="2.2"
+        stroke="#4338CA"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Exclamation Marker stroke */}
-      <path d="M 14 10.5 L 14 16.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="14" cy="19.8" r="1.4" fill="#FFFFFF" />
+      {/* Envelope Flap / Queue Tray Ingress */}
+      <path
+        d="M 4.5 7.5 L 14 15 L 23.5 7.5"
+        stroke="#E0E7FF"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Retry / Shield Loop Cue */}
+      <path
+        d="M 10 18.5 Q 14 20.5 18 18.5"
+        stroke="#FFFFFF"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <circle cx="14" cy="12" r="1.2" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+/**
+ * Hand-Drawn Whiteboard Circuit Breaker Switch
+ * Architectural resilience symbol: Automatic isolation switch contact
+ */
+export function CircuitBreakerLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`icon-sketch ${className}`}
+      width={size}
+      height={size}
+    >
+      {/* Protective Shield Base */}
+      <path
+        d="M 14 3.5 L 23 7.5 C 23 15 19 21.5 14 24.5 C 9 21.5 5 15 5 7.5 Z"
+        fill="#0284C7"
+        fillOpacity="0.85"
+        stroke="#0369A1"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Circuit Switch Contacts (Open/Trip State) */}
+      <circle cx="10" cy="14" r="1.8" fill="#FFFFFF" />
+      <circle cx="18" cy="14" r="1.8" fill="#FFFFFF" />
+      <path
+        d="M 10 14 L 17 9.5"
+        stroke="#FFFFFF"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      {/* Fast-fail signal indicator */}
+      <path
+        d="M 13 18 L 15 18"
+        stroke="#BAE6FD"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Hand-Drawn Whiteboard BullMQ Bull Horns Queue Symbol
+ */
+export function BullMQLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`icon-sketch ${className}`}
+      width={size}
+      height={size}
+    >
+      {/* Crimson Bull Horns & Head contour */}
+      <path
+        d="M 4 8 C 6 12 9 12 11 11 C 9.5 14 9 17 10 20 C 11.5 22 16.5 22 18 20 C 19 17 18.5 14 17 11 C 19 12 22 12 24 8 C 21 7 18 9 16 11 C 14.8 10 13.2 10 12 11 C 10 9 7 7 4 8 Z"
+        fill="#DC2626"
+        fillOpacity="0.88"
+        stroke="#991B1B"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Horn Highlights */}
+      <path d="M 6.5 9 Q 8.5 11 10.5 10.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+      <path d="M 21.5 9 Q 19.5 11 17.5 10.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+      {/* Bull Eyes */}
+      <circle cx="12" cy="15.5" r="1.1" fill="#FFFFFF" />
+      <circle cx="16" cy="15.5" r="1.1" fill="#FFFFFF" />
+      {/* Queue fast-lane arrow */}
+      <path d="M 11.5 19 L 14 17.5 L 16.5 19" stroke="#FEE2E2" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/**
+ * Hand-Drawn Whiteboard Cloudinary Cloud Symbol
+ */
+export function CloudinaryLogo({ className = 'w-8 h-8', size }: TechLogoProps) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`icon-sketch ${className}`}
+      width={size}
+      height={size}
+    >
+      {/* Cloudinary Blue Cloud Outline & Wash */}
+      <path
+        d="M 8.5 19 C 5.5 19 4 16.5 5 14 C 5.5 11.8 8 11.5 9.5 12 C 10.5 8.5 15.5 8 17.5 11 C 19.5 10.5 22.5 12 22.5 15 C 23.5 17.5 21.5 19 19.5 19 Z"
+        fill="#3448C5"
+        fillOpacity="0.85"
+        stroke="#1E2B7B"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Marker Shading Lines */}
+      <path d="M 9 16 Q 14 17.5 19 16" stroke="#FFFFFF" strokeWidth="1.3" strokeLinecap="round" opacity="0.75" />
+      <path d="M 12 11 Q 14 10 16 11" stroke="#93C5FD" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
     </svg>
   );
 }
@@ -628,6 +755,10 @@ export const techLogoRegistry: Record<string, React.FC<TechLogoProps>> = {
   client: GatewayLogo,
   mutex: MutexLockLogo,
   dlq: DlqLogo,
+  circuitbreaker: CircuitBreakerLogo,
+  circuit: CircuitBreakerLogo,
+  bullmq: BullMQLogo,
+  cloudinary: CloudinaryLogo,
   websockets: WebSocketsLogo,
   fsm: StateMachineLogo,
   vector: VectorDbLogo,

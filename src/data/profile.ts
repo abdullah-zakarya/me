@@ -1,7 +1,7 @@
 import type { EngineerProfileData, NavigationItem } from '../../specs/001-engineering-portfolio/contracts/profile';
 
 export const engineerProfile: EngineerProfileData = {
-  fullName: 'Abdullah Ahmed Ali',
+  fullName: 'Abdullah Zakaria',
   roleTitle: 'Backend Software Engineer | Distributed Systems & High-Concurrency Architectures',
   location: 'Giza, Egypt (Remote Ready)',
   remoteReady: true,
@@ -44,16 +44,16 @@ export const engineerProfile: EngineerProfileData = {
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      value: 'abdullah-ahmed-ali-dev',
-      href: 'https://linkedin.com/in/abdullah-ahmed-ali-dev',
+      value: 'zakaria-abdullah',
+      href: 'https://linkedin.com/in/zakaria-abdullah',
       external: true,
       iconName: 'Linkedin',
     },
     {
       id: 'leetcode',
       label: 'LeetCode',
-      value: 'abdullah-zakarya',
-      href: 'https://leetcode.com/u/abdullah-zakarya',
+      value: 'abdullah-zakaria',
+      href: 'https://leetcode.com/u/abdullah-zakaria',
       external: true,
       iconName: 'Code2',
     },

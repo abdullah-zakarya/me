@@ -47,21 +47,21 @@ export const projectBlueprints: Record<string, ProjectArchitectureBlueprint> = {
   'edtech-platform': {
     projectId: 'edtech-platform',
     title: 'Dual-Phase Transactional Outbox & Multi-Tenant Isolation',
-    overview: 'High-reliability educational infrastructure ensuring zero event loss across tenants with atomic outbox dispatch and signed S3 tokens.',
+    overview: 'High-reliability educational infrastructure ensuring zero event loss across tenants with atomic outbox dispatch and signed Cloudinary tokens.',
     nodes: [
-      { id: 'client', label: 'Client Ingress', sublabel: 'HTTP/2 TLS', techKey: 'client', brandColor: '#00f2fe', type: 'external', x: 8, y: 50, status: 'nominal' },
-      { id: 'gateway', label: 'Tenant Gateway', sublabel: 'RBAC Router', techKey: 'gateway', brandColor: '#38bdf8', type: 'gateway', x: 30, y: 50, status: 'active' },
-      { id: 'outbox', label: 'RabbitMQ Outbox', sublabel: 'Atomic Message Table', techKey: 'rabbitmq', brandColor: '#FF6600', type: 'queue', x: 55, y: 26, status: 'active' },
+      { id: 'client', label: 'Client Ingress', sublabel: 'HTTP/2 & Socket.IO', techKey: 'websockets', brandColor: '#00f2fe', type: 'external', x: 8, y: 50, status: 'nominal' },
+      { id: 'gateway', label: 'Tenant Gateway', sublabel: 'NestJS & Prisma RBAC', techKey: 'gateway', brandColor: '#38bdf8', type: 'gateway', x: 30, y: 50, status: 'active' },
+      { id: 'outbox', label: 'BullMQ Outbox', sublabel: 'Redis 7 Queue Bus', techKey: 'bullmq', brandColor: '#DC2626', type: 'queue', x: 55, y: 26, status: 'active' },
       { id: 'tenantDb', label: 'PostgreSQL DB', sublabel: 'Multi-Tenant Schemas', techKey: 'postgres', brandColor: '#336791', type: 'database', x: 55, y: 74, status: 'nominal' },
-      { id: 'worker', label: 'Node.js Worker', sublabel: 'AMQP Sweep Consumer', techKey: 'nodejs', brandColor: '#5FA04E', type: 'worker', x: 82, y: 26, status: 'nominal' },
-      { id: 'vault', label: 'AWS S3 Vault', sublabel: 'Presigned Private Tokens', techKey: 's3', brandColor: '#E25444', type: 'storage', x: 82, y: 74, status: 'nominal' },
+      { id: 'worker', label: 'BullMQ Worker', sublabel: 'Outbox Sweep Consumer', techKey: 'nodejs', brandColor: '#5FA04E', type: 'worker', x: 82, y: 26, status: 'nominal' },
+      { id: 'vault', label: 'Cloudinary Vault', sublabel: '120s Signed HMAC URLs', techKey: 'cloudinary', brandColor: '#3448C5', type: 'storage', x: 82, y: 74, status: 'nominal' },
     ],
     buses: [
-      { id: 'bus-1', fromNodeId: 'client', toNodeId: 'gateway', protocol: 'HTTP/2 TLS', label: 'REST API', dataFlowDirection: 'forward' },
+      { id: 'bus-1', fromNodeId: 'client', toNodeId: 'gateway', protocol: 'HTTP/2 & WS', label: 'REST & Socket.IO', dataFlowDirection: 'forward' },
       { id: 'bus-2', fromNodeId: 'gateway', toNodeId: 'outbox', protocol: 'ACID Outbox', label: 'Atomic Push', dataFlowDirection: 'forward' },
       { id: 'bus-3', fromNodeId: 'gateway', toNodeId: 'tenantDb', protocol: 'SQL Schema', label: 'Tenant Part', dataFlowDirection: 'forward' },
-      { id: 'bus-4', fromNodeId: 'outbox', toNodeId: 'worker', protocol: 'AMQP 0-9-1', label: 'Immediate Sweep', dataFlowDirection: 'forward' },
-      { id: 'bus-5', fromNodeId: 'worker', toNodeId: 'vault', protocol: 'Signed Token', label: 'Crypto Auth', dataFlowDirection: 'forward' },
+      { id: 'bus-4', fromNodeId: 'outbox', toNodeId: 'worker', protocol: 'Redis BullMQ', label: 'Immediate Sweep', dataFlowDirection: 'forward' },
+      { id: 'bus-5', fromNodeId: 'worker', toNodeId: 'vault', protocol: 'Signed Token', label: '120s HMAC Token', dataFlowDirection: 'forward' },
     ],
     stages: [
       {
@@ -84,8 +84,8 @@ export const projectBlueprints: Record<string, ProjectArchitectureBlueprint> = {
       },
       {
         stepNumber: 3,
-        title: 'RabbitMQ AMQP Sweep & Dispatch',
-        description: 'Immediate RabbitMQ push alerts consumers with sub-10ms latency with background sweep backup.',
+        title: 'BullMQ Redis Sweep & Dispatch',
+        description: 'Immediate BullMQ push alerts consumers with sub-10ms latency with 30s background sweep backup.',
         visualAction: 'DISPATCH',
         activeNodeIds: ['outbox', 'worker'],
         activeBusIds: ['bus-4'],
@@ -93,12 +93,12 @@ export const projectBlueprints: Record<string, ProjectArchitectureBlueprint> = {
       },
       {
         stepNumber: 4,
-        title: 'AWS S3 Time-Bounded Presigned Tokens',
-        description: 'Node.js workers generate temporary 15-min signed URLs for private educational course material.',
+        title: 'Cloudinary 120s Ephemeral Signed Tokens',
+        description: 'Workers generate ephemeral 120-second HMAC-SHA256 authenticated URLs to protect sensitive payment receipts.',
         visualAction: 'ENCRYPT',
         activeNodeIds: ['worker', 'vault'],
         activeBusIds: ['bus-5'],
-        telemetryCallout: { metric: 'SIGNATURE_TTL', value: '15 MIN TTL', status: 'optimal' },
+        telemetryCallout: { metric: 'SIGNATURE_TTL', value: '120s HMAC', status: 'optimal' },
       },
     ],
   },
@@ -106,7 +106,7 @@ export const projectBlueprints: Record<string, ProjectArchitectureBlueprint> = {
   'ai-pipeline': {
     projectId: 'ai-pipeline',
     title: 'High-Throughput Multi-Modal AI Ingestion & Deduplication',
-    overview: 'Ingestion pipeline handling 5,000+ monthly requests with pre-await deduplication and quantized embeddings to achieve <$1.50/mo total cost.',
+    overview: 'Ingestion pipeline handling 5,000+ monthly requests with pre-allocated deduplication and quantized embeddings to achieve <$1.50/mo total cost.',
     nodes: [
       { id: 'sources', label: 'WebSocket Stream', sublabel: 'Async Signals', techKey: 'websockets', brandColor: '#38bdf8', type: 'external', x: 8, y: 50, status: 'nominal' },
       { id: 'dedup', label: 'Redis Dedup Cache', sublabel: 'In-Memory Ring Buffer', techKey: 'redis', brandColor: '#DC382D', type: 'cache', x: 32, y: 50, status: 'active' },

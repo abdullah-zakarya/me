@@ -73,7 +73,7 @@ export const skillCategories: SkillCategoryGroup[] = [
       'Structured JSON Schema Extraction',
       'Multi-Model Fallback Topologies',
       'Florence-2 Grounding Integration',
-      'Simple-LAMA Inpainting Workers',
+      'Simple-LaMa Inpainting Workers',
       'Thread Pinning & Worker Isolation',
     ],
   },

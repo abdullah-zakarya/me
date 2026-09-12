@@ -11,6 +11,7 @@ coreTech:
   - "Redis 7"
   - "BullMQ"
   - "Socket.IO"
+  - "Cloudinary"
 summary: "Engineered a high-concurrency educational platform with strict multi-tenant data isolation, dual-phase transactional outbox message dispatch, route-level hierarchical RBAC, and cryptographically signed media security."
 highlights:
   - title: "Dual-Phase Transactional Outbox"
@@ -30,7 +31,7 @@ metrics:
     context: "Zero duplicate executions or dropped domain events"
   - label: "Signed Proxy TTL"
     value: "120s"
-    context: "Cryptographic HMAC security for sensitive student records"
+    context: "Cryptographic HMAC security for sensitive payment receipts"
 ---
 
 ### Problem Statement
@@ -49,4 +50,4 @@ Rather than publishing domain events directly to message queues within active da
 Engineered NestJS guards that decouple global platform administration from tenant-specific permissions. Custom parameter decorators inject tenant context into Prisma middleware, ensuring all database reads and writes automatically enforce tenant foreign key boundaries without leaking student records across organizations.
 
 #### 3. Ephemeral Media Proxy
-Direct client uploads of payment slips and graded assignments are proxied through an ephemeral signing gateway. Generated upload signatures expire within 120 seconds, ensuring zero long-term exposure of private student data on public CDNs.
+Direct client uploads of payment receipts and confidential audit attachments are proxied through an ephemeral signing gateway. Generated upload signatures expire within 120 seconds, ensuring zero long-term exposure of sensitive transaction proof on public CDNs.

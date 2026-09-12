@@ -90,10 +90,21 @@ export default function SkillsCircuitBoard() {
           ))}
         </div>
 
-        <div className="text-xs text-slate-600 font-display flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-marker-blue animate-pulse"></span>
-          <span className="text-slate-500">WHITEBOARD BUS:</span>
-          <span className="text-marker-blue font-bold">RELATIONAL MAP CONNECTED</span>
+        <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-display">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-marker-blue shadow-xs"></span>
+            <span className="text-slate-800 font-bold">Active Focus</span>
+          </div>
+          <span className="text-slate-300">|</span>
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-xs"></span>
+            <span className="text-emerald-800 font-bold">Linked Bus Node</span>
+          </div>
+          <span className="text-slate-300">|</span>
+          <div className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span className="text-slate-500 font-bold">Topology Node</span>
+          </div>
         </div>
       </div>
 
@@ -104,6 +115,7 @@ export default function SkillsCircuitBoard() {
           const isSelected = activeSkill.id === skill.id;
           const isRelated = isConnected(skill.id);
           const isDimmed = !isSelected && !isRelated;
+          const metricDisplay = skill.throughput || (skill.testsPassing ? `${skill.testsPassing} TESTS` : 'VERIFIED');
 
           return (
             <div
@@ -142,7 +154,7 @@ export default function SkillsCircuitBoard() {
 
               {/* Skill Tech Label */}
               <div className="w-full mt-1">
-                <h4 className={`text-xs font-display font-bold truncate ${isSelected ? 'text-marker-blue' : 'text-slate-900'}`}>
+                <h4 className={`text-xs font-display font-bold truncate ${isSelected ? 'text-marker-blue' : 'text-slate-900'}`} title={skill.name}>
                   {skill.name}
                 </h4>
                 <div className="text-[10px] text-slate-500 font-sans uppercase tracking-tight mt-0.5">
@@ -151,9 +163,12 @@ export default function SkillsCircuitBoard() {
               </div>
 
               {/* Key Metric / Verification Pill */}
-              <div className="w-full mt-2 pt-2 border-t border-slate-200">
-                <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[9px] truncate max-w-full font-bold">
-                  {skill.throughput || (skill.testsPassing ? `${skill.testsPassing} TESTS` : 'VERIFIED')}
+              <div className="w-full mt-2 pt-2 border-t border-slate-200" title={`${skill.name}: ${skill.tagline}`}>
+                <span
+                  className="inline-block w-full px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-[9px] truncate text-center font-bold"
+                  title={metricDisplay}
+                >
+                  {metricDisplay}
                 </span>
               </div>
             </div>

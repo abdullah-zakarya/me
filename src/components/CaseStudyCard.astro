@@ -13,6 +13,8 @@ import {
   PythonLogo,
   WebSocketsLogo,
   StateMachineLogo,
+  BullMQLogo,
+  CloudinaryLogo,
 } from './ui/TechLogos';
 
 interface Props {
@@ -26,10 +28,10 @@ const { Content } = await render(caseStudy);
 // Visual pipeline definitions with official brand emblems
 const pipelineMap: Record<string, { name: string; Comp: any; color: string }[]> = {
   'edtech-platform': [
-    { name: 'Node.js', Comp: NodeJsLogo, color: '#5FA04E' },
-    { name: 'RabbitMQ', Comp: RabbitMQLogo, color: '#FF6600' },
+    { name: 'NestJS', Comp: NodeJsLogo, color: '#5FA04E' },
+    { name: 'BullMQ', Comp: BullMQLogo, color: '#DC2626' },
     { name: 'PostgreSQL', Comp: PostgreSQLLogo, color: '#336791' },
-    { name: 'AWS S3', Comp: S3Logo, color: '#E25444' },
+    { name: 'Cloudinary', Comp: CloudinaryLogo, color: '#3448C5' },
   ],
   'ai-pipeline': [
     { name: 'WebSockets', Comp: WebSocketsLogo, color: '#38BDF8' },
