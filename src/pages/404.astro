@@ -1,74 +1,12 @@
 ---
-import RootLayout from '../layouts/RootLayout.astro';
-import Header from '../components/Header.astro';
-import ContactFooter from '../components/ContactFooter.astro';
-import { HandAlertCircle, HandArrowLeft } from '../components/ui/WhiteboardIcons';
-import { MaskingTape, WhiteboardEraser, DoodleUnderline } from '../components/ui/WhiteboardDoodles';
+import Board from '../layouts/Board.astro';
 ---
 
-<RootLayout
-  title="404: Node Erased | Abdullah Zakaria"
-  description="Requested route or node address does not exist on the whiteboard routing canvas."
->
-  <Header slot="header" />
-
-  <section class="min-h-[70vh] flex items-center justify-center px-4 py-16 font-sans bg-whiteboard-grid">
-    <div class="max-w-xl w-full p-8 rounded-2xl border-2 border-slate-800 bg-white shadow-sketch-lg space-y-6 relative overflow-hidden">
-      <!-- Masking Tape Accents -->
-      <MaskingTape className="-top-2 left-8" rotate="-2deg" />
-      <MaskingTape className="-top-2 right-8" rotate="2deg" />
-
-      <!-- Incident Tag Bar -->
-      <div class="flex items-center justify-between border-b-2 border-slate-200 pb-3 text-xs font-display font-bold">
-        <div class="flex items-center gap-2 text-marker-red text-sm">
-          <HandAlertCircle className="w-5 h-5 text-marker-red" />
-          <span>ROUTE ERASED // 404_NOT_FOUND</span>
-        </div>
-        <span class="text-marker-red bg-red-50 px-2.5 py-0.5 rounded-full border border-red-300">
-          NODE UNRESOLVED
-        </span>
-      </div>
-
-      <!-- Main Alert Readout -->
-      <div class="space-y-3">
-        <div class="relative inline-block">
-          <h1 class="text-4xl font-display font-bold text-marker-black tracking-tight">
-            404: Node Erased!
-          </h1>
-          <DoodleUnderline className="w-full h-3 text-marker-red mt-1" />
-        </div>
-        <p class="text-slate-600 font-sans text-base leading-relaxed">
-          Looks like someone wiped this section clean with the felt eraser. The requested route does not exist in this architecture session.
-        </p>
-      </div>
-
-      <!-- Hand-Drawn Felt Eraser Visual Centerpiece -->
-      <div class="p-4 rounded-xl bg-slate-50 border-2 border-slate-300 flex items-center justify-center gap-4">
-        <WhiteboardEraser className="w-28 h-10" />
-        <div class="font-hand font-bold text-slate-500 text-sm">
-          *Felt eraser smudges on the board*
-        </div>
-      </div>
-
-      <!-- Diagnostic Snippet -->
-      <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-300 text-xs font-mono text-slate-700 leading-relaxed overflow-x-auto">
-        <div><span class="text-slate-400">&gt;</span> PROBE target_address</div>
-        <div><span class="text-marker-red font-bold">&gt; ERROR [404]:</span> Route wiped from whiteboard memory</div>
-        <div><span class="text-emerald-700 font-bold">&gt; ACTION:</span> Tap return to re-enter architecture canvas</div>
-      </div>
-
-      <!-- Return Action Button -->
-      <div>
-        <a
-          href="/"
-          class="inline-flex items-center gap-2 px-5 py-2.5 bg-marker-blue hover:bg-blue-800 text-white font-display font-bold text-sm rounded-xl transition-all shadow-sketch-blue hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5"
-        >
-          <HandArrowLeft className="w-4 h-4" />
-          <span>RETURN TO WHITEBOARD</span>
-        </a>
-      </div>
-    </div>
+<Board title="Page not found · Abdullah Zakaria" description="This page is not on the board.">
+  <section class="lost">
+    <p class="kicker">404</p>
+    <h1>Someone wiped this part of the board.</h1>
+    <p class="lead">The page you asked for is not here. The work, the skills and my contact details are all on the home page.</p>
+    <a class="sk btn" href="/" data-fill="--yellow">Back to the board</a>
   </section>
-
-  <ContactFooter slot="footer" />
-</RootLayout>
+</Board>
