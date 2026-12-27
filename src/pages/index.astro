@@ -2,7 +2,9 @@
 import Board from '../layouts/Board.astro';
 import DrawingBoard from '../components/DrawingBoard.astro';
 import { site } from '../site';
-import { allDrawings, processDrawing, skillsOf, workDrawings } from '../drawings';
+import ProjectBrief from '../components/ProjectBrief.astro';
+import { allDrawings, processDrawing, skillsOf } from '../drawings';
+import { projectList } from '../projects';
 import { skillGroups } from '../skills';
 
 /* The skills map shows only skills that a drawing on this page uses. */
@@ -57,8 +59,18 @@ if (ungrouped.length) throw new Error(`Add these skills to a group in src/skills
 
   <section class="section" id="work">
     <h2>Work</h2>
-    <p class="section-sub">Four projects, each shown as one drawing that plays. Drag a drawing to turn it.</p>
-    {workDrawings.map((d) => <DrawingBoard drawing={d} />)}
+    <p class="section-sub">Each project starts with its goal and my part in it. Open a project for the problems I solved and how.</p>
+    {projectList.map((p) => (
+      <div class="project" id={p.slug}>
+        <ProjectBrief project={p} />
+        {p.drawings.slice(0, 1).map((d) => <DrawingBoard drawing={d} />)}
+        {p.page && (
+          <div class="cta">
+            <a class="sk btn" href={`/work/${p.slug}/`} data-fill="--sky">Open {p.name}: problems and solutions</a>
+          </div>
+        )}
+      </div>
+    ))}
   </section>
 
   <hr class="divider" />
@@ -84,7 +96,7 @@ if (ungrouped.length) throw new Error(`Add these skills to a group in src/skills
 
   <section class="section" id="how">
     <h2>How I work</h2>
-    <DrawingBoard drawing={processDrawing} />
+    <DrawingBoard drawing={processDrawing} intro />
   </section>
 
   <hr class="divider" />

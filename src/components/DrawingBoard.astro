@@ -6,13 +6,15 @@
  */
 import type { Drawing } from '../sketch/types';
 import { skillsOf } from '../drawings';
-import { projects, type ProjectKey } from '../site';
 
 interface Props {
   drawing: Drawing;
+  /** a short line above the title */
+  kicker?: string;
+  /** show the drawing's own introduction (off when a project brief already says it) */
+  intro?: boolean;
 }
-const { drawing } = Astro.props;
-const project = projects[drawing.project as ProjectKey];
+const { drawing, kicker, intro = false } = Astro.props;
 const skills = skillsOf(drawing);
 const parts = drawing.nodes.map((n) => n.label).join(', ');
 /* "<" is escaped so that text such as "</>" cannot end the script element early */
@@ -20,9 +22,9 @@ const json = JSON.stringify(drawing).replace(/</g, '\\u003c');
 ---
 
 <article class="work" id={drawing.id} data-drawing>
-  <p class="kicker">{project.name} · {project.kicker}</p>
+  {kicker && <p class="kicker">{kicker}</p>}
   <h3>{drawing.title}</h3>
-  <p class="section-sub">{drawing.intro}</p>
+  {intro && <p class="section-sub">{drawing.intro}</p>}
 
   <div class="stage">
     <canvas role="img" aria-label={`A hand-drawn 3D diagram of these parts, in order: ${parts}. The steps are listed below.`}></canvas>

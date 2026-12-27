@@ -16,14 +16,3 @@ export const site = {
     leetcode: { label: 'leetcode.com/u/abdullah-zakaria', href: 'https://leetcode.com/u/abdullah-zakaria' },
   },
 } as const;
-
-/** How each project is named in public. The online institute's client is never named. */
-export const projects = {
-  hijab: { name: 'Islamic Hijab', kicker: 'client project · islamichijab.com · live' },
-  institute: { name: 'Online institute platform', kicker: 'client project · backend and deployment' },
-  sabbura: { name: 'Sabbura', kicker: 'my own product · v1.0.0' },
-  afaaq: { name: 'Afaaq', kicker: 'co-founder · built and tested, not launched yet' },
-  process: { name: 'How I work', kicker: 'on Sabbura and Afaaq' },
-} as const;
-
-export type ProjectKey = keyof typeof projects;

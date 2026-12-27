@@ -143,6 +143,30 @@ const ICONS: Record<string, (t: Tools) => void> = {
     add(r.linearPath([[26, 3], [26, 10], [33, 10]], ink(1.6)));
     for (const y of [17, 23, 29]) add(r.line(13, y, y === 29 ? 22 : 28, y, ink(1.6)));
   },
+  Redis: ({ r, f, add }) => {
+    for (const y of [26, 17, 8]) add(r.polygon([[20, y - 6], [36, y], [20, y + 7], [4, y]], f('--red')));
+  },
+  Nginx: ({ r, f, add, text }) => {
+    const p: Pt[] = [];
+    for (let a = 0; a < 6; a++) p.push([20 + 17 * Math.sin((a * Math.PI) / 3), 20 - 17 * Math.cos((a * Math.PI) / 3)]);
+    add(r.polygon(p, f('--mint')));
+    text('N', 20, 26, 18);
+  },
+  'GitHub Actions': ({ r, f, add }) => {
+    add(r.circle(20, 20, 34, f('--sky')));
+    add(r.polygon([[15, 11], [15, 29], [30, 20]], f('--yellow')));
+  },
+  FastAPI: ({ r, f, add }) => {
+    add(r.circle(20, 20, 34, f('--mint')));
+    add(r.polygon([[23, 5], [11, 22], [19, 22], [16, 35], [29, 17], [21, 17]], f('--yellow')));
+  },
+  pgvector: ({ r, T, f, ink, add }) => {
+    add(r.line(6, 34, 31, 9, { ...ink(2.6), stroke: T.blue }));
+    add(r.linearPath([[21, 8], [32, 8], [32, 19]], { ...ink(2.6), stroke: T.blue }));
+    add(r.circle(6, 34, 8, f('--sky')));
+    add(r.circle(30, 31, 6, f('--pink')));
+    add(r.circle(11, 13, 6, f('--yellow')));
+  },
   'Code review': ({ r, T, ink, solid, add }) => {
     add(r.circle(16, 16, 22, { ...solid('board'), strokeWidth: 2.2 }));
     add(r.line(24, 24, 35, 36, ink(4)));

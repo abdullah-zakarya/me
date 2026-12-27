@@ -1,0 +1,60 @@
+---
+import Board from '../../layouts/Board.astro';
+import DrawingBoard from '../../components/DrawingBoard.astro';
+import ProjectBrief from '../../components/ProjectBrief.astro';
+import { projectList, type Project } from '../../projects';
+import { site } from '../../site';
+
+export function getStaticPaths() {
+  return projectList.filter((p) => p.page).map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const others = projectList.filter((p) => p.page && p.slug !== project.slug);
+---
+
+<Board title={`${project.name} · ${site.name}`} description={`${project.what} ${project.role}`}>
+  <section class="section project-top">
+    <a class="back" href="/#work">← all work</a>
+    <ProjectBrief project={project} level={2} />
+    {project.numbers.length > 0 && (
+      <div class="notes">
+        {project.numbers.map((n) => <div class="note"><b>{n.big}</b>{n.text}</div>)}
+      </div>
+    )}
+  </section>
+
+  <hr class="divider" />
+
+  <section class="section" id="problems">
+    <h2>Problems I solved</h2>
+    <ol class="problems">
+      {project.problems.map((p) => (
+        <li class="sk problem">
+          <h3>{p.problem}</h3>
+          <p>{p.solution}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="section" id="drawings">
+    <h2>How it works</h2>
+    <p class="section-sub">Press play, or drag a drawing to turn it.</p>
+    {project.drawings.map((d) => <DrawingBoard drawing={d} />)}
+  </section>
+
+  <hr class="divider" />
+
+  <section class="section more">
+    <h2>More work</h2>
+    <div class="cta">
+      {others.map((o) => <a class="sk btn" href={`/work/${o.slug}/`}>{o.name}</a>)}
+      <a class="sk btn" href={`mailto:${site.email}`} data-fill="--yellow">Email me</a>
+    </div>
+  </section>
+</Board>

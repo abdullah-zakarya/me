@@ -1,0 +1,25 @@
+---
+/** The short story of a project: what it is, the goal, my part, and the tools. */
+import type { Project } from '../projects';
+
+interface Props {
+  project: Project;
+  /** h2 on the project's own page, h3 on the home page */
+  level?: 2 | 3;
+}
+const { project, level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<div class="brief">
+  <p class="kicker">{project.kicker}</p>
+  <Heading class="brief-name">{project.name}</Heading>
+  <p class="brief-what">{project.what}</p>
+  <dl class="facts">
+    <div><dt>The goal</dt><dd>{project.goal}</dd></div>
+    <div><dt>My part</dt><dd>{project.role}</dd></div>
+  </dl>
+  <ul class="chips stack" aria-label="Built with">
+    {project.stack.map((s) => <li class="sk chip still" data-icon={s}>{s}</li>)}
+  </ul>
+</div>

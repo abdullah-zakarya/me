@@ -196,6 +196,31 @@ h3 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.02; }
 .steps-text ol { margin: 6px 0 0; padding-left: 1.4em; max-width: 46em; }
 .steps-text li { margin: 4px 0; }
 
+/* a project's brief */
+.project { padding: 30px 0 6px; }
+.project + .project { border-top: 2px dashed color-mix(in srgb, var(--ink) 55%, transparent); margin-top: 34px; }
+.project .work { padding-top: 22px; }
+.project > .cta { margin-top: 22px; }
+.brief-name { font-size: clamp(40px, 5vw, 62px); line-height: 1; }
+h2.brief-name { font-size: clamp(48px, 6.3vw, 86px); line-height: .95; }
+.brief-what { max-width: 40em; margin-top: 8px; font-size: 23px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 40px; margin: 18px 0 0; max-width: 1000px; }
+.facts dt { font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1.1; color: var(--blue); filter: var(--text-filter); }
+.facts dd { margin: 2px 0 0; }
+.chips.stack { list-style: none; margin: 20px 0 0; padding: 0; }
+.chip.still { cursor: default; min-height: 52px; font-size: 19px; }
+.chip.still:hover { transform: none; }
+.chip.still svg.ico { width: 36px; height: 36px; }
+.project-top .notes { margin-top: 28px; }
+.back { display: inline-block; padding: 10px 0; font-size: 20px; }
+
+/* problems and how I solved them */
+.problems { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 26px 30px; }
+.problem { padding: 20px 24px 22px; }
+.problem h3 { font-size: 32px; line-height: 1.05; color: var(--red); margin-bottom: 8px; }
+.problem p { font-size: 19px; }
+.more .cta { margin-top: 18px; }
+
 /* skills map */
 .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px 40px; margin-top: 24px; }
 .group h3 { font-size: 30px; margin-bottom: 10px; color: var(--blue); }
