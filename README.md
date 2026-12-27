@@ -30,3 +30,8 @@ yarn build    # static site in dist/
 - A skill appears on the site only when a drawing uses it. The skills map is built from the drawings.
 - Say only what the code or I can confirm. The online institute's client is never named.
 - `public/Abdullah_Zakaria_CV.pdf` is made from the general CV, which is kept outside this repository.
+
+## Deploying
+
+Cloudflare builds the site with `yarn build` and deploys it with `npx wrangler deploy`.
+`wrangler.jsonc` names the Worker `me`, which is the one abdullahzakaria.com is attached to. Do not rename it.
