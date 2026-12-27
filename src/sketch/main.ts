@@ -15,7 +15,7 @@ const relayout: (() => void)[] = [];
 /* ---------- the first screen: a small backend that keeps running ---------- */
 const heroCanvas = document.querySelector<HTMLCanvasElement>('canvas[data-hero]');
 if (heroCanvas) {
-  const hero = new Scene(heroCanvas, { yaw: -0.5, pitch: 0.56, range: 0.7, spin: 0.16, kMax: 1.5, padX: 34, padTop: 62, popIn: 1.5 });
+  const hero = new Scene(heroCanvas, { yaw: -0.5, pitch: 0.56, range: 0.7, sway: 0.14, kMax: 1.5, padX: 34, padTop: 62, popIn: 1.5 });
   hero.setLayout(
     [
       { ...makeFig('server'), id: 'api', x: -125, z: -60, label: 'API' },
@@ -28,7 +28,13 @@ if (heroCanvas) {
       { from: 'w', to: 'db', bend: -16 }, { from: 'db', to: 'api', bend: -16 },
     ],
   );
-  if (!reducedMotion) hero.edges.forEach((_, i) => hero.loop(i, 2, i * 0.5));
+  /* An endless stream: each message goes all the way round the ring, from one
+     stop straight on to the next, and never disappears. */
+  if (!reducedMotion) {
+    const stops = hero.edges.length;
+    const travel = (edge: number) => hero.send(edge % stops, 1.5, () => travel(edge + 1));
+    for (let m = 0; m < 6; m++) setTimeout(() => travel(m), 1500 + m * 620);
+  }
   scenes.push(hero);
   relayout.push(() => hero.fit());
 }
@@ -87,7 +93,11 @@ document.querySelectorAll<HTMLElement>('[data-drawing]').forEach((el) => {
       if (id !== run) return;
       scene.active = st.at;
       scene.dirty = true;
-      if (!playing) return;
+      if (!playing) {
+        /* while a step is on show, its messages keep travelling */
+        if (st.move.length && !reducedMotion) timer = setTimeout(() => show(i, true), 1300);
+        return;
+      }
       if (step < last) timer = setTimeout(() => show(step + 1, true), reducedMotion ? 3200 : 1900);
       /* the story never ends: after the last step it rests a moment and begins again */
       else timer = setTimeout(() => show(0, false), reducedMotion ? 4200 : 3000);
