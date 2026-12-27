@@ -29,7 +29,7 @@ export const afaaqTenantIsolation: Drawing = {
   ],
   notes: [
     { big: '2 roles', text: 'in the database. The app role cannot switch security off' },
-    { big: '247', text: 'API operations in a contract-first OpenAPI specification' },
+    { big: '250', text: 'API operations in a contract-first OpenAPI specification' },
     { big: '66 tables', text: 'built and tested for the first five product parts' },
   ],
 };

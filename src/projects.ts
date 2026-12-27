@@ -96,9 +96,9 @@ export const projectList: Project[] = [
     role: 'I own the backend, the API contract and the infrastructure. I designed them and built them with AI coding agents under my plans and review.',
     stack: ['NestJS', 'PostgreSQL', 'Prisma', 'Redis', 'Bull queues', 'Socket.IO'],
     numbers: [
-      { big: '247', text: 'API operations in a contract-first specification' },
+      { big: '250', text: 'API operations in a contract-first specification' },
       { big: '66 tables', text: 'for the first five product parts' },
-      { big: '237', text: 'test files' },
+      { big: '240', text: 'test files' },
     ],
     problems: [
       { problem: "One academy seeing another's data", solution: 'PostgreSQL row-level security is forced on every tenant table, and every query goes through one door that sets the tenant first. The app role cannot switch the protection off.' },

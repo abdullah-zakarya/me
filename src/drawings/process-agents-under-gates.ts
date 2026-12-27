@@ -26,7 +26,7 @@ export const processAgentsUnderGates: Drawing = {
   ],
   notes: [
     { big: 'about 1,000', text: 'automated tests on Sabbura' },
-    { big: '237', text: 'test files on Afaaq' },
+    { big: '240', text: 'test files on Afaaq' },
     { big: 'every PR', text: 'on Sabbura is approved by me before it merges' },
   ],
 };
