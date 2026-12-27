@@ -1,0 +1,62 @@
+---
+/**
+ * One drawing with its player, skill chips and sticky notes.
+ * The steps are also on the page as plain text, for readers with motion off,
+ * for screen readers and for search engines.
+ */
+import type { Drawing } from '../sketch/types';
+import { skillsOf } from '../drawings';
+import { projects, type ProjectKey } from '../site';
+
+interface Props {
+  drawing: Drawing;
+}
+const { drawing } = Astro.props;
+const project = projects[drawing.project as ProjectKey];
+const skills = skillsOf(drawing);
+const parts = drawing.nodes.map((n) => n.label).join(', ');
+/* "<" is escaped so that text such as "</>" cannot end the script element early */
+const json = JSON.stringify(drawing).replace(/</g, '\\u003c');
+---
+
+<article class="work" id={drawing.id} data-drawing>
+  <p class="kicker">{project.name} · {project.kicker}</p>
+  <h3>{drawing.title}</h3>
+  <p class="section-sub">{drawing.intro}</p>
+
+  <div class="stage">
+    <canvas role="img" aria-label={`A hand-drawn 3D diagram of these parts, in order: ${parts}. The steps are listed below.`}></canvas>
+    <div class="player">
+      <button class="sk btn small" type="button" data-back>Back</button>
+      <button class="sk btn small" type="button" data-play data-fill="--yellow">Play</button>
+      <button class="sk btn small" type="button" data-next>Next</button>
+      <span class="count">step 1 of {drawing.steps.length}</span>
+      <p class="caption" aria-live="polite">{drawing.steps[0].say}</p>
+    </div>
+  </div>
+
+  <div class="under">
+    <div class="skills">
+      <p>Pick a skill to see where it is used in this drawing.</p>
+      <div class="chips">
+        {skills.map((s) => (
+          <button class="sk chip" type="button" aria-pressed="false" data-icon={s}>{s}</button>
+        ))}
+      </div>
+    </div>
+    <div class="notes">
+      {drawing.notes.map((n) => (
+        <div class="note"><b>{n.big}</b>{n.text}</div>
+      ))}
+    </div>
+  </div>
+
+  <details class="steps-text">
+    <summary>Read the steps as text</summary>
+    <ol>
+      {drawing.steps.map((s) => <li>{s.say}</li>)}
+    </ol>
+  </details>
+
+  <script is:inline type="application/json" set:html={json} />
+</article>

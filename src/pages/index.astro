@@ -1,23 +1,104 @@
 ---
-import RootLayout from '../layouts/RootLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import CaseStudiesSection from '../components/CaseStudiesSection.astro';
-import SkillsMatrix from '../components/SkillsMatrix.astro';
-import ContactFooter from '../components/ContactFooter.astro';
+import Board from '../layouts/Board.astro';
+import DrawingBoard from '../components/DrawingBoard.astro';
+import { site } from '../site';
+import { allDrawings, processDrawing, skillsOf, workDrawings } from '../drawings';
+import { skillGroups } from '../skills';
+
+/* The skills map shows only skills that a drawing on this page uses. */
+const proven = new Set(allDrawings.flatMap(skillsOf));
+const groups = skillGroups
+  .map((g) => ({ name: g.name, skills: g.skills.filter((s) => proven.has(s)) }))
+  .filter((g) => g.skills.length);
+const ungrouped = [...proven].filter((s) => !skillGroups.some((g) => g.skills.includes(s)));
+if (ungrouped.length) throw new Error(`Add these skills to a group in src/skills.ts: ${ungrouped.join(', ')}`);
 ---
 
-<RootLayout
-  title="Abdullah Zakaria | Backend & Distributed Systems Engineer"
-  description="Backend software engineer specializing in high-concurrency server-side logic, transactional outbox pipelines, and event-driven distributed architectures."
->
-  <Header slot="header" />
+<Board>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hello rise">Hi, I'm Abdullah.</p>
+      <h1 class="rise r1">
+        I build backends and AI pipelines that
+        <span class="underlined">keep running.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="draw d1" pathLength="1" stroke="var(--red)" stroke-width="5" d="M4 12 C 40 2, 70 20, 110 10 S 180 2, 215 11 S 270 17, 296 7"></path></svg></span>
+      </h1>
+      <p class="lead rise r2">I design the server side, the queues and the model calls. Then I deploy them and keep them up myself.</p>
+      <ul class="stats rise r3">
+        <li class="stat"><b>5,000+</b>products a month catalogued by an AI pipeline I built</li>
+        <li class="stat">
+          <b>under $3<svg class="ring" viewBox="0 0 132 70" preserveAspectRatio="none" aria-hidden="true"><path class="draw d2" pathLength="1" stroke="var(--blue)" stroke-width="3" d="M70 6 C 30 2, 6 18, 8 36 C 10 58, 50 66, 84 62 C 116 58, 128 44, 124 28 C 120 10, 88 4, 58 8"></path></svg></b>
+          <span class="cap">a month in model cost to run it</span>
+        </li>
+        <li class="stat"><b>75%</b>less database read traffic after I added caching</li>
+      </ul>
+      <div class="cta rise r4">
+        <a class="sk btn" href={site.cv} data-fill="--yellow">Download my CV</a>
+        <a class="sk btn" href={`mailto:${site.email}`}>Email me</a>
+      </div>
+    </div>
+    <div class="hero-scene">
+      <canvas data-hero role="img" aria-label="A hand-drawn 3D sketch of a backend: an API server rack, the RabbitMQ rabbit with envelopes queued in front of it, an AI worker and a PostgreSQL database drum with an elephant on it. Envelopes hop between them."></canvas>
+      <div class="hint" aria-hidden="true">drag to turn it ⤴</div>
+    </div>
+  </section>
 
-  <Hero />
+  <hr class="divider" />
 
-  <CaseStudiesSection />
+  <section class="section" id="what">
+    <h2>What I do</h2>
+    <div class="notes wide">
+      <div class="note"><b>Backend systems</b>Payments, subscriptions, notifications and scheduling in NestJS and Python, on PostgreSQL and Redis. Built so that nothing is lost and nothing happens twice.</div>
+      <div class="note"><b>AI pipelines</b>LLM calls that return checked, structured output, with the cost of every call measured. Speech to text, embeddings and search by meaning.</div>
+      <div class="note"><b>Deploy and run</b>Docker, GitHub Actions, Nginx and a Linux server, with backups I have verified. I ship what I build and keep it up.</div>
+    </div>
+  </section>
 
-  <SkillsMatrix />
+  <hr class="divider" />
 
-  <ContactFooter slot="footer" />
-</RootLayout>
+  <section class="section" id="work">
+    <h2>Work</h2>
+    <p class="section-sub">Four projects, each shown as one drawing that plays. Drag a drawing to turn it.</p>
+    {workDrawings.map((d) => <DrawingBoard drawing={d} />)}
+  </section>
+
+  <hr class="divider" />
+
+  <section class="section" id="skills">
+    <h2>Skills, each with its proof</h2>
+    <p class="section-sub">Every skill here is used in a drawing on this page. Pick one and I'll take you to it.</p>
+    <div class="groups">
+      {groups.map((g) => (
+        <div class="group">
+          <h3>{g.name}</h3>
+          <div class="chips">
+            {g.skills.map((s) => (
+              <button class="sk chip" type="button" data-icon={s} data-jump>{s}</button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="section" id="how">
+    <h2>How I work</h2>
+    <DrawingBoard drawing={processDrawing} />
+  </section>
+
+  <hr class="divider" />
+
+  <section class="contact" id="contact">
+    <h2>Say hello</h2>
+    <p class="section-sub">I'm in Giza, Egypt, and work remotely. Arabic is my first language and I work in English.</p>
+    <div class="contact-links">
+      <a class="sk btn" href={`mailto:${site.email}`} data-fill="--yellow">{site.email}</a>
+      <a href={site.links.linkedin.href} rel="me">{site.links.linkedin.label}</a>
+      <a href={site.links.github.href} rel="me">{site.links.github.label}</a>
+      <a href={site.links.leetcode.href} rel="me">{site.links.leetcode.label}</a>
+      <a href={site.cv}>CV as a PDF</a>
+    </div>
+    <p class="fine">This site is drawn in the browser with Rough.js. The diagrams are data, not pictures.</p>
+  </section>
+</Board>

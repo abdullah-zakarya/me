@@ -1,0 +1,72 @@
+---
+import '../styles/board.css';
+import { site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#FCFCFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#22302B" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <!-- Apply a remembered whiteboard or blackboard choice before the first paint. -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('board-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <!-- Chalk grain for headings in blackboard mode. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"></feTurbulence>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.55" result="m"></feColorMatrix>
+        <feComposite in="SourceGraphic" in2="m" operator="in"></feComposite>
+      </filter>
+    </svg>
+    <a class="skip" href="#main">Skip to the content</a>
+    <div class="board">
+      <header class="top">
+        <a class="wordmark" href="/">{site.name}<small>{site.role}</small></a>
+        <nav aria-label="Sections">
+          <a href="/#work">work</a>
+          <a href="/#skills">skills</a>
+          <a href="/#how">how I work</a>
+          <a href="/#contact">contact</a>
+        </nav>
+        <div class="top-actions">
+          <button class="sk btn small" id="flip" type="button" data-fill="--sky">Flip to blackboard</button>
+          <a class="sk btn small" href={site.cv} data-fill="--yellow">CV</a>
+        </div>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <div class="tray" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <script>
+      import '../sketch/main';
+    </script>
+  </body>
+</html>
