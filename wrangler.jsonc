@@ -1,9 +1,9 @@
 {
   // Cloudflare deploys this site as static files on a Worker.
-  // The name must stay "me": that is the Worker abdullahzakaria.com is attached to.
-  // Without this file, the deploy takes the name from package.json and
-  // creates a separate Worker that the domain does not point at.
-  "name": "me",
+  // The name must stay "abdullahzakaria-site": that is the Worker
+  // abdullahzakaria.com is attached to. A different name makes the deploy
+  // create a separate Worker that the domain does not point at.
+  "name": "abdullahzakaria-site",
   "compatibility_date": "2026-09-10",
   "assets": {
     "directory": "./dist",

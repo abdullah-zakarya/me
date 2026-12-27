@@ -34,4 +34,4 @@ yarn build    # static site in dist/
 ## Deploying
 
 Cloudflare builds the site with `yarn build` and deploys it with `npx wrangler deploy`.
-`wrangler.jsonc` names the Worker `me`, which is the one abdullahzakaria.com is attached to. Do not rename it.
+`wrangler.jsonc` names the Worker `abdullahzakaria-site`, which is the one abdullahzakaria.com is attached to. Do not rename it.
