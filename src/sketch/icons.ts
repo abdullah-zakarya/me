@@ -251,6 +251,11 @@ const arrow = (t: Tools, a: [number, number], b: [number, number], w = 2.4, col?
 const boxes = (t: Tools, at: [number, number][], tokens: string[], size = 10) =>
   at.forEach((v, i) => t.add(t.r.rectangle(v[0], v[1], size, size, t.f(tokens[i % tokens.length]))));
 
+const star8 = (cx: number, cy: number, r: number): [number, number][] => {
+  const q = r * 0.3;
+  return [[cx, cy - r], [cx + q, cy - q], [cx + r, cy], [cx + q, cy + q], [cx, cy + r], [cx - q, cy + q], [cx - r, cy], [cx - q, cy - q]];
+};
+
 const MORE: Record<string, Mark> = {
   'Bash scripting': (t) => {
     t.add(t.r.rectangle(3, 6, 34, 28, t.solid('ink')));
@@ -511,6 +516,166 @@ const MORE: Record<string, Mark> = {
     t.add(t.r.path('M20 34 Q29 16 38 34 Z', t.f('--pink')));
   },
 };
+Object.assign(MORE, {
+  'Ports and adapters': (t) => {
+    t.add(t.r.polygon([[20, 5], [33, 12], [33, 28], [20, 35], [7, 28], [7, 12]], t.f('--sky')));
+    for (const v of [[7, 20, 0, 20], [33, 20, 40, 20], [20, 5, 20, 0], [20, 35, 20, 40]]) t.add(t.r.line(v[0], v[1], v[2], v[3], t.ink(3)));
+  },
+  'Unit of Work and Repository patterns': (t) => {
+    t.add(t.r.rectangle(4, 6, 32, 28, { ...board(t, 2.2), strokeLineDash: [5, 4] }));
+    boxes(t, [[9, 15], [22, 15]], ['--yellow', '--mint'], 9);
+  },
+  'Failure design: what stops and what carries on': (t) => {
+    t.add(t.r.line(3, 20, 17, 20, t.ink(2.4)));
+    arrow(t, [17, 20], [36, 8], 2.4, t.T.green);
+    t.add(t.r.line(17, 20, 31, 31, { ...t.ink(2.4), stroke: t.T.red }));
+    t.add(t.r.line(27, 26, 35, 36, { ...t.ink(3), stroke: t.T.red }));
+    t.add(t.r.line(35, 26, 27, 36, { ...t.ink(3), stroke: t.T.red }));
+  },
+  'Design patterns: State, Strategy, Factory, Registry, Builder': (t) => {
+    t.add(t.r.path('M4 4 H17 V10 Q23 6 23 13 Q23 20 17 16 V22 H4 Z', t.f('--yellow')));
+    t.add(t.r.rectangle(21, 22, 15, 14, t.f('--sky')));
+  },
+  'Custom TypeScript decorators': tile('--sky', '@', 18),
+  'Fallback chain for an outside service': (t) => {
+    for (const [i, x] of [3, 16, 29].entries()) t.add(t.r.circle(x + 4, 20, 9, t.f(['--mint', '--yellow', '--pink'][i])));
+    arrow(t, [12, 20], [15, 20], 1.8); arrow(t, [25, 20], [28, 20], 1.8);
+  },
+  'Polling fallback': (t) => {
+    t.add(t.r.arc(20, 20, 28, 28, 0.5, 5.4, false, t.ink(2.6)));
+    t.add(t.r.linearPath([[24, 3], [33, 9], [26, 17]], t.ink(2.6)));
+    t.add(t.r.circle(20, 20, 7, t.f('--yellow')));
+  },
+  'Monorepo with pnpm and Turborepo': (t) => {
+    boxes(t, [[4, 4], [15, 4], [26, 4], [4, 15], [26, 15], [4, 26], [15, 26], [26, 26]], ['--yellow', '--orange'], 9);
+  },
+  Deadlocks: (t) => {
+    t.add(t.r.arc(20, 20, 28, 28, 0.2, 2.6, false, { ...t.ink(3), stroke: t.T.red }));
+    t.add(t.r.arc(20, 20, 28, 28, 3.4, 5.8, false, { ...t.ink(3), stroke: t.T.red }));
+    t.add(t.r.rectangle(14, 15, 12, 10, t.f('--yellow')));
+  },
+  'Optimistic locking with versions': tile('--mint', 'v1→v2', 11),
+  'Partial unique indexes, composite keys and checks': (t) => {
+    for (const y of [9, 18, 27]) t.add(t.r.line(4, y, 26, y, t.ink(1.8)));
+    t.add(t.r.line(4, 36, 26, 36, t.ink(1.8)));
+    t.add(t.r.circle(32, 13, 11, t.f('--yellow')));
+    t.text('1', 32, 18, 12);
+  },
+  'Table partitioning': (t) => {
+    t.add(t.r.rectangle(4, 5, 32, 30, board(t, 2.2)));
+    t.add(t.r.line(15, 5, 15, 35, t.ink(2))); t.add(t.r.line(26, 5, 26, 35, t.ink(2)));
+    t.add(t.r.rectangle(5, 6, 9, 28, t.f('--sky')));
+  },
+  'Trigram and full-text search': (t) => {
+    t.add(t.r.circle(15, 15, 22, board(t, 2.2)));
+    t.add(t.r.line(23, 23, 36, 36, t.ink(4)));
+    t.text('abc', 15, 19, 10);
+  },
+  'Least-privilege database roles': (t) => {
+    t.add(t.r.circle(11, 12, 11, t.f('--sky')));
+    t.add(t.r.path('M2 34 Q11 16 20 34 Z', t.f('--sky')));
+    t.add(t.r.circle(29, 20, 12, board(t, 2.2)));
+    t.add(t.r.line(23, 20, 35, 20, { ...t.ink(3), stroke: t.T.red }));
+  },
+  'Redis cache with tag invalidation': (t) => {
+    t.add(t.r.path('M4 8 H22 L36 20 L22 32 H4 Z', t.f('--red')));
+    t.add(t.r.circle(11, 20, 5, t.solid('board')));
+  },
+  'Agent guards for cost and retries': (t) => {
+    t.add(t.r.path('M20 3 L35 8 Q36 27 20 37 Q4 27 5 8 Z', t.f('--yellow')));
+    t.text('$', 20, 27, 18);
+  },
+  'Measuring and calibrating vector search': (t) => {
+    t.add(t.r.linearPath([[4, 4], [4, 36], [37, 36]], t.ink(2.2)));
+    for (const [i, v] of [[10, 29], [16, 24], [22, 20], [28, 12], [33, 9]].entries()) t.add(t.r.circle(v[0], v[1], 5, t.f(i < 2 ? '--pink' : '--mint')));
+    t.add(t.r.line(4, 22, 37, 22, { ...t.ink(1.6), stroke: t.T.red, strokeLineDash: [4, 3] }));
+  },
+  'Choosing models by quality and price': (t) => {
+    t.add(t.r.line(20, 5, 20, 34, t.ink(2.4)));
+    t.add(t.r.line(6, 12, 34, 8, t.ink(2.4)));
+    t.add(t.r.circle(7, 22, 11, t.f('--yellow')));
+    t.add(t.r.polygon(star8(33, 19, 7), t.f('--violet')));
+    t.add(t.r.line(13, 35, 27, 35, t.ink(3)));
+  },
+  'Prompt caching': (t) => {
+    t.add(t.r.path('M4 5 H30 V22 H15 L9 28 V22 H4 Z', board(t)));
+    t.add(t.r.polygon([[30, 17], [23, 29], [29, 29], [26, 38], [36, 25], [30, 25]], t.f('--yellow')));
+  },
+  'Content-hash caching of results': (t) => {
+    t.text('#', 13, 29, 26);
+    t.add(t.r.rectangle(23, 14, 14, 20, t.f('--mint')));
+  },
+  'Human approval of AI output': (t) => {
+    t.add(t.r.circle(12, 11, 11, t.f('--sky')));
+    t.add(t.r.path('M3 34 Q12 15 21 34 Z', t.f('--sky')));
+    t.add(t.r.linearPath([[22, 22], [28, 30], [38, 12]], { ...t.ink(3.4), stroke: t.T.green }));
+  },
+  'Deterministic SVG animation from data': (t) => {
+    t.add(t.r.rectangle(3, 7, 34, 26, board(t, 2.2)));
+    t.add(t.r.curve([[7, 26], [14, 12], [22, 26], [33, 13]], { ...t.ink(2.4), stroke: t.T.blue }));
+    t.add(t.r.circle(33, 13, 6, t.f('--yellow')));
+  },
+  'Context engineering: what an agent reads and what it must not': (t) => {
+    t.add(t.r.rectangle(3, 6, 15, 20, t.f('--mint')));
+    t.add(t.r.rectangle(22, 14, 15, 20, board(t)));
+    t.add(t.r.line(22, 14, 37, 34, { ...t.ink(2.6), stroke: t.T.red }));
+    t.add(t.r.linearPath([[6, 16], [10, 21], [16, 11]], t.ink(2.2)));
+  },
+  'Writing custom agent skills': (t) => {
+    paper(null)(t);
+    t.add(t.r.polygon(star8(28, 28, 9), t.f('--yellow')));
+  },
+  'Review of agent code by a second model': (t) => {
+    t.add(t.r.polygon(star8(11, 13, 9), t.f('--yellow')));
+    t.add(t.r.polygon(star8(29, 13, 9), t.f('--violet')));
+    t.add(t.r.linearPath([[11, 30], [18, 36], [30, 24]], { ...t.ink(3), stroke: t.T.green }));
+  },
+  'Encryption with key versions, HMAC and hashed tokens': (t) => {
+    key(t);
+    t.text('v2', 30, 12, 11);
+  },
+  'Webhook signature checks': (t) => {
+    t.add(t.r.curve([[4, 24], [9, 10], [14, 26], [19, 14], [24, 26], [30, 20]], t.ink(2.2)));
+    t.add(t.r.linearPath([[22, 32], [27, 37], [37, 26]], { ...t.ink(3), stroke: t.T.green }));
+  },
+  'Safe file uploads': (t) => {
+    t.add(t.r.path('M20 3 L35 8 Q36 27 20 37 Q4 27 5 8 Z', t.f('--mint')));
+    arrow(t, [20, 29], [20, 11], 2.8);
+  },
+  'Spreadsheet formula injection defence': (t) => {
+    t.add(t.r.rectangle(3, 6, 34, 28, board(t, 2)));
+    t.add(t.r.line(3, 15, 37, 15, t.ink(1.4))); t.add(t.r.line(3, 24, 37, 24, t.ink(1.4))); t.add(t.r.line(20, 6, 20, 34, t.ink(1.4)));
+    t.text('=', 11, 23, 13);
+    t.add(t.r.line(6, 16, 17, 23, { ...t.ink(2.4), stroke: t.T.red }));
+  },
+  'Anonymisation and data retention': (t) => {
+    t.add(t.r.circle(20, 12, 13, board(t, 2.2)));
+    t.add(t.r.path('M7 36 Q20 14 33 36 Z', board(t, 2.2)));
+    t.add(t.r.rectangle(11, 9, 18, 6, t.solid('ink')));
+  },
+  'Stolen refresh token detection': (t) => {
+    key(t);
+    t.add(t.r.polygon([[29, 3], [38, 18], [20, 18]], t.f('--red')));
+  },
+  'Race tests': (t) => {
+    arrow(t, [3, 12], [22, 12], 2.4); arrow(t, [3, 26], [22, 26], 2.4);
+    t.add(t.r.linearPath([[25, 20], [30, 27], [38, 10]], { ...t.ink(3.2), stroke: t.T.green }));
+  },
+  'Mock services for testing a pipeline': (t) => {
+    t.add(t.r.rectangle(6, 9, 28, 22, { ...board(t, 2.2), strokeLineDash: [5, 4] }));
+    t.add(t.r.circle(15, 18, 5, t.solid('ink'))); t.add(t.r.circle(25, 18, 5, t.solid('ink')));
+    t.add(t.r.line(14, 26, 26, 26, t.ink(2)));
+  },
+  'esbuild bundling': (t) => {
+    t.add(t.r.circle(20, 20, 32, t.f('--yellow')));
+    t.add(t.r.linearPath([[12, 12], [20, 20], [12, 28]], t.ink(2.8)));
+    t.add(t.r.linearPath([[20, 12], [28, 20], [20, 28]], t.ink(2.8)));
+  },
+  'Amazon SNS': (t) => {
+    t.add(t.r.circle(9, 20, 10, t.f('--orange')));
+    for (const y of [7, 20, 33]) arrow(t, [15, 20], [36, y], 1.8);
+  },
+} satisfies Record<string, Mark>);
 /* short chip names used inside drawings for three of the marks above */
 MORE['PostgreSQL queue'] = MORE['PostgreSQL as a job queue'];
 MORE['Source checks'] = MORE['Checking model claims against the source'];

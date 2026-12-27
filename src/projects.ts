@@ -53,7 +53,6 @@ export const projectList: Project[] = [
       { problem: 'An AI provider that fails or slows down', solution: 'The model sits behind one interface, so OpenRouter, Gemini and Claude are interchangeable by a setting. Retries and a circuit breaker keep a failing provider from blocking the queue.' },
       { problem: 'Supplier watermarks on every photo', solution: 'I integrated existing open-source models (Florence-2 and LaMa) into a Python queue worker that finds the watermark and paints it out before the product is uploaded.' },
       { problem: 'Too many database reads', solution: 'Redis cache decorators with invalidation by tag cut read traffic by about 75%. A Redis distributed lock stops scheduled jobs from overlapping.' },
-      { problem: 'Two buyers and one item left', solution: 'The order lifecycle is a state machine, and stock changes with a conditional database update, so the last item can be sold only once.' },
       { problem: 'Losing data on a bad deploy', solution: 'GitHub Actions builds and deploys. PostgreSQL is backed up daily and before every deploy, and the backups are verified.' },
     ],
     drawings: [hijabTelegramToProduct, hijabNeverMissAPost],

@@ -10,7 +10,7 @@ export const hijabNeverMissAPost: Drawing = {
   nodes: [
     { id: 'tg', fig: 'phone', label: 'Telegram', sub: 'supplier channel', skills: [], wide: [-320, 0], narrow: [0, -255] },
     { id: 'live', fig: 'bell', label: 'Live updates', sub: 'can go silent', skills: ['Node.js'], wide: [-130, -125], narrow: [-125, -110] },
-    { id: 'poll', fig: 'clock', label: 'Poller', sub: 'every 60 seconds', skills: ['Scheduled jobs', 'Rate limits', 'Node.js'], wide: [-130, 125], narrow: [125, -110] },
+    { id: 'poll', fig: 'clock', label: 'Poller', sub: 'every 60 seconds', skills: ['Polling fallback', 'Scheduled jobs', 'Rate limits', 'Node.js'], wide: [-130, 125], narrow: [125, -110] },
     { id: 'seen', fig: 'magnifier', label: 'Seen before?', sub: 'channel + message', skills: ['Idempotency'], wide: [70, 0], narrow: [0, 40] },
     { id: 'q', fig: 'rabbit', label: 'RabbitMQ', sub: 'a new post goes on', skills: ['RabbitMQ'], wide: [270, -125], narrow: [-125, 190] },
     { id: 'drop', fig: 'stop', label: 'Dropped', sub: 'the second copy', skills: ['Idempotency'], wide: [270, 125], narrow: [125, 190] },

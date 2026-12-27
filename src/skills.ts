@@ -66,6 +66,39 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     s('UML and architecture diagrams'), s('Git and pull-request workflow', 'Pull requests'), s('Technical documentation and handoffs'),
     s('System design'), s('Data structures and algorithms (LeetCode)'), s('Agile / Scrum'), s('Working directly with clients'),
   ] },
+  { name: 'Backend design', skills: [
+    s('Ports and adapters'), s('Domain events, and work that runs only after the commit', undefined, 'Event-driven design'),
+    s('Unit of Work and Repository patterns'), s('Failure design: what stops and what carries on'),
+    s('Design patterns: State, Strategy, Factory, Registry, Builder'), s('Custom TypeScript decorators'),
+    s('Fallback chain for an outside service'), s('Polling as a safety net for lost live updates', 'Polling fallback'),
+    s('Monorepo with pnpm and Turborepo'),
+  ] },
+  { name: 'PostgreSQL in depth', skills: [
+    s('Row locks, lock modes and lock order', 'Row locks'), s('Diagnosing and fixing deadlocks', 'Deadlocks'), s('Advisory locks', undefined, 'Row locks'),
+    s('Optimistic locking with versions'), s('Partial unique indexes, composite keys and checks'), s('Table partitioning'),
+    s('Trigram and full-text search'), s('Vector index (HNSW)', undefined, 'pgvector'), s('Least-privilege database roles'),
+    s('Schema change rolled out in phases', undefined, 'Database migrations in production'), s('Redis cache with tag invalidation'),
+  ] },
+  { name: 'AI engineering in depth', skills: [
+    s('Tool design for agents', undefined, 'Tool calling'), s('Agent guards for cost and retries'), s('Measuring and calibrating vector search'),
+    s('Ranking with Reciprocal Rank Fusion', undefined, 'Reranking'), s('Choosing models by quality and price'),
+    s('Held-out evaluation with LLM judges', undefined, 'LLM evaluation and LLM-as-judge'), s('Prompt caching'), s('Content-hash caching of results'),
+    s('Human approval of AI output'), s('Deterministic SVG animation from data'),
+  ] },
+  { name: 'Working with AI coding agents', skills: [
+    s('Context engineering: what an agent reads and what it must not'), s('Writing custom agent skills'),
+    s('Building small tools for agents', undefined, 'Tool calling'), s('Review of agent code by a second model'),
+  ] },
+  { name: 'Security and privacy', skills: [
+    s('Encryption with key versions, HMAC and hashed tokens'), s('Webhook signature checks'), s('Safe file uploads'),
+    s('Presigned uploads to S3 storage', undefined, 'Object storage through the S3 API (R2)'), s('Spreadsheet formula injection defence'),
+    s('Anonymisation and data retention'), s('Error tracking without personal data', undefined, 'Error tracking with Sentry'),
+    s('Stolen refresh token detection'),
+  ] },
+  { name: 'Testing and tooling', skills: [
+    s('Testing race conditions', 'Race tests'), s('Mock services for testing a pipeline'), s('esbuild bundling'),
+    s('PDF generation with Gotenberg', undefined, 'PDF generation with headless Chromium'), s('Amazon SNS'),
+  ] },
 ];
 
 /** Every chip label a drawing may use. */

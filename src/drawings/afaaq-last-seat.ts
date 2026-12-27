@@ -11,11 +11,11 @@ export const afaaqLastSeat: Drawing = {
   nodes: [
     { id: 'a1', fig: 'person', args: ['sky'], label: 'Admin 1', sub: 'invites a teacher', skills: [], wide: [-320, -110], narrow: [-125, -255] },
     { id: 'a2', fig: 'person', args: ['pink'], label: 'Admin 2', sub: 'in the same moment', skills: [], wide: [-320, 110], narrow: [125, -255] },
-    { id: 'lock', fig: 'padlock', label: 'Row lock', sub: 'on the academy row', skills: ['Row locks', 'PostgreSQL', 'Idempotency'], wide: [-60, 0], narrow: [0, -90] },
+    { id: 'lock', fig: 'padlock', label: 'Row lock', sub: 'on the academy row', skills: ['Row locks', 'Deadlocks', 'PostgreSQL', 'Idempotency'], wide: [-60, 0], narrow: [0, -90] },
     { id: 'db', fig: 'elephant', label: 'PostgreSQL', sub: '4 of 5 seats used', skills: ['PostgreSQL'], wide: [140, 0], narrow: [0, 120] },
     { id: 'ok', fig: 'card', args: ['tick', 'mint'], label: 'Teacher added', sub: '5 of 5', skills: [], wide: [320, -110], narrow: [-125, 255] },
     { id: 'no', fig: 'stop', label: 'Refused', sub: 'seats are full', skills: [], wide: [320, 110], narrow: [125, 255] },
-    { id: 'tests', fig: 'tests', label: 'Tests', sub: 'send both at once', skills: ['Testing'], wide: [-60, 200], narrow: [125, -90] },
+    { id: 'tests', fig: 'tests', label: 'Tests', sub: 'send both at once', skills: ['Race tests', 'Testing'], wide: [-60, 200], narrow: [125, -90] },
   ],
   edges: [
     { from: 'a1', to: 'lock' }, { from: 'a2', to: 'lock' }, { from: 'lock', to: 'db' },
