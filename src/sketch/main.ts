@@ -156,7 +156,7 @@ document.querySelectorAll<HTMLElement>('[data-drawing]').forEach((el) => {
 /* ---------- the skills map: a chip jumps to the first drawing that uses it ---------- */
 document.querySelectorAll<HTMLElement>('[data-jump]').forEach((chip) => {
   chip.addEventListener('click', () => {
-    const skill = chip.dataset.icon!;
+    const skill = chip.dataset.jump!;
     const target = players.find((p) => p.el.querySelector(`.chip[data-icon="${CSS.escape(skill)}"]`));
     if (!target) return;
     target.pick(skill);

@@ -12,7 +12,7 @@ export const processAgentsUnderGates: Drawing = {
     { id: 'plan', fig: 'plan', label: 'Plan and decisions', sub: 'specs, ADRs, gates', skills: ['Specs and ADRs'], wide: [-160, 0], narrow: [0, -255] },
     { id: 'agent', fig: 'robot', args: ['AI'], label: 'AI agents', sub: 'write the code', skills: ['AI coding agents'], wide: [0, 0], narrow: [125, -255] },
     { id: 'tests', fig: 'tests', label: 'Tests first', sub: 'real PostgreSQL and Redis', skills: ['Testing', 'AI coding agents'], wide: [160, 0], narrow: [125, 0] },
-    { id: 'review', fig: 'magnifier', label: 'Review', sub: 'before anything merges', skills: ['Code review'], wide: [320, 0], narrow: [0, 0] },
+    { id: 'review', fig: 'magnifier', label: 'Review', sub: 'before anything merges', skills: ['Pull requests'], wide: [320, 0], narrow: [0, 0] },
   ],
   edges: [
     { from: 'me', to: 'plan' }, { from: 'plan', to: 'agent' }, { from: 'agent', to: 'tests' }, { from: 'tests', to: 'review' },

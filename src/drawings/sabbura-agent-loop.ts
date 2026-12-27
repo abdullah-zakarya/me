@@ -18,8 +18,8 @@ export const sabburaAgentLoop: Drawing = {
     { id: 'search', fig: 'magnifier', label: 'Search tool', sub: 'called by the agent', skills: ['ReAct agents', 'RAG as a tool', 'Tool calling'], wide: [40, -170], narrow: [125, -255] },
     { id: 'index', fig: 'gallery', label: 'Picture library', sub: 'vector index', skills: ['RAG as a tool', 'Embeddings'], wide: [250, -170], narrow: [125, -60] },
     { id: 'draw', fig: 'shapes', label: 'Drawing', sub: 'written as JSON', skills: ['Structured output', 'LLM'], wide: [40, 80], narrow: [-125, -20] },
-    { id: 'cam', fig: 'camera', label: 'Code checks it', sub: 'and photographs each step', skills: ['Self-correction', 'Python'], wide: [250, 80], narrow: [70, 200] },
-    { id: 'best', fig: 'card', args: ['tick', 'mint'], label: 'Better version', sub: 'is the one used', skills: ['Self-correction'], wide: [-150, 190], narrow: [-125, 200] },
+    { id: 'cam', fig: 'camera', label: 'Code checks it', sub: 'and photographs each step', skills: ['Python'], wide: [250, 80], narrow: [70, 200] },
+    { id: 'best', fig: 'card', args: ['tick', 'mint'], label: 'Better version', sub: 'is the one used', skills: ['ReAct agents'], wide: [-150, 190], narrow: [-125, 200] },
   ],
   edges: [
     { from: 'lines', to: 'think' }, { from: 'think', to: 'search' }, { from: 'search', to: 'index' }, { from: 'index', to: 'think', bend: 26 },

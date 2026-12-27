@@ -158,10 +158,18 @@ const ICONS: Record<string, (t: Tools) => void> = {
     add(r.line(9, 33, 24, 16, ink(4.5)));
     add(r.path('M22 4 A10 10 0 1 0 36 18 L29 17 L25 11 Z', f('--yellow')));
   },
-  'Self-correction': ({ r, T, ink, solid, add }) => {
-    add(r.path('M3 18 Q20 2 37 18 Q20 34 3 18 Z', { ...solid('board'), strokeWidth: 2 }));
-    add(r.circle(20, 18, 10, solid('ink')));
-    add(r.linearPath([[22, 32], [27, 37], [37, 25]], { ...ink(3), stroke: T.green }));
+  TypeScript: ({ r, f, add, text }) => {
+    add(r.rectangle(4, 4, 32, 32, f('--sky')));
+    text('TS', 21, 30, 17);
+  },
+  JavaScript: ({ r, f, add, text }) => {
+    add(r.rectangle(4, 4, 32, 32, f('--yellow')));
+    text('JS', 21, 30, 17);
+  },
+  SQL: ({ r, solid, add, text }) => {
+    add(r.ellipse(20, 9, 30, 10, { ...solid('board'), strokeWidth: 2 }));
+    add(r.path('M5 9 L5 31 Q20 39 35 31 L35 9', { ...solid('board'), strokeWidth: 2 }));
+    text('SQL', 20, 29, 12);
   },
   'Structured output': ({ r, solid, add, text }) => {
     add(r.rectangle(4, 6, 32, 28, { ...solid('board'), strokeWidth: 2 }));
@@ -191,7 +199,7 @@ const ICONS: Record<string, (t: Tools) => void> = {
     add(r.circle(30, 31, 6, f('--pink')));
     add(r.circle(11, 13, 6, f('--yellow')));
   },
-  'Code review': ({ r, T, ink, solid, add }) => {
+  'Pull requests': ({ r, T, ink, solid, add }) => {
     add(r.circle(16, 16, 22, { ...solid('board'), strokeWidth: 2.2 }));
     add(r.line(24, 24, 35, 36, ink(4)));
     add(r.linearPath([[11, 16], [15, 20], [22, 11]], { ...ink(2.2), stroke: T.green }));
