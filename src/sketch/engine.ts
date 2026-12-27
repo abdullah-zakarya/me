@@ -18,6 +18,8 @@ export interface SceneConfig {
   range: number;
   /** idle sway, in radians */
   sway?: number;
+  /** turn slowly and without end, in radians a second. Dragging then turns it freely, all the way round */
+  spin?: number;
   kMax: number;
   padX: number;
   padTop: number;
@@ -102,15 +104,24 @@ export class Scene {
     this.sp = Math.sin(cfg.pitch);
     this.cp = Math.cos(cfg.pitch);
     this.reveal = reducedMotion || !cfg.popIn ? 1 : 0;
+    let grabX = 0;
+    let grabYaw = 0;
     const turn = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      this.target = this.yaw0 + ((e.clientX - r.left) / r.width - 0.5) * 2 * this.cfg.range;
+      if (this.cfg.spin) {
+        /* no limits: the pointer carries the drawing round from wherever it was */
+        if (!this.hover) {
+          grabX = e.clientX;
+          grabYaw = this.target;
+        }
+        this.target = grabYaw + ((e.clientX - grabX) / r.width) * Math.PI * 1.5;
+      } else this.target = this.yaw0 + ((e.clientX - r.left) / r.width - 0.5) * 2 * this.cfg.range;
       this.hover = true;
     };
     canvas.addEventListener('pointermove', turn);
     canvas.addEventListener('pointerdown', turn);
     canvas.addEventListener('pointerleave', () => {
-      this.target = this.yaw0;
+      if (!this.cfg.spin) this.target = this.yaw0;
       this.hover = false;
     });
   }
@@ -170,7 +181,10 @@ export class Scene {
     let maxX = -1e9;
     let minY = 1e9;
     let maxY = -1e9;
-    for (const yaw of [this.yaw0 - cfg.range, this.yaw0, this.yaw0 + cfg.range]) {
+    const yaws = cfg.spin
+      ? Array.from({ length: 16 }, (_, i) => (i / 16) * Math.PI * 2)
+      : [this.yaw0 - cfg.range, this.yaw0, this.yaw0 + cfg.range];
+    for (const yaw of yaws) {
       for (const n of this.nodes) {
         const hw = this.halfW(n);
         const hd = this.halfD(n);
@@ -270,22 +284,26 @@ export class Scene {
     }
     sides.sort((u, v) => u.z - v.z);
     for (const sd of sides) this.face(sd.q, pair, sd.top ? 'top' : 'shade', seed + 2 + sd.i);
-    this.face(o.map((v) => P(v[0], v[1], zf)), pair, 'light', seed + 1);
+    /* seen from behind, the big face we look at is the back one */
+    const behind = Math.cos(this.yaw) < 0;
+    const zFace = behind ? zb : zf;
+    this.face(o.map((v) => P(v[0], v[1], zFace)), pair, 'light', seed + 1);
     if (pr.decals && grow > 0.95) {
       this.decals(pr.decals, (lx, ly) => {
-        const v = P(lx, ly, zf);
+        const v = P(lx, ly, zFace);
         return [v[0], v[1]];
-      }, seed + 20);
+      }, seed + 20, behind);
     }
   }
 
-  private decals(list: Decal[], M: (x: number, y: number) => Pt, seed: number) {
+  private decals(list: Decal[], M: (x: number, y: number) => Pt, seed: number, behind = false) {
     const x = this.lctx;
     list.forEach((d, j) => {
       const stroke = this.col(d.stroke === undefined ? 'ink' : d.stroke) ?? 'transparent';
       if (d.k === 'text' && d.c) {
         const O = M(d.c[0], d.c[1]);
-        const U = M(d.c[0] + 1, d.c[1]);
+        /* from behind the face is mirrored, so turn the writing back to read left to right */
+        const U = M(d.c[0] + (behind ? -1 : 1), d.c[1]);
         const V = M(d.c[0], d.c[1] + 1);
         x.save();
         x.transform(U[0] - O[0], U[1] - O[1], -(V[0] - O[0]), -(V[1] - O[1]), O[0], O[1]);
@@ -524,6 +542,7 @@ export class Scene {
       this.dirty = true;
     }
     let tgt = this.target;
+    if (cfg.spin && !this.hover && !reducedMotion) tgt = this.target += cfg.spin * dt;
     if (cfg.sway && !this.hover && !reducedMotion) tgt += Math.sin(now / 2600) * cfg.sway;
     this.yaw += (tgt - this.yaw) * (reducedMotion ? 1 : Math.min(1, dt * 6));
     if (this.drawnYaw == null || Math.abs(this.yaw - this.drawnYaw) > 0.004) this.dirty = true;

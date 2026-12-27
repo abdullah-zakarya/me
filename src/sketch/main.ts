@@ -15,7 +15,7 @@ const relayout: (() => void)[] = [];
 /* ---------- the first screen: a small backend that keeps running ---------- */
 const heroCanvas = document.querySelector<HTMLCanvasElement>('canvas[data-hero]');
 if (heroCanvas) {
-  const hero = new Scene(heroCanvas, { yaw: -0.5, pitch: 0.56, range: 0.7, sway: 0.14, kMax: 1.5, padX: 34, padTop: 62, popIn: 1.5 });
+  const hero = new Scene(heroCanvas, { yaw: -0.5, pitch: 0.56, range: 0.7, spin: 0.16, kMax: 1.5, padX: 34, padTop: 62, popIn: 1.5 });
   hero.setLayout(
     [
       { ...makeFig('server'), id: 'api', x: -125, z: -60, label: 'API' },
@@ -89,10 +89,8 @@ document.querySelectorAll<HTMLElement>('[data-drawing]').forEach((el) => {
       scene.dirty = true;
       if (!playing) return;
       if (step < last) timer = setTimeout(() => show(step + 1, true), reducedMotion ? 3200 : 1900);
-      else {
-        playing = false;
-        label();
-      }
+      /* the story never ends: after the last step it rests a moment and begins again */
+      else timer = setTimeout(() => show(0, false), reducedMotion ? 4200 : 3000);
     };
     if (animate && !reducedMotion && st.move.length) {
       scene.active = data.steps[Math.max(0, i - 1)].at;

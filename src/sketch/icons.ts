@@ -257,11 +257,6 @@ const star8 = (cx: number, cy: number, r: number): [number, number][] => {
 };
 
 const MORE: Record<string, Mark> = {
-  'Bash scripting': (t) => {
-    t.add(t.r.rectangle(3, 6, 34, 28, t.solid('ink')));
-    t.add(t.r.linearPath([[9, 14], [16, 20], [9, 26]], { ...t.ink(2.6), stroke: t.T.board }));
-    t.add(t.r.line(19, 27, 29, 27, { ...t.ink(2.6), stroke: t.T.board }));
-  },
   'REST API design': (t) => {
     t.add(t.r.rectangle(3, 13, 12, 14, t.f('--sky')));
     t.add(t.r.rectangle(25, 13, 12, 14, t.f('--mint')));
@@ -391,13 +386,13 @@ const MORE: Record<string, Mark> = {
     t.add(t.r.ellipse(13, 20, 20, 12, { ...t.ink(3.2), stroke: t.T.green }));
     t.add(t.r.ellipse(27, 20, 20, 12, t.ink(3.2)));
   },
-  'Ollama or other local LLM servers': (t) => {
+  'LM Studio for local LLMs': (t) => {
     t.add(t.r.rectangle(5, 5, 30, 12, t.f('--sky')));
     t.add(t.r.rectangle(5, 22, 30, 12, t.f('--sky')));
     t.add(t.r.circle(11, 11, 4, t.solid('ink')));
     t.add(t.r.circle(11, 28, 4, t.solid('ink')));
   },
-  'Vector databases (Pinecone, Qdrant, Chroma)': (t) => {
+  'Vector database (Chroma)': (t) => {
     t.add(t.r.ellipse(20, 8, 30, 9, board(t)));
     t.add(t.r.path('M5 8 L5 31 Q20 39 35 31 L35 8', board(t)));
     for (const [i, v] of [[12, 21], [20, 26], [27, 19]].entries()) t.add(t.r.circle(v[0], v[1], 6, t.f(['--pink', '--sky', '--yellow'][i])));

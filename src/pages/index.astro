@@ -5,18 +5,22 @@ import { site } from '../site';
 import ProjectBrief from '../components/ProjectBrief.astro';
 import { allDrawings, processDrawing, skillsOf } from '../drawings';
 import { projectList } from '../projects';
-import { drawnNames, skillGroups } from '../skills';
+import { drawnNames, skillSections } from '../skills';
 
 /* The skills map is the list Abdullah ticked. A skill becomes a button when a drawing on this page uses it. */
 const onPage = new Set([...projectList.flatMap((p) => p.drawings.slice(0, 1)), processDrawing].flatMap(skillsOf));
 const unknown = [...new Set(allDrawings.flatMap(skillsOf))].filter((k) => !drawnNames.has(k));
 if (unknown.length) throw new Error(`These drawing skills are not in the ticked list in src/skills.ts: ${unknown.join(', ')}`);
-const groups = skillGroups.map((g) => ({
-  name: g.name,
-  skills: g.skills.map((k) => {
-    const jump = k.drawn?.find((d) => onPage.has(d));
-    return { name: k.name, jump, icon: k.icon ?? k.drawn?.[0] ?? k.name };
-  }),
+const sections = skillSections.map((sec) => ({
+  name: sec.name,
+  note: sec.note,
+  groups: sec.groups.map((g) => ({
+    name: g.name,
+    skills: g.skills.map((k) => {
+      const jump = k.drawn?.find((d) => onPage.has(d));
+      return { name: k.name, jump, icon: k.icon ?? k.drawn?.[0] ?? k.name };
+    }),
+  })),
 }));
 ---
 
@@ -81,21 +85,30 @@ const groups = skillGroups.map((g) => ({
 
   <section class="section" id="skills">
     <h2>Skills</h2>
-    <p class="section-sub">This is the full list. A skill in dark ink is used in a drawing on this page: pick it and I'll take you there.</p>
-    <div class="groups">
-      {groups.map((g) => (
-        <div class="group">
-          <h3>{g.name}</h3>
-          <div class="chips">
-            {g.skills.map((s) => (
-              s.jump
-                ? <button class="sk chip small" type="button" data-icon={s.icon} data-jump={s.jump}>{s.name}</button>
-                : <span class="sk chip still small" data-icon={s.icon}>{s.name}</span>
-            ))}
-          </div>
+    <p class="section-sub">Sorted by area. A skill in dark ink is used in a drawing on this page: pick it and I'll take you there.</p>
+    <nav class="skill-nav" aria-label="Skill areas">
+      {sections.map((sec, i) => <a class="sk chip small" href={`#skills-${i}`}>{sec.name}</a>)}
+    </nav>
+    {sections.map((sec, i) => (
+      <div class="skill-section" id={`skills-${i}`}>
+        <h3><span>{sec.name}</span></h3>
+        {sec.note && <p class="section-sub">{sec.note}</p>}
+        <div class="groups">
+          {sec.groups.map((g) => (
+            <div class="group sk">
+              <h4>{g.name}</h4>
+              <div class="chips">
+                {g.skills.map((s) => (
+                  s.jump
+                    ? <button class="sk chip small" type="button" data-icon={s.icon} data-jump={s.jump}>{s.name}</button>
+                    : <span class="sk chip still small" data-icon={s.icon}>{s.name}</span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    ))}
   </section>
 
   <hr class="divider" />

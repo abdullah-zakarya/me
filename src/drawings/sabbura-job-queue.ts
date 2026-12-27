@@ -9,7 +9,7 @@ export const sabburaJobQueue: Drawing = {
   intro:
     'A lecture takes minutes to process, so the work runs as a job. The queue is a table in PostgreSQL, not a separate service, and a job never depends on one worker staying alive.',
   nodes: [
-    { id: 'api', fig: 'server', label: 'API', sub: 'FastAPI', skills: ['FastAPI', 'Python'], wide: [-320, 0], narrow: [0, -255] },
+    { id: 'api', fig: 'server', label: 'API', sub: 'takes the upload', skills: ['Python'], wide: [-320, 0], narrow: [0, -255] },
     { id: 'db', fig: 'elephant', label: 'PostgreSQL', sub: 'the queue is a table', skills: ['PostgreSQL', 'PostgreSQL queue'], wide: [-130, 0], narrow: [0, -90] },
     { id: 'w1', fig: 'gear', label: 'Worker 1', sub: 'claims the job', skills: ['Python', 'Row locks'], wide: [70, -120], narrow: [-125, 60] },
     { id: 'w2', fig: 'gear', label: 'Worker 2', sub: 'finds nothing free', skills: ['Python', 'Row locks'], wide: [70, 120], narrow: [125, 60] },

@@ -91,7 +91,7 @@ export const projectList: Project[] = [
     what: 'Sabbura turns a lecture recording into something you can see: a visual summary, a PDF and an animated lecture with a voice. Every item links back to its moment in the recording.',
     goal: 'Make a long lecture quick to review, in English and Arabic. Keep it true to the lecture, so the AI may not invent a time or a source. Keep it cheap, with a target of about 10 cents a lecture. Explain by showing things happen.',
     role: 'I set the goals, chose between results, approved every step and reviewed the pull requests. Most of the code was written with AI coding agents under that direction.',
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'LLM', 'ReAct agents', 'RAG as a tool', 'Embeddings', 'Speech to text'],
+    stack: ['Python', 'PostgreSQL', 'LLM', 'ReAct agents', 'RAG as a tool', 'Embeddings', 'Speech to text'],
     numbers: [
       { big: '10 cents', text: 'a lecture is the cost target' },
       { big: '80 to 97', text: 'right pictures out of 112 after moving to vector search' },
