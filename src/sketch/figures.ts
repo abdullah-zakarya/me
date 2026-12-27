@@ -305,6 +305,15 @@ export const FIG: Record<string, (...args: any[]) => Fig> = {
     ] }],
   }),
 
+  /** a padlock: a row lock in the database */
+  padlock: () => ({
+    w: 56, d: 26, h: 68,
+    fig: [{ o: R(52, 0, 40), d: 16, color: 'yellow', decals: [
+      line([[-15, 40], [-15, 54], [-8, 63], [8, 63], [15, 54], [15, 40]], 5),
+      dot(0, 23, 5.5, 'ink'), line([[0, 21], [0, 10]], 3.4),
+    ] }],
+  }),
+
   /** a stop sign on a post */
   stop: () => ({
     w: 56, d: 20, h: 74,

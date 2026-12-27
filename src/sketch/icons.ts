@@ -171,6 +171,16 @@ const ICONS: Record<string, (t: Tools) => void> = {
     add(r.path('M5 9 L5 31 Q20 39 35 31 L35 9', { ...solid('board'), strokeWidth: 2 }));
     text('SQL', 20, 29, 12);
   },
+  'Row locks': ({ r, f, ink, solid, add }) => {
+    add(r.path('M11 18 L11 12 Q20 0 29 12 L29 18', ink(3.2)));
+    add(r.rectangle(6, 18, 28, 19, f('--yellow')));
+    add(r.circle(20, 27, 6, solid('ink')));
+  },
+  'Rate limits': ({ r, T, ink, solid, add }) => {
+    add(r.arc(20, 26, 34, 34, Math.PI, Math.PI * 2, false, { ...solid('board'), strokeWidth: 2.2 }));
+    add(r.line(3, 26, 37, 26, ink(2.2)));
+    add(r.line(20, 26, 30, 13, { ...ink(3), stroke: T.red }));
+  },
   'Structured output': ({ r, solid, add, text }) => {
     add(r.rectangle(4, 6, 32, 28, { ...solid('board'), strokeWidth: 2 }));
     text('{ }', 20, 27, 20);
