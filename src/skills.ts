@@ -24,7 +24,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
   { name: 'Databases', skills: [
     s('PostgreSQL', 'PostgreSQL'), s('Prisma', 'Prisma'), s('SQLAlchemy and Alembic'), s('pgvector', 'pgvector'),
     s('Row-level security for multi-tenancy', 'Row-level security'), s('Redis caching', 'Redis'),
-    s('Redis distributed locks', undefined, 'Redis'), s('Transactions, locking and race conditions', 'Row locks'),
+    s('Redis distributed locks', undefined, 'Row locks'), s('Transactions, locking and race conditions', 'Row locks'),
     s('Database migrations in production'), s('Query tuning and indexing'), s('MongoDB'),
   ] },
   { name: 'Queues and background work', skills: [
@@ -49,7 +49,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
   ] },
   { name: 'DevOps and infrastructure', skills: [
     s('Docker and Docker Compose', 'Docker'), s('GitHub Actions CI/CD', 'GitHub Actions'), s('Nginx reverse proxy', 'Nginx'),
-    s("TLS with Let's Encrypt"), s('Linux VPS administration'), s('PostgreSQL backups and restore', undefined, 'PostgreSQL'),
+    s("TLS with Let's Encrypt"), s('Linux VPS administration'), s('PostgreSQL backups and restore'),
     s('Storage migration (Cloudinary to disk)'), s('Error tracking with Sentry'), s('Object storage through the S3 API (R2)'),
     s('Email delivery (SES, SMTP)'), s('Load testing (k6, Artillery)'),
   ] },

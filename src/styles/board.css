@@ -269,6 +269,6 @@ h2.brief-name { font-size: clamp(48px, 6.3vw, 86px); line-height: .95; }
 }
 
 /* the skills map holds many skills, so its chips are smaller */
-.chip.small { min-height: 46px; font-size: 18px; padding: 4px 14px 4px 9px; gap: 8px; }
+.chip.small { text-align: left; min-height: 46px; font-size: 18px; padding: 4px 14px 4px 9px; gap: 8px; }
 .chip.small svg.ico { width: 32px; height: 32px; }
 .chip.still.small { color: var(--ink-soft); }
