@@ -675,6 +675,19 @@ Object.assign(MORE, {
     t.add(t.r.circle(9, 20, 10, t.f('--orange')));
     for (const y of [7, 20, 33]) arrow(t, [15, 20], [36, y], 1.8);
   },
+  'LiveKit server integration (rooms and scoped tokens)': (t) => {
+    t.add(t.r.rectangle(3, 9, 23, 22, t.f('--sky')));
+    t.add(t.r.polygon([[27, 20], [37, 12], [37, 28]], t.f('--sky')));
+  },
+  'Database triggers for history that cannot be changed': (t) => {
+    paper(null)(t);
+    t.add(t.r.path('M24 24 L24 21 Q29 15 34 21 L34 24', t.ink(2.4)));
+    t.add(t.r.rectangle(21, 24, 16, 12, t.f('--yellow')));
+  },
+  'Rotating secrets without downtime': (t) => {
+    key(t);
+    t.add(t.r.arc(26, 12, 20, 16, 3.4, 6.2, false, { ...t.ink(2.2), stroke: t.T.green }));
+  },
 } satisfies Record<string, Mark>);
 /* short chip names used inside drawings for three of the marks above */
 MORE['PostgreSQL queue'] = MORE['PostgreSQL as a job queue'];

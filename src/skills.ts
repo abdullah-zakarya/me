@@ -71,13 +71,16 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     s('Unit of Work and Repository patterns'), s('Failure design: what stops and what carries on'),
     s('Design patterns: State, Strategy, Factory, Registry, Builder'), s('Custom TypeScript decorators'),
     s('Fallback chain for an outside service'), s('Polling as a safety net for lost live updates', 'Polling fallback'),
-    s('Monorepo with pnpm and Turborepo'),
+    s('Monorepo with pnpm and Turborepo'), s('Idempotent APIs with stored answers, tested with 10,000 repeated requests', undefined, 'Idempotency'),
+    s('Real-time collaboration over WebSockets', undefined, 'Socket.IO'), s('LiveKit server integration (rooms and scoped tokens)'),
+    s('Detecting drift between the API and its OpenAPI contract', undefined, 'Contract-first API with generated clients'),
   ] },
   { name: 'PostgreSQL in depth', skills: [
     s('Row locks, lock modes and lock order', 'Row locks'), s('Diagnosing and fixing deadlocks', 'Deadlocks'), s('Advisory locks', undefined, 'Row locks'),
     s('Optimistic locking with versions'), s('Partial unique indexes, composite keys and checks'), s('Table partitioning'),
     s('Trigram and full-text search'), s('Vector index (HNSW)', undefined, 'pgvector'), s('Least-privilege database roles'),
-    s('Schema change rolled out in phases', undefined, 'Database migrations in production'), s('Redis cache with tag invalidation'),
+    s('Schema change rolled out in phases', undefined, 'Database migrations in production'), s('Redis cache with tag invalidation'), s('Redis Lua scripts, distributed leases and fencing tokens', undefined, 'Redis'),
+    s('Database triggers for history that cannot be changed'),
   ] },
   { name: 'AI engineering in depth', skills: [
     s('Tool design for agents', undefined, 'Tool calling'), s('Agent guards for cost and retries'), s('Measuring and calibrating vector search'),
@@ -87,17 +90,19 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
   ] },
   { name: 'Working with AI coding agents', skills: [
     s('Context engineering: what an agent reads and what it must not'), s('Writing custom agent skills'),
-    s('Building small tools for agents', undefined, 'Tool calling'), s('Review of agent code by a second model'),
+    s('Building small tools for agents', undefined, 'Tool calling'), s('Review of agent code by a second model'), s('Directing several AI models with written rules and approval gates', undefined, 'Specs and ADRs'),
   ] },
   { name: 'Security and privacy', skills: [
     s('Encryption with key versions, HMAC and hashed tokens'), s('Webhook signature checks'), s('Safe file uploads'),
     s('Presigned uploads to S3 storage', undefined, 'Object storage through the S3 API (R2)'), s('Spreadsheet formula injection defence'),
     s('Anonymisation and data retention'), s('Error tracking without personal data', undefined, 'Error tracking with Sentry'),
-    s('Stolen refresh token detection'),
+    s('Stolen refresh token detection'), s('S3-compatible storage with signed links (MinIO)', undefined, 'Object storage through the S3 API (R2)'),
+    s('Rotating secrets without downtime'),
   ] },
   { name: 'Testing and tooling', skills: [
     s('Testing race conditions', 'Race tests'), s('Mock services for testing a pipeline'), s('esbuild bundling'),
-    s('PDF generation with Gotenberg', undefined, 'PDF generation with headless Chromium'), s('Amazon SNS'),
+    s('PDF generation with Gotenberg', undefined, 'PDF generation with headless Chromium'), s('Amazon SNS'), s('Building PDFs in the backend with pdf-lib', undefined, 'PDF generation with headless Chromium'),
+    s('Fixing race conditions and flaky tests from logs', undefined, 'Race tests'),
   ] },
 ];
 
