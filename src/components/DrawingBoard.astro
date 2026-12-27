@@ -22,7 +22,7 @@ const json = JSON.stringify(drawing).replace(/</g, '\\u003c');
 ---
 
 <article class="work" id={drawing.id} data-drawing>
-  {kicker && <p class="kicker">{kicker}</p>}
+  {(kicker ?? drawing.kicker) && <p class="kicker">{kicker ?? drawing.kicker}</p>}
   <h3>{drawing.title}</h3>
   {intro && <p class="section-sub">{drawing.intro}</p>}
 

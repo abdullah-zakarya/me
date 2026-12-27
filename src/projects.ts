@@ -7,6 +7,7 @@ import type { Drawing } from './sketch/types';
 import { hijabTelegramToProduct } from './drawings/hijab-telegram-to-product';
 import { institutePaymentOutbox } from './drawings/institute-payment-outbox';
 import { afaaqTenantIsolation } from './drawings/afaaq-tenant-isolation';
+import { sabburaAgentLoop } from './drawings/sabbura-agent-loop';
 
 export interface Project {
   slug: string;
@@ -77,15 +78,28 @@ export const projectList: Project[] = [
   {
     slug: 'sabbura',
     name: 'Sabbura',
-    kicker: 'my own product',
-    what: 'It turns a lecture recording into a visual summary where every item links back to its moment in the lecture.',
-    goal: 'Give a student the whole lecture on a page they can trust, for a few cents per lecture.',
-    role: 'I designed and directed it, and built it with AI coding agents under my plans and review.',
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'LLM', 'Speech to text', 'Embeddings'],
-    numbers: [],
-    problems: [],
-    drawings: [],
-    page: false,
+    kicker: 'my own product · v1.0.0, with newer work not merged yet',
+    what: 'Sabbura turns a lecture recording into something you can see: a visual summary, a PDF and an animated lecture with a voice. Every item links back to its moment in the recording.',
+    goal: 'Make a long lecture quick to review, in English and Arabic. Keep it true to the lecture, so the AI may not invent a time or a source. Keep it cheap, with a target of about 10 cents a lecture. Explain by showing things happen.',
+    role: 'I set the goals, chose between results, approved every step and reviewed the pull requests. Most of the code was written with AI coding agents under that direction.',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'LLM', 'ReAct agents', 'RAG as a tool', 'Embeddings', 'Speech to text'],
+    numbers: [
+      { big: '10 cents', text: 'a lecture is the cost target' },
+      { big: '80 to 97', text: 'right pictures out of 112 after moving to vector search' },
+      { big: '8 to 4', text: 'services, after replacing the queue with PostgreSQL' },
+    ],
+    problems: [
+      { problem: 'The agent would not search by itself', solution: 'In the first version it never called the search tool. I changed the prompt, then had code run the first search and left the tool for a second one. In the app the candidates are always given. A tool that must run should not be left to the model.' },
+      { problem: 'Paying for answers nobody used', solution: "Of $0.076 on one lecture, only $0.020 paid for answers that were used, because the model's thinking cut the JSON short. Raising the output limit made the summary step cheaper ($0.027 to $0.020) and facts covered rose from 64% to 75%." },
+      { problem: 'Most of the output was thinking', solution: 'About 85% of what the drawing step paid for was thinking. I tested each step with medium effort, low effort and none. Low effort plus repair by code brought one lecture from $0.117 to about $0.066.' },
+      { problem: 'Search by words found the wrong picture', solution: 'Search by meaning with a vector index raised right picks from 80 to 97 out of 112. A coverage test on 17 lectures then showed which 126 pictures were missing.' },
+      { problem: 'Invented words on the screen', solution: 'Code compares every word of a drawing with the lecture and sends the strange ones back to the model.' },
+      { problem: 'The AI could invent a time', solution: 'The model may only name a sentence. Code looks up the time, so a timestamp cannot be made up.' },
+      { problem: 'A crashed worker lost its job', solution: 'The job queue runs on PostgreSQL with a heartbeat. When a worker dies, another one takes its job over.' },
+      { problem: 'A cheaper model that was not cheaper', solution: 'One model scored better than Claude Haiku in a test, but its hosts charged 3 to 5 times the listed price, about $0.40 a lecture. I did not use it. Measure the bill, not the price list.' },
+    ],
+    drawings: [sabburaAgentLoop],
+    page: true,
   },
   {
     slug: 'afaaq',

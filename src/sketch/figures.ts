@@ -270,6 +270,41 @@ export const FIG: Record<string, (...args: any[]) => Fig> = {
     ] }],
   }),
 
+  /** a thought bubble: the model thinking */
+  thought: () => {
+    const o: Pt[] = [];
+    for (let i = 0; i < 20; i++) {
+      const a = (i / 20) * Math.PI * 2;
+      const r = i % 2 ? 31 : 26;
+      o.push([Math.cos(a) * r * 1.12, 46 + Math.sin(a) * r * 0.82]);
+    }
+    return { w: 70, d: 24, h: 74, fig: [{ o, d: 8, color: 'violet', decals: [
+      { k: 'poly', p: star(-6, 46, 13), fill: 'yellow', w: 1.8 }, { k: 'poly', p: star(13, 57, 6), fill: 'yellow', w: 1.4 },
+      { k: 'circ', c: [-22, 13], r: 5, fill: 'board', w: 1.8 }, { k: 'circ', c: [-30, 3], r: 3, fill: 'board', w: 1.6 },
+    ] }] };
+  },
+
+  /** a few framed pictures leaning together: a library of pictures */
+  gallery: () => {
+    const frame = (ox: number, oz: number, y0: number, color: string, sun: string): Prism => ({
+      o: R(40, y0, y0 + 32), d: 4, ox, oz, color: null, decals: [
+        { k: 'poly', p: box(-16, 16, y0 + 4, y0 + 28), fill: color, w: 1.4 },
+        line([[-15, y0 + 6], [-6, y0 + 17], [0, y0 + 11], [8, y0 + 21], [15, y0 + 6]], 1.8),
+        dot(9, y0 + 23, 2.6, sun, 1.2),
+      ],
+    });
+    return { w: 76, d: 44, h: 58, fig: [frame(-16, -14, 24, 'sky', 'yellow'), frame(16, -2, 14, 'pink', 'yellow'), frame(-6, 14, 0, 'mint', 'red')] };
+  },
+
+  /** a camera: code photographing the result */
+  camera: () => ({
+    w: 64, d: 28, h: 50,
+    fig: [{ o: [[-31, 0], [31, 0], [31, 38], [15, 38], [11, 47], [-11, 47], [-15, 38], [-31, 38]], d: 24, color: 'sky', decals: [
+      { k: 'circ', c: [0, 19], r: 13, fill: 'board', w: 2 }, { k: 'circ', c: [0, 19], r: 6, fill: 'ink', w: 1.4 },
+      { k: 'poly', p: box(19, 27, 28, 34), fill: 'yellow', w: 1.4 },
+    ] }],
+  }),
+
   /** a stop sign on a post */
   stop: () => ({
     w: 56, d: 20, h: 74,

@@ -143,6 +143,30 @@ const ICONS: Record<string, (t: Tools) => void> = {
     add(r.linearPath([[26, 3], [26, 10], [33, 10]], ink(1.6)));
     for (const y of [17, 23, 29]) add(r.line(13, y, y === 29 ? 22 : 28, y, ink(1.6)));
   },
+  'ReAct agents': ({ r, T, f, ink, add }) => {
+    add(r.arc(20, 20, 30, 30, -0.4, Math.PI * 1.45, false, { ...ink(2.6), stroke: T.blue }));
+    add(r.linearPath([[26, 2], [34, 6], [29, 14]], { ...ink(2.6), stroke: T.blue }));
+    add(r.polygon(star(20, 20, 8), f('--yellow')));
+  },
+  'RAG as a tool': ({ r, f, ink, solid, add }) => {
+    add(r.circle(16, 16, 24, { ...solid('board'), strokeWidth: 2.2 }));
+    add(r.line(25, 25, 36, 36, ink(4)));
+    add(r.rectangle(9, 11, 6, 6, f('--sky')));
+    add(r.rectangle(17, 15, 6, 6, f('--pink')));
+  },
+  'Tool calling': ({ r, f, ink, add }) => {
+    add(r.line(9, 33, 24, 16, ink(4.5)));
+    add(r.path('M22 4 A10 10 0 1 0 36 18 L29 17 L25 11 Z', f('--yellow')));
+  },
+  'Self-correction': ({ r, T, ink, solid, add }) => {
+    add(r.path('M3 18 Q20 2 37 18 Q20 34 3 18 Z', { ...solid('board'), strokeWidth: 2 }));
+    add(r.circle(20, 18, 10, solid('ink')));
+    add(r.linearPath([[22, 32], [27, 37], [37, 25]], { ...ink(3), stroke: T.green }));
+  },
+  'Structured output': ({ r, solid, add, text }) => {
+    add(r.rectangle(4, 6, 32, 28, { ...solid('board'), strokeWidth: 2 }));
+    text('{ }', 20, 27, 20);
+  },
   Redis: ({ r, f, add }) => {
     for (const y of [26, 17, 8]) add(r.polygon([[20, y - 6], [36, y], [20, y + 7], [4, y]], f('--red')));
   },

@@ -93,6 +93,8 @@ export interface DrawingStep {
 export interface Drawing {
   id: string;
   project: string;
+  /** a short line above the title, such as the state of the work */
+  kicker?: string;
   title: string;
   intro: string;
   nodes: DrawingNode[];
