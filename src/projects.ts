@@ -9,6 +9,9 @@ import { institutePaymentOutbox } from './drawings/institute-payment-outbox';
 import { afaaqTenantIsolation } from './drawings/afaaq-tenant-isolation';
 import { afaaqLastSeat } from './drawings/afaaq-last-seat';
 import { hijabNeverMissAPost } from './drawings/hijab-never-miss-a-post';
+import { sabburaTimesNotInvented } from './drawings/sabbura-times-not-invented';
+import { sabburaJobQueue } from './drawings/sabbura-job-queue';
+import { instituteLoginRace } from './drawings/institute-login-race';
 import { sabburaAgentLoop } from './drawings/sabbura-agent-loop';
 
 export interface Project {
@@ -79,7 +82,7 @@ export const projectList: Project[] = [
       { problem: "Live notifications that broke with several servers", solution: "They worked on one server and returned \"not found\" with several, because the Redis adapter was attached to the wrong port. I attached it to the real web server, so messages reach users on any server." },
       { problem: "A different test failing on every run", solution: "The clean-up between test suites was slower than the default limit under load. After the fix, three full runs passed in a row." },
     ],
-    drawings: [institutePaymentOutbox],
+    drawings: [institutePaymentOutbox, instituteLoginRace],
     page: true,
   },
   {
@@ -93,7 +96,7 @@ export const projectList: Project[] = [
     numbers: [
       { big: '10 cents', text: 'a lecture is the cost target' },
       { big: '80 to 97', text: 'right pictures out of 112 after moving to vector search' },
-      { big: '8 to 4', text: 'services, after replacing the queue with PostgreSQL' },
+      { big: '8 to 4', text: 'services in the refactor that moved the queue into PostgreSQL' },
     ],
     problems: [
       { problem: 'The agent would not search by itself', solution: 'In the first version it never called the search tool. I changed the prompt, then had code run the first search and left the tool for a second one. In the app the candidates are always given. A tool that must run should not be left to the model.' },
@@ -105,7 +108,7 @@ export const projectList: Project[] = [
       { problem: 'A crashed worker lost its job', solution: 'The job queue runs on PostgreSQL with a heartbeat. When a worker dies, another one takes its job over.' },
       { problem: 'A cheaper model that was not cheaper', solution: 'One model scored better than Claude Haiku in a test, but its hosts charged 3 to 5 times the listed price, about $0.40 a lecture. I did not use it. Measure the bill, not the price list.' },
     ],
-    drawings: [sabburaAgentLoop],
+    drawings: [sabburaAgentLoop, sabburaTimesNotInvented, sabburaJobQueue],
     page: true,
   },
   {

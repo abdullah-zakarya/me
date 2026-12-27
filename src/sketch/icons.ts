@@ -511,6 +511,10 @@ const MORE: Record<string, Mark> = {
     t.add(t.r.path('M20 34 Q29 16 38 34 Z', t.f('--pink')));
   },
 };
+/* short chip names used inside drawings for three of the marks above */
+MORE['PostgreSQL queue'] = MORE['PostgreSQL as a job queue'];
+MORE['Source checks'] = MORE['Checking model claims against the source'];
+MORE['Refresh rotation'] = MORE['JWT with refresh rotation'];
 Object.assign(ICONS, MORE);
 
 export function drawIcon(el: HTMLElement, T: Theme) {

@@ -29,7 +29,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
   ] },
   { name: 'Queues and background work', skills: [
     s('RabbitMQ', 'RabbitMQ'), s('Bull / BullMQ', 'Bull queues'), s('Transactional outbox', 'Transactional outbox'),
-    s('PostgreSQL as a job queue'), s('Scheduled jobs (cron)', 'Scheduled jobs'), s('Event-driven design'),
+    s('PostgreSQL as a job queue', 'PostgreSQL queue'), s('Scheduled jobs (cron)', 'Scheduled jobs'), s('Event-driven design'),
   ] },
   { name: 'AI and LLM engineering', skills: [
     s('LLM APIs: Claude, Gemini, Groq, OpenRouter', 'LLM'), s('ReAct agent loop (think, act, observe)', 'ReAct agents'),
@@ -37,13 +37,13 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     s('Structured output with schema checks', 'Structured output'), s('Prompt engineering'), s('Multimodal prompts (image and text)'),
     s('Embeddings and vector search', 'Embeddings'), s('Hybrid search (keyword and vector)'), s('Topic chunking with embeddings'),
     s('LLM evaluation and LLM-as-judge'), s('Cost and token tracking per call'), s('Model gateway across providers'),
-    s('Checking model claims against the source'), s('Speech to text (Whisper)', 'Speech to text'), s('Text to speech'),
+    s('Checking model claims against the source', 'Source checks'), s('Speech to text (Whisper)', 'Speech to text'), s('Text to speech'),
     s('Running local models on CPU'), s('Circuit breaker and retries around LLM calls'),
     s('Building with AI coding agents (Claude Code)', 'AI coding agents'), s('Classic RAG pipeline'), s('Reranking'),
     s('LangChain'), s('Ollama or other local LLM servers'), s('Vector databases (Pinecone, Qdrant, Chroma)'),
   ] },
   { name: 'Security and access', skills: [
-    s('JWT with refresh rotation'), s('Role-based access control'), s('Google OAuth login'), s('Rate limiting', 'Rate limits'),
+    s('JWT with refresh rotation', 'Refresh rotation'), s('Role-based access control'), s('Google OAuth login'), s('Rate limiting', 'Rate limits'),
     s('Audit logging'), s('Multi-tenant isolation', 'Multi-tenancy'), s('Secrets management'), s('OWASP top 10 knowledge'),
     s('Two-factor authentication'),
   ] },
